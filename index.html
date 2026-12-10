@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tododay — ваш день, всё под рукой</title>
+<meta name="description" content="Задачи, привычки, проекты, бюджет и заметки в одном спокойном месте. Попробуйте интерактивное демо прямо на странице.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#E3E9D6">
+<link rel="preload" href="fonts/inter-cyrillic-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2323253A'/%3E%3Cpath d='m9 16.5 4.5 4.5L23 11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/demo.css">
+<script>(function(d){d.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('js-motion');setTimeout(function(){if(!window.__motionReady)d.classList.remove('js-motion');},3000);})(document.documentElement);</script>
+</head>
+<body>
+<svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="m3.5 8.3 3 3L12.5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="currentColor"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5.5h3v13H8zM13 5.5h3v13h-3z" fill="currentColor"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 5 3 3v2H7v-2l3-3zM12 14v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Главная навигация">
+    <a class="logo" href="#top" aria-label="Tododay — наверх">
+      <span class="logo-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+      <span>tododay</span>
+    </a>
+    <div class="nav-links">
+      <span class="nav-pill" aria-hidden="true"></span>
+      <a href="#features">Возможности</a>
+      <a href="#how">Как это работает</a>
+      <a href="#faq">Вопросы</a>
+    </div>
+    <button class="btn btn-dusk btn-sm" type="button" data-open-demo>Открыть демо</button>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- 2. Hero -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-grain" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="hero-eyebrow" data-hero="0"><span class="dot" aria-hidden="true"></span>Задачи, привычки и бюджет вместе</p>
+      <h1 class="display" id="hero-title">
+        <span class="line"><span data-hero="1">Ваш день.</span></span>
+        <span class="line muted"><span data-hero="2">Всё под рукой.</span></span>
+      </h1>
+      <p class="lead hero-lead" data-hero="3">Соберите дела, привычки и траты в одном спокойном месте и освободите голову для жизни.</p>
+      <div class="hero-ctas" data-hero="4">
+        <button class="btn btn-dusk" type="button" data-open-demo>
+          Открыть демо
+          <span class="btn-arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span>
+        </button>
+        <a class="btn-quiet" href="#how">Как это работает <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+      </div>
+      <p class="hero-note" data-hero="5">Демо работает прямо в браузере, без регистрации.</p>
+    </div>
+
+    <div class="stage" data-stage>
+      <!-- habit card -->
+      <div class="layer card-float card-habit" data-depth="1.6" data-hero-layer="2" aria-hidden="true">
+        <div class="cf-head"><span class="cf-label">Привычка</span><span class="cf-streak"><b>6</b> дней подряд</span></div>
+        <p class="cf-title">Чтение, 10 страниц</p>
+        <div class="week">
+          <span class="wd on">П</span><span class="wd on">С</span><span class="wd on">В</span><span class="wd on">П</span><span class="wd on">В</span><span class="wd on">С</span><span class="wd today">Ч</span>
+        </div>
+      </div>
+
+      <!-- phone -->
+      <div class="layer layer-phone" data-depth="1" data-hero-layer="0">
+        <div class="device" role="group" aria-label="Пример экрана Tododay: список дел на сегодня. Задачи можно отметить.">
+          <div class="bezel">
+            <div class="screen">
+              <div class="island" aria-hidden="true"></div>
+              <div class="status" aria-hidden="true">
+                <span>9:41</span>
+                <svg viewBox="0 0 66 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M30 3.2a9 9 0 0 1 12 0l-1.4 1.5a7 7 0 0 0-9.2 0zM32.6 6a5 5 0 0 1 6.8 0L38 7.5a3 3 0 0 0-4 0zM36 9.2l1.5 1.5L36 12l-1.5-1.3z"/><rect x="47" y=".5" width="17" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="48.8" y="2.3" width="12" height="7.4" rx="1.6"/></svg>
+              </div>
+              <div class="app" data-today>
+                <p class="app-date">Четверг, 10 декабря</p>
+                <div class="app-head"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg><h2 class="app-title">Сегодня</h2></div>
+                <div class="app-sub"><span class="count"><b data-done>0</b> из <span data-total>6</span></span><span class="meter"><i data-meter></i></span></div>
+                <ul class="tasks">
+                  <li class="task"><button class="check" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Отметить: Позвонить маме</span></button><div class="t-body"><span class="t-title">Позвонить маме</span><span class="t-meta">09:30</span></div></li>
+                  <li class="task"><button class="check" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Отметить: Собрать презентацию</span></button><div class="t-body"><span class="t-title">Собрать презентацию</span><span class="t-meta"><span class="tag tag-work">Работа</span>1 ч 30 мин</span></div></li>
+                  <li class="task"><button class="check" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Отметить: Пробежка 5 км</span></button><div class="t-body"><span class="t-title">Пробежка 5 км</span><span class="t-meta"><span class="tag tag-habit">Привычка</span>серия 12 дней</span></div></li>
+                  <li class="task"><button class="check" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Отметить: Оплатить интернет</span></button><div class="t-body"><span class="t-title">Оплатить интернет</span><span class="t-meta"><span class="tag tag-money">Бюджет</span>6 900 ₸</span></div></li>
+                </ul>
+                <p class="group"><svg aria-hidden="true"><use href="#i-moon"/></svg>Вечер</p>
+                <ul class="tasks">
+                  <li class="task"><button class="check" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Отметить: Прочитать 20 страниц</span></button><div class="t-body"><span class="t-title">Прочитать 20 страниц</span><span class="t-meta"><span class="tag tag-habit">Привычка</span></span></div></li>
+                  <li class="task opt"><button class="check" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Отметить: Наметить завтрашний день</span></button><div class="t-body"><span class="t-title">Наметить завтрашний день</span><span class="t-meta">10 мин</span></div></li>
+                </ul>
+              </div>
+              <span class="fab" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+              <span class="home" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- budget card -->
+      <div class="layer card-float card-budget" data-depth="2.2" data-hero-layer="3" aria-hidden="true">
+        <span class="cf-label">Бюджет · декабрь</span>
+        <p class="cf-sum">42 800 <span>₸</span></p>
+        <p class="cf-caption">свободно до конца месяца</p>
+        <span class="bar"><i style="--p:57.2%"></i></span>
+        <p class="cf-row">Потрачено 57 200 из 100 000 ₸</p>
+      </div>
+
+      <!-- focus chip -->
+      <div class="layer chip-focus" data-depth="2.8" data-hero-layer="4" aria-hidden="true">
+        <span class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle class="ring-fg" cx="18" cy="18" r="15.5" pathLength="100"/></svg></span>
+        <span><span class="chip-label">Фокус-сессия</span><b class="chip-time" data-hero-timer>25:00</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Product showcase -->
+<section class="showcase section" id="product" aria-labelledby="showcase-title">
+  <div class="wrap">
+    <header class="section-head center" data-reveal>
+      <p class="kicker">Одно пространство</p>
+      <h2 class="h2" id="showcase-title">Пять частей жизни. <span class="muted">Один спокойный обзор.</span></h2>
+      <p class="lead">Задачи, привычки, проекты, финансы и заметки живут рядом. Утром открываете Tododay — и видите, за что взяться.</p>
+    </header>
+
+    <div class="window-stage" data-window-stage>
+      <div class="window" data-window role="group" aria-label="Пример экрана Tododay на компьютере: обзор дня">
+        <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>Tododay — Сегодня</span></div>
+        <div class="win-body">
+          <aside class="win-side" aria-hidden="true">
+            <p class="ws-user"><span class="avatar">А</span>Моё пространство</p>
+            <ul>
+              <li class="is-on">Задачи <b>7</b></li>
+              <li>Привычки <b>3</b></li>
+              <li>Проекты <b>2</b></li>
+              <li>Финансы</li>
+              <li>Заметки <b>8</b></li>
+            </ul>
+            <p class="ws-saved"><span class="dot" aria-hidden="true"></span>Изменения сохранены</p>
+          </aside>
+          <div class="win-main">
+            <p class="wm-date">Четверг, 10 декабря · демоданные</p>
+            <p class="wm-hello">Хороший день начинается с ясности.</p>
+            <div class="wm-grid">
+              <div class="wm-card wm-focus" data-anno-target="1">
+                <p class="wm-label">Главное сегодня</p>
+                <div class="wm-row big"><span class="sq" aria-hidden="true"></span><span><b>Собрать презентацию</b><small>Работа · следующий шаг</small></span><time>10:00</time></div>
+                <div class="wm-row"><span class="sq" aria-hidden="true"></span><span><b>Обсудить новый проект</b><small>30 мин · команда</small></span><time>13:30</time></div>
+                <div class="wm-row"><span class="sq done" aria-hidden="true"><svg><use href="#i-check"/></svg></span><span><b class="strike">Тренировка</b><small>Для себя · 45 мин</small></span><time>18:00</time></div>
+              </div>
+              <div class="wm-card wm-pace">
+                <p class="wm-label">Хороший темп</p>
+                <p class="wm-big">4 <span>из 7 дел</span></p>
+                <span class="bar"><i style="--p:57%"></i></span>
+                <p class="wm-next">До следующего дела — время для себя.</p>
+              </div>
+              <div class="wm-card wm-agenda" data-anno-target="2">
+                <p class="wm-label">Ближайшее в расписании</p>
+                <ol>
+                  <li><time>13:30</time><span><b>Обсудить новый проект</b><small>Команда · 30 минут</small></span></li>
+                  <li><time>15:00</time><span><b>Работа над презентацией</b><small>Фокус · 1 час</small></span></li>
+                  <li><time>18:00</time><span><b>Тренировка</b><small>Для себя · 45 минут</small></span></li>
+                </ol>
+              </div>
+              <div class="wm-card wm-timer" data-anno-target="3">
+                <p class="wm-label">Время для фокуса</p>
+                <p class="wm-big mono">25:00</p>
+                <small>Собрать презентацию · один шаг за раз</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ol class="annos" aria-label="Что на экране">
+      <li data-reveal><span class="anno-n">1</span><b>Главное — сверху.</b> Три дела, с которых начинается день, и следующий шаг по каждому.</li>
+      <li data-reveal><span class="anno-n">2</span><b>Повестка по часам.</b> Видно, что дальше по плану и где остаётся окно для себя.</li>
+      <li data-reveal><span class="anno-n">3</span><b>Фокус-сессия.</b> Один шаг за раз: таймер рядом с делом, над которым вы работаете.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4. Bento -->
+<section class="features section" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <header class="section-head split" data-reveal>
+      <div>
+        <p class="kicker">Возможности</p>
+        <h2 class="h2" id="features-title">Всё важное&nbsp;— <span class="muted">рядом.</span></h2>
+      </div>
+      <p class="lead">Каждый раздел ниже работает. Отмечайте, запускайте, переключайте — это тот же интерфейс, что в демо.</p>
+    </header>
+
+    <div class="bento">
+      <article class="cell cell-tasks" data-reveal>
+        <div class="cell-copy">
+          <h3 class="h3">Задачи</h3>
+          <p>Расставьте приоритеты, добавьте время и держите следующий шаг перед глазами.</p>
+        </div>
+        <div class="ui ui-tasks" data-mini-tasks>
+          <div class="ui-head"><b>Три главных дела</b><span class="ui-count" aria-live="polite"><span data-c>1</span> из 3</span></div>
+          <ul>
+            <li class="task done"><button class="check" type="button" aria-pressed="true"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Отметить: Прочитать 10 страниц</span></button><div class="t-body"><span class="t-title">Прочитать 10 страниц</span><span class="t-meta">Утро · 20 мин</span></div></li>
+            <li class="task"><button class="check" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Отметить: Собрать презентацию</span></button><div class="t-body"><span class="t-title">Собрать презентацию</span><span class="t-meta"><span class="tag tag-work">Работа</span>10:00 · 45 мин</span></div></li>
+            <li class="task"><button class="check" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Отметить: Обсудить новый проект</span></button><div class="t-body"><span class="t-title">Обсудить новый проект</span><span class="t-meta"><span class="tag tag-work">Команда</span>13:30 · 30 мин</span></div></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="cell cell-habits" data-reveal>
+        <div class="cell-copy">
+          <h3 class="h3">Привычки</h3>
+          <p>Недельная сетка показывает ритм, а серии помогают заметить прогресс.</p>
+        </div>
+        <div class="ui ui-habits" data-habits>
+          <div class="hg-row hg-days" aria-hidden="true"><span></span><span>П</span><span>С</span><span>В</span><span>П</span><span>В</span><span>С</span><span>Ч</span></div>
+          <div class="hg-row" data-habit="Чтение"><span class="hg-name">Чтение</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><button type="button" class="hg-today" aria-pressed="false"><span class="sr-only">Отметить сегодня: Чтение</span></button></div>
+          <div class="hg-row" data-habit="Прогулка"><span class="hg-name">Прогулка</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><button type="button" class="hg-today" aria-pressed="false"><span class="sr-only">Отметить сегодня: Прогулка</span></button></div>
+          <div class="hg-row" data-habit="Вода"><span class="hg-name">Вода</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><button type="button" class="hg-today" aria-pressed="false"><span class="sr-only">Отметить сегодня: Вода</span></button></div>
+          <p class="hg-best"><span>Лучшая серия</span><b>6 дней · чтение</b></p>
+          <p class="hg-foot" aria-live="polite" data-habit-note>Последний столбец — сегодня. Нажмите на кружок.</p>
+        </div>
+      </article>
+
+      <article class="cell cell-focus" data-reveal>
+        <div class="cell-copy">
+          <h3 class="h3">Фокус-сессия</h3>
+          <p>25 минут на одно дело. Остальное подождёт.</p>
+        </div>
+        <div class="ui ui-focus" data-focus>
+          <div class="fz-ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="fz-fg" cx="60" cy="60" r="52" pathLength="100"/></svg>
+            <span class="fz-time" role="timer" aria-live="off" data-focus-time>25:00</span>
+          </div>
+          <button class="fz-btn" type="button" data-focus-toggle aria-pressed="false"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Начать</span></button>
+        </div>
+      </article>
+
+      <article class="cell cell-money" data-reveal>
+        <div class="cell-copy">
+          <h3 class="h3">Финансы</h3>
+          <p>Остаток бюджета и категории рядом — решения принимать проще.</p>
+        </div>
+        <div class="ui ui-money">
+          <p class="mn-sum">42 800 <span>₸</span></p>
+          <p class="mn-cap">свободно до конца месяца · из 100 000 ₸</p>
+          <ul class="mn-cats">
+            <li><span>Продукты</span><span class="bar"><i style="--p:56%"></i></span><b>32 000 ₸</b></li>
+            <li><span>Транспорт</span><span class="bar"><i style="--p:27%"></i></span><b>15 200 ₸</b></li>
+            <li><span>Другое</span><span class="bar"><i style="--p:17%"></i></span><b>10 000 ₸</b></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="cell cell-projects" data-reveal>
+        <div class="cell-copy">
+          <h3 class="h3">Проекты</h3>
+          <p>Видно, что уже готово, что в работе и какой шаг следующий.</p>
+        </div>
+        <div class="ui ui-projects">
+          <div class="pj-head"><b>Запуск сайта</b><span>5 из 8</span></div>
+          <span class="bar"><i style="--p:63%"></i></span>
+          <p class="pj-col">В работе</p>
+          <div class="pj-card"><b>Главный экран</b><small>Дизайн · Аня · сегодня</small></div>
+          <div class="pj-card"><b>Тексты сайта</b><small>Контент · Макс · завтра</small></div>
+          <p class="pj-col">Следом</p>
+          <div class="pj-card ghost"><b>Проверить сайт</b><small>Запуск · 18 дек</small></div>
+        </div>
+      </article>
+
+      <article class="cell cell-notes" data-reveal>
+        <div class="cell-copy">
+          <h3 class="h3">Заметки</h3>
+          <p>Идеи, списки и полезные детали — в папках, рядом с делами. Вернётесь к ним, когда придёт время действовать.</p>
+        </div>
+        <div class="ui ui-notes">
+          <div class="nt-search" aria-hidden="true"><svg><use href="#i-search"/></svg>Поиск по заметкам</div>
+          <div class="nt-folders" role="tablist" aria-label="Папки заметок" data-note-tabs>
+            <button type="button" role="tab" aria-selected="true" data-folder="all">Все <b>8</b></button>
+            <button type="button" role="tab" aria-selected="false" data-folder="work" tabindex="-1">Работа <b>5</b></button>
+            <button type="button" role="tab" aria-selected="false" data-folder="life" tabindex="-1">Личное <b>3</b></button>
+          </div>
+          <ul class="nt-list" data-notes>
+            <li data-f="work" class="pinned"><svg aria-hidden="true"><use href="#i-pin"/></svg><b>Идеи для нового проекта</b><small>Одна цель. Понятный следующий шаг. И место для смелых идей.</small><span>Работа · сегодня</span></li>
+            <li data-f="life"><b>Книги на декабрь</b><small>Три романа и одна книга о привычках.</small><span>Личное · вчера</span></li>
+            <li data-f="work"><b>Итоги встречи</b><small>Согласовать макет, затем тексты.</small><span>Работа · 9 декабря</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Walkthrough -->
+<section class="walk section" id="how" aria-labelledby="walk-title">
+  <div class="wrap">
+    <header class="section-head" data-reveal>
+      <p class="kicker">Как это работает</p>
+      <h2 class="h2" id="walk-title">Шаг за шагом&nbsp;— <span class="muted">к свободной голове.</span></h2>
+    </header>
+    <div class="walk-grid">
+      <div class="walk-device" aria-hidden="true">
+        <div class="device device-sm">
+          <div class="bezel">
+            <div class="screen">
+              <div class="island"></div>
+              <div class="status"><span>9:41</span></div>
+              <div class="scr is-on" data-scr="0">
+                <p class="app-date">Сегодня</p>
+                <p class="scr-title">Входящие</p>
+                <div class="scr-input"><span data-typed></span><i class="caret"></i></div>
+                <ul class="scr-list">
+                  <li><span class="sq"></span>Собрать презентацию</li>
+                  <li><span class="sq"></span>Обсудить новый проект</li>
+                  <li class="scr-new" data-typed-item><span class="sq"></span><span>Позвонить в банк</span></li>
+                </ul>
+              </div>
+              <div class="scr" data-scr="1">
+                <p class="app-date">Четверг, 10 декабря</p>
+                <p class="scr-title">Повестка</p>
+                <ol class="scr-agenda">
+                  <li><time>10:00</time><span><b>Собрать презентацию</b><small>Работа · 45 мин</small></span></li>
+                  <li><time>13:30</time><span><b>Обсудить новый проект</b><small>Команда · 30 мин</small></span></li>
+                  <li class="free"><time>14:00</time><span><b>Окно для себя</b><small>1 ч 20 м свободно</small></span></li>
+                  <li><time>18:00</time><span><b>Тренировка</b><small>Для себя · 45 мин</small></span></li>
+                </ol>
+              </div>
+              <div class="scr" data-scr="2">
+                <p class="app-date">Мой ритм</p>
+                <p class="scr-title">Привычки</p>
+                <div class="scr-habit">
+                  <span class="big-check"><svg><use href="#i-check"/></svg></span>
+                  <b>Чтение, 10 страниц</b>
+                  <small>Серия: <span class="streak">7 дней</span></small>
+                  <div class="week"><span class="wd on">П</span><span class="wd on">С</span><span class="wd on">В</span><span class="wd on">П</span><span class="wd on">В</span><span class="wd on">С</span><span class="wd on now">Ч</span></div>
+                </div>
+                <p class="scr-note">За семь дней — 15 из 21 отметок</p>
+              </div>
+              <div class="scr" data-scr="3">
+                <p class="app-date">Декабрь · личное</p>
+                <p class="scr-title">Бюджет</p>
+                <div class="scr-money">
+                  <small>Свободно до конца месяца</small>
+                  <b>42 800 ₸</b>
+                  <span class="bar"><i style="--p:57.2%"></i></span>
+                  <ul><li><span>Продукты</span><b>32 000 ₸</b></li><li><span>Транспорт</span><b>15 200 ₸</b></li><li><span>Другое</span><b>10 000 ₸</b></li></ul>
+                </div>
+                <p class="scr-sub">Последние траты</p>
+                <ul class="scr-spend"><li><span><b>Продукты</b><small>Сегодня · покупки</small></span><b>−4 500 ₸</b></li><li><span><b>Транспорт</b><small>Вчера · поездка</small></span><b>−1 200 ₸</b></li></ul>
+              </div>
+              <span class="home"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ol class="steps">
+        <li class="step is-on" data-step="0">
+          <span class="step-n">01</span>
+          <h3 class="h3">Запишите дело</h3>
+          <p>И оно перестанет крутиться в голове. Одна строка — и дело в списке на сегодня.</p>
+        </li>
+        <li class="step" data-step="1">
+          <span class="step-n">02</span>
+          <h3 class="h3">Поставьте время</h3>
+          <p>Дела встают в повестку по часам, и становится видно окно для себя.</p>
+        </li>
+        <li class="step" data-step="2">
+          <span class="step-n">03</span>
+          <h3 class="h3">Отметьте привычку</h3>
+          <p>Маленький шаг каждый день. Серия растёт, неделя видна одним взглядом.</p>
+        </li>
+        <li class="step" data-step="3">
+          <span class="step-n">04</span>
+          <h3 class="h3">Сверьте бюджет</h3>
+          <p>Остаток и категории рядом с делами — меньше сюрпризов в конце месяца.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 6. First task -->
+<section class="first section" id="start" aria-labelledby="first-title">
+  <div class="wrap first-grid">
+    <div class="first-copy" data-reveal>
+      <p class="kicker">Попробуйте сейчас</p>
+      <h2 class="h2" id="first-title">Начните с одного <span class="muted">важного дела.</span></h2>
+      <p class="lead">Остальное займёт своё место. Дело появится в списке ниже и в демо.</p>
+    </div>
+    <form class="first-form" id="first-task" novalidate data-reveal>
+      <label class="ff-label" for="first-task-title">Главное дело на завтра</label>
+      <div class="ff-field">
+        <input id="first-task-title" name="title" type="text" maxlength="80" autocomplete="off" placeholder="Например, собрать презентацию" aria-describedby="first-task-hint">
+      </div>
+      <fieldset class="when">
+        <legend>Когда</legend>
+        <label><input type="radio" name="when" value="morning" checked><span>Утром</span></label>
+        <label><input type="radio" name="when" value="day"><span>Днём</span></label>
+        <label><input type="radio" name="when" value="evening"><span>Вечером</span></label>
+      </fieldset>
+      <button class="btn btn-dusk ff-submit" type="submit">
+        <span class="ff-a">Добавить в план</span>
+        <span class="ff-b" aria-hidden="true"><svg><use href="#i-check"/></svg>Добавлено</span>
+      </button>
+      <p class="ff-error" id="first-task-error" role="alert"></p>
+      <ul class="ff-list" aria-label="Ваши дела на завтра"></ul>
+      <p class="ff-hint" id="first-task-hint">Это демо: дело останется только в этой вкладке.</p>
+      <p class="sr-only" aria-live="polite" id="first-task-live"></p>
+    </form>
+  </div>
+</section>
+
+<!-- 7. Principles -->
+<section class="principles section" aria-labelledby="principles-title">
+  <div class="wrap">
+    <h2 class="statement" id="principles-title" data-split>Меньше искать. <span class="muted">Больше делать.</span></h2>
+    <ul class="pr-list">
+      <li data-reveal><b>Своя система, без сложности.</b> Задачи, привычки, проекты, финансы и заметки собраны в понятные разделы.</li>
+      <li data-reveal><b>Внимание на следующем шаге.</b> Приоритеты, сроки и расписание помогают видеть, за что взяться сейчас.</li>
+      <li data-reveal><b>Важные детали под рукой.</b> Идеям, планам и небольшим заметкам есть место рядом с делами.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section class="faq section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="faq-intro" data-reveal>
+      <p class="kicker">Вопросы</p>
+      <h2 class="h2" id="faq-title">Разберёмся.</h2>
+      <p>Больше о продукте расскажет команда Tododay.</p>
+      <a class="btn-quiet" href="https://www.instagram.com/tododay.kz/" target="_blank" rel="noopener noreferrer">Написать в Instagram <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="faq-list" data-reveal>
+      <details>
+        <summary>Что можно попробовать на этой странице?<span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body"><div><p>Откройте демо: отмечайте задачи, добавляйте свои, ставьте привычки и смотрите бюджет. Это локальный пример интерфейса, данные никуда не отправляются.</p></div></div>
+      </details>
+      <details>
+        <summary>Где скачать приложение?<span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body"><div><p>Ссылок на магазины и веб-версию на этой странице пока нет. Актуальные способы установки уточняйте у команды Tododay в Instagram.</p></div></div>
+      </details>
+      <details>
+        <summary>Сохранятся ли изменения в демо?<span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body"><div><p>Изменения живут, пока открыта страница. Перезагрузка или кнопка «Начать заново» возвращают исходный пример. Регистрация не нужна.</p></div></div>
+      </details>
+      <details>
+        <summary>Можно ли пользоваться на компьютере?<span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body"><div><p>На странице показаны мобильный и компьютерный интерфейсы. О веб-версии и синхронизации лучше спросить команду Tododay.</p></div></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Final CTA -->
+<section class="final" aria-labelledby="final-title">
+  <div class="final-panel">
+    <div class="final-grain" aria-hidden="true"></div>
+    <div class="final-inner" data-reveal>
+      <h2 class="h2" id="final-title">Планы на день. <span class="muted">Время для себя.</span></h2>
+      <p class="lead">Откройте демо и соберите свой день — это займёт минуту.</p>
+      <button class="btn btn-light" type="button" data-open-demo>
+        Открыть демо
+        <span class="btn-arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span>
+      </button>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 10. Footer -->
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-word" aria-hidden="true">tododay</p>
+    <div class="footer-row">
+      <a class="logo" href="#top" aria-label="Tododay — наверх"><span class="logo-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span><span>tododay</span></a>
+      <nav aria-label="Навигация в подвале">
+        <a href="#features">Возможности</a>
+        <a href="#how">Как это работает</a>
+        <a href="#faq">Вопросы</a>
+        <a href="https://www.instagram.com/tododay.kz/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
+    </div>
+    <p class="footer-note">Это интерактивная страница Tododay. Все задачи, суммы и показатели на макетах — демонстрационные данные.</p>
+  </div>
+</footer>
+
+<!-- Demo window -->
+<dialog class="demo" id="demo" aria-labelledby="demo-title" aria-describedby="demo-intro">
+  <div class="demo-sheet">
+    <div class="demo-top">
+      <div>
+        <p class="demo-eyebrow">Tododay · интерактивное демо</p>
+        <h2 id="demo-title">План на день</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close-demo aria-label="Закрыть демо"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="demo-tabs" role="tablist" aria-label="Разделы демо">
+      <span class="seg-pill" aria-hidden="true"></span>
+      <button role="tab" id="tab-tasks" aria-controls="panel-tasks" aria-selected="true">Задачи на день</button>
+      <button role="tab" id="tab-habits" aria-controls="panel-habits" aria-selected="false" tabindex="-1">Привычки</button>
+      <button role="tab" id="tab-budget" aria-controls="panel-budget" aria-selected="false" tabindex="-1">Бюджет</button>
+    </div>
+    <div class="demo-body">
+      <p class="demo-intro" id="demo-intro">Соберите небольшой план. Это демоданные: изменения останутся только на открытой странице.</p>
+
+      <section class="demo-panel" id="panel-tasks" role="tabpanel" aria-labelledby="tab-tasks" tabindex="0">
+        <div class="dp-head"><b>Главное сегодня</b><span id="demo-progress" aria-live="polite">1 из 3 готово</span></div>
+        <span class="bar dp-bar"><i id="demo-meter"></i></span>
+        <ul class="dp-tasks" id="demo-task-list"></ul>
+        <form class="dp-add" id="add-task" novalidate>
+          <label class="sr-only" for="new-task">Новое дело</label>
+          <input id="new-task" maxlength="100" placeholder="Добавить дело, например «позвонить близким»" autocomplete="off">
+          <button class="btn btn-dusk btn-sm" type="submit"><svg aria-hidden="true"><use href="#i-plus"/></svg>Добавить</button>
+        </form>
+        <p class="dp-error" id="add-error" role="alert"></p>
+      </section>
+
+      <section class="demo-panel" id="panel-habits" role="tabpanel" aria-labelledby="tab-habits" tabindex="0" hidden>
+        <div class="dp-head"><b>Неделя привычек</b><span>4–10 декабря</span></div>
+        <div class="dh-grid" id="demo-habits"></div>
+        <p class="dp-note">Небольшой шаг для себя — сегодня. Отметьте кружок в последнем столбце.</p>
+      </section>
+
+      <section class="demo-panel" id="panel-budget" role="tabpanel" aria-labelledby="tab-budget" tabindex="0" hidden>
+        <div class="db-top">
+          <div class="db-ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle class="db-fg" cx="60" cy="60" r="50" pathLength="100"/></svg>
+            <span>57%</span>
+          </div>
+          <div>
+            <p class="db-cap">Осталось в бюджете · пример</p>
+            <p class="db-sum">42 800 ₸</p>
+            <p class="db-sub">Потрачено 57 200 ₸ из 100 000 ₸</p>
+          </div>
+        </div>
+        <ul class="db-cats">
+          <li><span>Продукты</span><span class="bar"><i style="--p:56%"></i></span><b>32 000 ₸</b></li>
+          <li><span>Транспорт</span><span class="bar"><i style="--p:27%"></i></span><b>15 200 ₸</b></li>
+          <li><span>Другое</span><span class="bar"><i style="--p:17%"></i></span><b>10 000 ₸</b></li>
+        </ul>
+        <div class="db-recent">
+          <p class="dp-head"><b>Последние траты</b></p>
+          <div class="db-row"><span><b>Продукты</b><small>Сегодня · покупки</small></span><b>−4 500 ₸</b></div>
+          <div class="db-row"><span><b>Транспорт</b><small>Вчера · поездка</small></span><b>−1 200 ₸</b></div>
+        </div>
+      </section>
+    </div>
+    <div class="demo-foot">
+      <small>Пример интерфейса. Без регистрации и отправки данных.</small>
+      <button type="button" class="reset" id="reset-demo">Начать заново</button>
+    </div>
+    <p class="sr-only" id="demo-announcement" aria-live="polite"></p>
+  </div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" hidden><span class="toast-medal" aria-hidden="true"><svg><use href="#i-check"/></svg></span><span class="toast-text"></span></div>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/spring.js" defer></script>
+<script src="js/celebrate.js" defer></script>
+<script src="js/demo.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/motion.js" defer></script>
+</body>
+</html>
