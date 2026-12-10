@@ -1,0 +1,26 @@
+{
+  "loaded": {
+    "font": true,
+    "gsap": true,
+    "trigger": true,
+    "overflow": false
+  },
+  "progress": "2 из 4 готово",
+  "habitNames": [
+    {
+      "visible": "Отметить",
+      "label": "Отметить привычку: Прочитать 10 страниц"
+    },
+    {
+      "visible": "Отметить",
+      "label": "Отметить привычку: Выйти на прогулку"
+    },
+    {
+      "visible": "Готово",
+      "label": "Готово — снять отметку: Выпить стакан воды"
+    }
+  ],
+  "dialogClosed": true,
+  "errors": [],
+  "remoteRequests": []
+}

@@ -1,0 +1,16 @@
+{
+  "360": {
+    "overflow": false,
+    "phoneTop": 576.484375,
+    "phoneBottom": 1183.5,
+    "noteBottom": 512.25,
+    "linksTop": 1223
+  },
+  "1440": {
+    "overflow": false,
+    "phoneTop": 132,
+    "phoneBottom": 782.375,
+    "noteBottom": 704.640625,
+    "linksTop": 798
+  }
+}
