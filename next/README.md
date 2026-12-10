@@ -1,10 +1,8 @@
 # Tododay next: hero prototype
 
-First screen of the new direction: dark page, four day gradients (Туман, Абрикос, Мох, Сумерки), a Three.js aluminium phone lit by a moving sun.
+First screen of the new direction, modelled on the calm, detail-first feel of Things 3.
 
-- Open `next/index.html` directly or serve the repo root: `python3 -m http.server 8765`, then http://127.0.0.1:8765/next/
-- Compare the accent: add `?accent=coral` to the URL.
-- `src/hero.js` is the source; `hero.js` is the bundle (Three.js 0.170 inside, no network requests). Rebuild:
-  `npx esbuild next/src/hero.js --bundle --minify --format=iife --target=es2020 --outfile=next/hero.js` (needs `three@0.170.0` installed).
-
-Gradient values: Moss and Dusk are taken from the reference images; Fog and Apricot are proposals.
+- Colour: the Moss gradient (#E3E9D6 → #5F7A52) is the base; Dusk (#8D99AE → #23253A) is the accent for buttons and dark blocks. No other gradients.
+- Type: Inter (variable, optical sizes), local files in `fonts/` under the OFL.
+- Phone: built in HTML and CSS, so the interface text is real and sharp. Tasks can be ticked.
+- Open `next/index.html` directly, or serve the repo root with `python3 -m http.server 8765` and visit http://127.0.0.1:8765/next/
