@@ -11,6 +11,9 @@
     return;
   }
   gsap.registerPlugin(ScrollTrigger);
+  // Hero entrance runs now; scroll scenes are built after the first frame so the
+  // initial render is not one long task.
+  const later = fn => requestAnimationFrame(() => setTimeout(fn, 0));
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const EASE = 'expo.out';
@@ -25,7 +28,7 @@
     .fromTo('[data-hero-layer="2"], [data-hero-layer="3"], [data-hero-layer="4"]', { y: 40, opacity: 0, scale: .94 }, { y: 0, opacity: 1, scale: 1, duration: 1.1, stagger: .12 }, .7);
 
   // Quiet idle float of the floating cards (slow, small, out of phase).
-  $$('.card-float, .chip-focus').forEach((el, i) => {
+  if (matchMedia('(min-width: 901px)').matches) $$('.card-float, .chip-focus').forEach((el, i) => {
     gsap.to(el, { y: i % 2 ? 7 : -7, duration: 4 + i * .7, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.8 + i * .3 });
   });
 
@@ -33,10 +36,11 @@
   gsap.to('.hero-copy', { yPercent: -10, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('[data-stage]', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
+  later(() => {
   /* ---------- showcase: the window straightens and opens ---------- */
   const win = $('[data-window]');
-  gsap.fromTo(win, { rotateX: 22, scale: .86, y: 60, opacity: .4 }, {
-    rotateX: 0, scale: 1, y: 0, opacity: 1, ease: 'none',
+  gsap.fromTo(win, { rotateX: 22, scale: .86, y: 60 }, {
+    rotateX: 0, scale: 1, y: 0, ease: 'none',
     scrollTrigger: { trigger: '[data-window-stage]', start: 'top 98%', end: 'top 30%', scrub: .5 }
   });
   gsap.from($$('.wm-card', win), {
@@ -66,8 +70,10 @@
       });
       if (node.nodeType === 1) { node.textContent = ''; node.append(frag); } else node.replaceWith(frag);
     });
-    gsap.fromTo(words, { opacity: .12, y: 24 }, {
-      opacity: 1, y: 0, stagger: .12, ease: 'none',
+    // Colour, not opacity: the start tone keeps 3:1 against the paper (large text),
+    // so the line stays readable at any scroll position.
+    gsap.fromTo(words, { color: '#858C7F', y: 24 }, {
+      color: (i, el) => getComputedStyle(el.parentNode).color, y: 0, stagger: .12, ease: 'none',
       scrollTrigger: { trigger: st, start: 'top 85%', end: 'bottom 55%', scrub: .4 }
     });
   }
@@ -90,4 +96,5 @@
 
   // Fonts can change line breaks; re-measure once they are in.
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
+  });
 })();

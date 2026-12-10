@@ -248,7 +248,7 @@
       e.preventDefault(); if (busy) return;
       const v = input.value.trim();
       if (v.length < 2) {
-        setErr('Напишите, что хотите сделать, хотя бы пару слов.');
+        setErr('Напишите, что нужно сделать.');
         if (window.gsap && motion()) gsap.fromTo(input, { x: 0 }, { keyframes: { x: [0, -6, 6, -3, 0] }, duration: .3, ease: 'none' });
         input.focus(); return;
       }
