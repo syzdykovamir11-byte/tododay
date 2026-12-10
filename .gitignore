@@ -1,0 +1,5 @@
+.DS_Store
+.design-loop/
+.design-loop-v8/
+__pycache__/
+*.pyc
