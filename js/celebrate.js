@@ -1,11 +1,11 @@
 /* Reward moment: palette confetti on one canvas, plus a short toast.
-   Ported from the v10 burst; colours limited to Moss, sage, Dusk and ivory.
+   Ported from the v10 burst; colours limited to moss, sage, olive, forest and ivory.
    Under reduced motion only the toast appears. */
 (() => {
   'use strict';
   const T = window.tododay = window.tododay || {};
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const PALETTE = [['#5F7A52', 28], ['#9CAE8D', 20], ['#D3DCC4', 16], ['#23253A', 14], ['#8D99AE', 12], ['#FBFBF8', 10]];
+  const PALETTE = [['#5F7A52', 28], ['#9CB08C', 20], ['#C9D3BC', 16], ['#1F2B1D', 14], ['#6A6840', 12], ['#FBFBF8', 10]];
   const pick = () => { let r = Math.random() * 100; for (const [c, w] of PALETTE) { if ((r -= w) < 0) return c; } return PALETTE[0][0]; };
   const rnd = (a, b) => a + Math.random() * (b - a);
   let parts = [], cv = null, cx = null, running = false, last = 0, dpr = 1;
@@ -64,16 +64,14 @@
     toast.querySelector('.toast-text').textContent = text;
     const h = host(); if (toast.parentNode !== h) h.append(toast);
     toast.hidden = false;
-    if (window.gsap && !reduced.matches) {
-      gsap.killTweensOf(toast);
-      gsap.fromTo(toast, { y: 24, opacity: 0, scale: .96 }, { y: 0, opacity: 1, scale: 1, duration: .42, ease: 'expo.out' });
-    }
+    toast.classList.remove('is-out', 'is-in'); void toast.offsetWidth; toast.classList.add('is-in');
     clearTimeout(tid); tid = setTimeout(hide, ms);
   }
   function hide() {
     if (toast.hidden) return;
-    if (window.gsap && !reduced.matches) gsap.to(toast, { y: 24, opacity: 0, duration: .26, ease: 'power2.in', onComplete: () => { toast.hidden = true; } });
-    else toast.hidden = true;
+    if (reduced.matches || !document.documentElement.classList.contains('motion')) { toast.hidden = true; return; }
+    toast.classList.remove('is-in'); toast.classList.add('is-out');
+    toast.addEventListener('animationend', () => { if (toast.classList.contains('is-out')) { toast.hidden = true; toast.classList.remove('is-out'); } }, { once: true });
   }
   if (toast) {
     toast.addEventListener('pointerenter', () => clearTimeout(tid));

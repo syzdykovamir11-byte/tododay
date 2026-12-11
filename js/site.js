@@ -1,300 +1,326 @@
-/* Page interactions that work without GSAP: navigation, hero product UI,
-   bento widgets, walkthrough, first-task form, FAQ and reveal-on-scroll. */
+/* Page behaviour for v12. No animation library: one rAF-throttled scroll loop
+   drives the navigation, the product film and the statement; everything else
+   is events, IntersectionObserver and CSS transitions. */
 (() => {
   'use strict';
   const T = window.tododay = window.tododay || {};
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const motion = () => !reduced.matches;
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = () => root.classList.contains('motion') && !reduced.matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const days = n => (n % 10 === 1 && n % 100 !== 11) ? 'день' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'дня' : 'дней';
+  const marks = n => (n % 10 === 1 && n % 100 !== 11) ? 'отметка' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'отметки' : 'отметок';
+  const celebrate = (el, o) => T.celebrate && T.celebrate(el, o);
+  const toast = t => T.toast && T.toast(t);
 
   /* ---------- navigation ---------- */
-  const navWrap = $('.nav-wrap'), links = $('.nav-links'), pill = $('.nav-pill');
-  const navLinks = $$('a', links);
-  const px = new Spring(0, { response: .34, onUpdate: v => { pill.style.transform = `translateX(${v}px)`; } });
-  const pw = new Spring(0, { response: .34, onUpdate: v => { pill.style.width = v + 'px'; } });
-  let activeLink = null, hovering = null;
-  function pillTo(a, instant) {
-    if (!a) { pill.style.opacity = 0; return; }
-    const wasHidden = pill.style.opacity !== '1';
-    pill.style.opacity = 1;
-    if (instant || wasHidden || reduced.matches) { px.set(a.offsetLeft); pw.set(a.offsetWidth); }
-    else { px.to(a.offsetLeft); pw.to(a.offsetWidth); }
+  const nav = $('[data-nav]');
+  let lastY = scrollY;
+  let navHold = 0;   // an anchor jump scrolls down; keep the nav visible meanwhile
+  function navUpdate(y) {
+    nav.classList.toggle('is-scrolled', y > 12);
+    if (y > lastY + 6 && y > 480 && performance.now() > navHold && !nav.contains(document.activeElement)) nav.classList.add('is-hidden');
+    else if (y < lastY - 6 || y < 480) nav.classList.remove('is-hidden');
+    lastY = y;
   }
-  navLinks.forEach(a => {
-    a.addEventListener('pointerenter', () => { hovering = a; pillTo(a); });
-    a.addEventListener('focus', () => { hovering = a; pillTo(a); });
-  });
-  links.addEventListener('pointerleave', () => { hovering = null; pillTo(activeLink); });
-  links.addEventListener('focusout', () => { hovering = null; pillTo(activeLink); });
-
-  // Active section follows reading position.
+  nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
+  nav.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) navHold = performance.now() + 1400; });
+  const navLinks = $$('.nav-links a');
   const sections = navLinks.map(a => $(a.getAttribute('href'))).filter(Boolean);
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      const a = navLinks.find(l => l.getAttribute('href') === '#' + en.target.id);
-      if (en.isIntersecting) {
-        navLinks.forEach(l => l.removeAttribute('aria-current'));
-        a.setAttribute('aria-current', 'true'); activeLink = a;
-      } else if (a === activeLink) { a.removeAttribute('aria-current'); activeLink = null; }
-    });
-    if (!hovering) pillTo(activeLink);
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  sections.forEach(s => io.observe(s));
-
-  // Compact after the first screen; hide while reading down, return on the way up.
-  let lastY = scrollY, ticking = false;
-  function onScroll() {
-    ticking = false;
-    const y = scrollY, dy = y - lastY;
-    navWrap.classList.toggle('is-scrolled', y > 24);
-    const focusInside = navWrap.contains(document.activeElement);
-    if (y > innerHeight * .9 && dy > 6 && !focusInside) navWrap.classList.add('is-hidden');
-    else if (dy < -6 || y < innerHeight * .5) navWrap.classList.remove('is-hidden');
-    if (Math.abs(dy) > 6) lastY = y;
-  }
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  navWrap.addEventListener('focusin', () => navWrap.classList.remove('is-hidden'));
-  onScroll();
-
-  /* ---------- buttons: press on pointerdown, spring magnet on fine pointers ---------- */
-  $$('.btn').forEach(b => {
-    b.addEventListener('pointerdown', () => b.classList.add('is-pressed'));
-    ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(t => b.addEventListener(t, () => b.classList.remove('is-pressed')));
-  });
-  if (fine.matches) {
-    $$('.btn-dusk:not(.btn-sm), .btn-light').forEach(b => {
-      const sx = new Spring(0, { response: .4, onUpdate: v => b.style.setProperty('--mx', v.toFixed(2) + 'px') });
-      const sy = new Spring(0, { response: .4, onUpdate: v => b.style.setProperty('--my', v.toFixed(2) + 'px') });
-      b.addEventListener('pointermove', e => {
-        if (!motion()) return;
-        const r = b.getBoundingClientRect();
-        sx.to(Math.max(-8, Math.min(8, (e.clientX - r.left - r.width / 2) * .18)));
-        sy.to(Math.max(-6, Math.min(6, (e.clientY - r.top - r.height / 2) * .3)));
+  const navIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      navLinks.forEach(a => {
+        if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
       });
-      b.addEventListener('pointerleave', () => { sx.to(0); sy.to(0); });
     });
-  }
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => navIO.observe(s));
 
-  /* ---------- hero: tickable phone, live focus chip, depth on pointer ---------- */
-  const today = $('[data-today]');
-  const heroItems = $$('.task', today);
-  const doneEl = $('[data-done]', today), totalEl = $('[data-total]', today), meterEl = $('[data-meter]', today);
-  function syncHero() {
-    const shown = heroItems.filter(i => i.offsetParent !== null);
-    const n = shown.filter(i => i.classList.contains('done')).length;
-    doneEl.textContent = n; totalEl.textContent = shown.length;
-    meterEl.style.setProperty('--p', (n / shown.length * 100) + '%');
-  }
-  function toggleRow(li, on, user) {
-    on = on ?? !li.classList.contains('done');
-    const btn = $('.check', li);
-    li.classList.toggle('done', on); btn.setAttribute('aria-pressed', String(on));
-    if (on) T.pop(btn);
-    if (on && user && T.celebrate) T.celebrate(btn, { count: 22 });
-  }
-  heroItems.forEach(li => $('.check', li).addEventListener('click', () => { li.dataset.touched = 1; toggleRow(li, null, true); syncHero(); }));
-  addEventListener('resize', syncHero);
-  syncHero();
-  T.heroAutoplay = () => {
-    [0, 1].forEach((i, k) => setTimeout(() => { if (!heroItems[i].dataset.touched) { toggleRow(heroItems[i], true); syncHero(); } }, reduced.matches ? 0 : 1500 + k * 900));
-  };
-  if (!document.documentElement.classList.contains('js-motion')) T.heroAutoplay();
+  /* ---------- reveal ---------- */
+  const revealIO = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); revealIO.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+  $$('[data-reveal]').forEach(el => revealIO.observe(el));
 
-  // Focus chip counts down in real time while visible.
-  const chipTime = $('[data-hero-timer]'), chipRing = $('.chip-focus .ring-fg');
-  let chipLeft = 25 * 60, chipVisible = true;
-  new IntersectionObserver(e => { chipVisible = e[0].isIntersecting; }).observe($('.hero'));
-  const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
-  setInterval(() => {
-    if (!chipVisible || document.hidden) return;
+  /* ---------- 3. product film ---------- */
+  const film = $('[data-film]');
+  const stage = $('.film-stage', film), head = $('.film-head', film), fw = $('[data-fw]', film);
+  const caps = $$('.cap', film), scenes = $$('.scene', film), mods = $$('.win-side li', film);
+  const clock = $('[data-clock]', film), place = $('[data-win-place]', film);
+  const TIMES = [480, 670, 1110, 1290], END = 1320, START = 480;
+  const PLACES = ['Сегодня', 'Фокус', 'Привычки', 'Итоги'];
+  let ch = -1, shown = TIMES[0], clockRaf = 0;
+  const hhmm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(Math.round(m % 60)).padStart(2, '0');
+
+  function fit() {
+    const cs = getComputedStyle(stage), fcs = getComputedStyle(fw);
+    const ww = parseFloat(fcs.getPropertyValue('--ww')), wh = parseFloat(fcs.getPropertyValue('--wh'));
+    const availW = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const availH = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - head.offsetHeight - parseFloat(cs.rowGap || 0);
+    fw.style.setProperty('--s', clamp(Math.min(availW / ww, availH / wh), .4, 1).toFixed(4));
+  }
+  function runClock(to) {
+    cancelAnimationFrame(clockRaf);
+    if (!motion()) { shown = to; clock.textContent = hhmm(to); return; }
+    const from = shown, t0 = performance.now(), dur = 700;
+    const step = now => {
+      const k = clamp((now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      shown = from + (to - from) * e;
+      clock.textContent = hhmm(Math.round(shown / 5) * 5);
+      if (k < 1) clockRaf = requestAnimationFrame(step); else clock.textContent = hhmm(to);
+    };
+    clockRaf = requestAnimationFrame(step);
+  }
+  function setChapter(i) {
+    if (i === ch) return;
+    ch = i; film.dataset.ch = i;
+    caps.forEach((c, k) => c.classList.toggle('is-on', k === i));
+    scenes.forEach((s, k) => {
+      const was = s.classList.contains('is-on');
+      s.classList.toggle('is-on', k === i); s.inert = k !== i;
+      // the outgoing scene keeps rendering for its fade, then is skipped entirely
+      if (was && k !== i) { s.classList.add('is-leaving'); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('is-leaving'), 700); }
+    });
+    mods.forEach(m => m.classList.toggle('on', (m.dataset.mod || '').split(' ').includes(String(i))));
+    place.textContent = PLACES[i];
+    runClock(TIMES[i]);
+  }
+  function filmUpdate() {
+    const r = film.getBoundingClientRect();
+    const total = film.offsetHeight - innerHeight;
+    const p = clamp(-r.top / total);
+    film.classList.toggle('is-live', r.top < -20);
+    const i = Math.min(3, Math.floor(p * 4));
+    setChapter(i);
+    // the sun moves continuously between chapter times
+    const local = clamp(p * 4 - i), next = i < 3 ? TIMES[i + 1] : END;
+    const minutes = TIMES[i] + (next - TIMES[i]) * local;
+    stage.style.setProperty('--day', ((minutes - START) / (END - START)).toFixed(4));
+  }
+  setChapter(0);
+
+  // hero chip: a real 25-minute countdown while the hero is on screen
+  const chipT = $('[data-chip-timer]'), chipRing = $('.fl-ring-fg');
+  const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  let chipLeft = 25 * 60 - 1;
+  if (chipT && chipRing) setInterval(() => {
+    if (document.hidden || film.classList.contains('is-live') || scrollY > innerHeight) return;
     chipLeft = chipLeft > 0 ? chipLeft - 1 : 25 * 60;
-    chipTime.textContent = fmt(chipLeft);
+    chipT.textContent = mmss(chipLeft);
     chipRing.style.setProperty('--off', ((1 - chipLeft / 1500) * 100).toFixed(2));
   }, 1000);
 
-  // Layers drift with the pointer at different depths (springs, so it never jumps).
-  const stage = $('[data-stage]');
-  if (stage && fine.matches) {
-    const layers = $$('[data-depth]', stage).map(el => {
-      const d = parseFloat(el.dataset.depth);
-      const x = new Spring(0, { response: .9 }), y = new Spring(0, { response: .9 });
-      const apply = () => { el.style.translate = `${x.value.toFixed(2)}px ${y.value.toFixed(2)}px`; };
-      x.onUpdate = apply; y.onUpdate = apply;
-      return { d, x, y };
+  /* ---------- 4. statement: words light up with scroll ---------- */
+  const st = $('[data-words]');
+  const words = [];
+  (function split(node) {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (!part.trim()) { frag.append(part); return; }
+          const w = document.createElement('span'); w.className = 'w'; w.textContent = part; words.push(w); frag.append(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) split(n);
     });
-    addEventListener('pointermove', e => {
-      if (!motion() || scrollY > innerHeight) return;
-      const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
-      layers.forEach(l => { l.x.to(-nx * 10 * l.d); l.y.to(-ny * 8 * l.d); });
-    }, { passive: true });
+  })(st);
+  function wordsUpdate() {
+    if (!motion()) { words.forEach(w => w.classList.add('is-lit')); return; }
+    const r = st.getBoundingClientRect();
+    const p = clamp((innerHeight * .88 - r.top) / (r.height + innerHeight * .3));
+    const n = Math.round(p * words.length);
+    words.forEach((w, k) => w.classList.toggle('is-lit', k < n));
   }
 
-  /* ---------- bento: three main tasks ---------- */
-  const mini = $('[data-mini-tasks]');
-  if (mini) {
-    const rows = $$('.task', mini), c = $('[data-c]', mini);
-    const sync = () => { c.textContent = rows.filter(r => r.classList.contains('done')).length; };
-    rows.forEach(li => $('.check', li).addEventListener('click', () => {
-      toggleRow(li, null, false); sync();
-      const btn = $('.check', li);
-      if (li.classList.contains('done') && T.celebrate) T.celebrate(btn, { count: rows.every(r => r.classList.contains('done')) ? 60 : 22 });
-      if (rows.every(r => r.classList.contains('done')) && T.toast) T.toast('Три главных дела сделаны.');
-    }));
+  /* ---------- one scroll loop ---------- */
+  let near = { film: true, words: false }, ticking = false;
+  new IntersectionObserver(es => es.forEach(e => { near[e.target === film ? 'film' : 'words'] = e.isIntersecting; }), { rootMargin: '200px 0px' })
+    .observe(film);
+  new IntersectionObserver(es => es.forEach(e => { near.words = e.isIntersecting; if (e.isIntersecting) wordsUpdate(); }), { rootMargin: '100px 0px' }).observe(st);
+  function frame() {
+    ticking = false;
+    navUpdate(scrollY);
+    if (near.film) filmUpdate();
+    if (near.words) wordsUpdate();
   }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', () => { fit(); frame(); });
+  fit(); frame(); wordsUpdate();
+  if (document.fonts) document.fonts.ready.then(() => { fit(); frame(); });
 
-  /* ---------- bento: habits ---------- */
-  const habitNote = $('[data-habit-note]');
-  $$('[data-habits] .hg-today').forEach(b => b.addEventListener('click', () => {
-    const on = b.getAttribute('aria-pressed') !== 'true';
-    b.setAttribute('aria-pressed', String(on));
-    const name = b.closest('[data-habit]').dataset.habit;
-    const row = b.closest('.hg-row'); let n = on ? 1 : 0;
-    for (const i of $$('i', row).reverse()) { if (i.classList.contains('on')) n++; else break; }
-    habitNote.textContent = on ? `${name}: серия ${n} ${n === 1 ? 'день' : n < 5 ? 'дня' : 'дней'}.` : `${name}: отметка снята.`;
-    if (on && T.celebrate) T.celebrate(b, { count: 20 });
+  /* ---------- 5. day sheet ---------- */
+  const sheet = $('[data-sheet]');
+  const sheetTasks = $$('.task', sheet);
+  const sDone = $('[data-sheet-done]', sheet), sMeter = $('[data-sheet-meter]', sheet), sLive = $('[data-sheet-live]', sheet);
+  function sheetSync() {
+    const n = sheetTasks.filter(t => t.classList.contains('done')).length;
+    sDone.textContent = n;
+    sMeter.style.setProperty('--p', (n / sheetTasks.length * 100) + '%');
+    return n;
+  }
+  sheetTasks.forEach(li => {
+    const btn = $('.check', li), title = $('.t-title', li).textContent;
+    btn.addEventListener('click', () => {
+      const on = !li.classList.contains('done');
+      li.classList.toggle('done', on); btn.setAttribute('aria-pressed', String(on));
+      const n = sheetSync();
+      if (on) {
+        T.pop && T.pop(btn);
+        if (n === sheetTasks.length) { celebrate(btn, { count: 70 }); toast('Все дела на сегодня готовы. Время для себя.'); }
+        else celebrate(btn, { count: 22 });
+        sLive.textContent = 'Готово: ' + title + '. ' + n + ' из ' + sheetTasks.length;
+      } else sLive.textContent = 'Отметка снята: ' + title;
+    });
+  });
+
+  /* ---------- 6. habits ---------- */
+  const HABITS = [
+    { name: 'Прочитать 10 страниц', week: [1, 1, 1, 1, 1, 1], today: false, main: true },
+    { name: 'Выйти на прогулку', week: [1, 1, 1, 1, 1, 0], today: false },
+    { name: 'Выпить стакан воды', week: [1, 1, 1, 1, 0, 0], today: true },
+  ];
+  const streakOf = h => { const d = [...h.week, h.today ? 1 : 0]; let i = d.length - 1, n = 0; if (!d[i]) i--; while (i >= 0 && d[i]) { n++; i--; } return n; };
+  const streakText = n => n ? 'серия ' + n + ' ' + days(n) : 'начните серию сегодня';
+
+  // 24 weeks x 7 days of the reading habit; columns are weeks, today is Thursday of the last one
+  const yearEl = $('[data-year]'), yearCount = $('[data-year-count]'), yearWord = $('[data-year-word]');
+  const WEEKS = 24, TODAY = (WEEKS - 1) * 7 + 3;
+  const cells = [];
+  let seed = 7;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let k = 0; k < WEEKS * 7; k++) {
+    const i = document.createElement('i');
+    if (k > TODAY) i.className = 'fut';
+    else if (k === TODAY) i.className = 'today';
+    else if (k >= TODAY - 6) i.className = 'on';          // the current six-day streak
+    else if (k === TODAY - 7) i.className = '';            // the gap before it
+    else if (rnd() < .74) i.className = 'on';
+    cells.push(i); yearEl.append(i);
+  }
+  const yearSync = () => { const n = cells.filter(c => c.classList.contains('on')).length; yearCount.textContent = n; yearWord.textContent = marks(n); };
+  yearSync();
+
+  const streakNum = $('[data-streak]'), streakTxt = $('[data-streak-text]'), hLive = $('[data-habit-live]');
+  const weekEl = $('[data-week]');
+  const headRow = document.createElement('div'); headRow.className = 'wk-row wk-head'; headRow.setAttribute('aria-hidden', 'true');
+  headRow.innerHTML = '<span></span>' + ['П', 'С', 'В', 'П', 'В', 'С', 'Ч'].map(d => `<span>${d}</span>`).join('');
+  weekEl.append(headRow);
+  HABITS.forEach(h => {
+    const row = document.createElement('div'); row.className = 'wk-row';
+    const name = document.createElement('span'); name.className = 'wk-name';
+    name.innerHTML = '<span></span><small></small>'; name.firstChild.textContent = h.name; name.lastChild.textContent = streakText(streakOf(h));
+    row.append(name);
+    h.week.forEach(on => { const i = document.createElement('i'); if (on) i.className = 'on'; row.append(i); });
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'wk-today'; b.setAttribute('aria-pressed', String(h.today));
+    b.innerHTML = '<svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only"></span>';
+    $('.sr-only', b).textContent = 'Отметить сегодня: ' + h.name;
+    b.addEventListener('click', () => {
+      h.today = !h.today; b.setAttribute('aria-pressed', String(h.today));
+      const s = streakOf(h); name.lastChild.textContent = streakText(s);
+      if (h.main) {
+        cells[TODAY].classList.toggle('on', h.today); yearSync();
+        streakNum.textContent = s || 0; streakTxt.textContent = s + ' ' + days(s) + ' подряд';
+        if (motion()) { streakNum.classList.remove('is-bump'); void streakNum.offsetWidth; streakNum.classList.add('is-bump'); }
+      }
+      if (h.today) { celebrate(b, { count: 26 }); hLive.textContent = h.name + ': готово, ' + streakText(s); }
+      else hLive.textContent = h.name + ': отметка снята';
+      if (h.today && HABITS.every(x => x.today)) toast('Все привычки на сегодня отмечены.');
+    });
+    row.append(b);
+    weekEl.append(row);
+  });
+
+  /* ---------- 7. index with previews ---------- */
+  const ixBtns = $$('.ix-btn');
+  const pvBox = $('[data-previews]');
+  const pvs = ixBtns.map(b => $('#' + b.getAttribute('aria-controls')));
+  const small = matchMedia('(max-width: 960px)');
+  let ix = 0;
+  function placePreviews() {
+    pvs.forEach((pv, k) => {
+      const slot = $('.ix-slot', ixBtns[k].parentNode);
+      if (small.matches) slot.append(pv); else pvBox.append(pv);
+    });
+  }
+  function showIx(i, toggle) {
+    const closing = toggle && small.matches && i === ix && ixBtns[i].getAttribute('aria-expanded') === 'true';
+    ix = i;
+    ixBtns.forEach((b, k) => {
+      const on = k === i && !closing;
+      b.setAttribute('aria-expanded', String(on));
+      pvs[k].hidden = !on; pvs[k].classList.toggle('is-on', on);
+    });
+  }
+  ixBtns.forEach((b, i) => {
+    b.addEventListener('click', () => showIx(i, true));
+    let t = 0;
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !small.matches) { clearTimeout(t); t = setTimeout(() => showIx(i), 140); } });
+    b.addEventListener('pointerleave', () => clearTimeout(t));
+  });
+  placePreviews();
+  small.addEventListener('change', placePreviews);
+
+  // notes folders
+  const folders = $$('[data-folder]');
+  folders.forEach(f => f.addEventListener('click', () => {
+    folders.forEach(x => x.setAttribute('aria-pressed', String(x === f)));
+    $$('.nt-list li').forEach(li => { li.hidden = f.dataset.folder !== 'all' && li.dataset.f !== f.dataset.folder; });
   }));
 
-  /* ---------- bento: focus session ---------- */
-  const fz = $('[data-focus]');
-  if (fz) {
-    const time = $('[data-focus-time]', fz), btn = $('[data-focus-toggle]', fz), ring = $('.fz-fg', fz);
-    const label = $('span', btn), icon = $('use', btn);
-    let left = 1500, timer = 0;
-    const draw = () => { time.textContent = fmt(left); ring.style.setProperty('--off', ((1 - left / 1500) * 100).toFixed(2)); };
-    const stop = () => { clearInterval(timer); timer = 0; btn.setAttribute('aria-pressed', 'false'); label.textContent = left < 1500 ? 'Продолжить' : 'Начать'; icon.setAttribute('href', '#i-play'); };
-    btn.addEventListener('click', () => {
-      if (timer) { stop(); return; }
-      btn.setAttribute('aria-pressed', 'true'); label.textContent = 'Пауза'; icon.setAttribute('href', '#i-pause');
-      timer = setInterval(() => {
-        left--; draw();
-        if (left <= 0) { stop(); left = 1500; draw(); label.textContent = 'Начать'; T.toast && T.toast('Фокус-сессия завершена. Сделайте паузу.'); }
-      }, 1000);
-    });
-    draw();
-  }
-
-  /* ---------- bento: note folders (tabs filter the list) ---------- */
-  const ntTabs = $$('[data-note-tabs] [role=tab]'), notes = $$('[data-notes] li');
-  function folder(i, focus) {
-    ntTabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
-    const f = ntTabs[i].dataset.folder;
-    notes.forEach(n => { n.hidden = f !== 'all' && n.dataset.f !== f; });
-    if (focus) ntTabs[i].focus();
-  }
-  ntTabs.forEach((t, i) => {
-    t.addEventListener('click', () => folder(i));
-    t.addEventListener('keydown', e => {
-      let n = i;
-      if (e.key === 'ArrowRight') n = (i + 1) % ntTabs.length; else if (e.key === 'ArrowLeft') n = (i + ntTabs.length - 1) % ntTabs.length; else return;
-      e.preventDefault(); folder(n, true);
-    });
+  // focus session: a real 25-minute timer
+  const fx = $('[data-focus]');
+  const fxTime = $('[data-focus-time]', fx), fxState = $('[data-focus-state]', fx), fxBtn = $('[data-focus-toggle]', fx), fxRing = $('.fx-fg', fx);
+  fxState.setAttribute('aria-live', 'polite');
+  let fxLeft = 1500, fxRun = 0;
+  const fxDraw = () => {
+    fxTime.textContent = String(Math.floor(fxLeft / 60)).padStart(2, '0') + ':' + String(fxLeft % 60).padStart(2, '0');
+    fxRing.style.setProperty('--off', ((1 - fxLeft / 1500) * 100).toFixed(2));
+  };
+  const fxLabel = (run) => {
+    $('span', fxBtn).textContent = run ? 'Пауза' : (fxLeft < 1500 ? 'Продолжить' : 'Начать');
+    $('use', fxBtn).setAttribute('href', run ? '#i-pause' : '#i-play');
+  };
+  fxBtn.addEventListener('click', () => {
+    if (fxRun) { clearInterval(fxRun); fxRun = 0; fxState.textContent = 'на паузе'; fxLabel(false); return; }
+    fxState.textContent = 'идёт фокус'; fxLabel(true);
+    fxRun = setInterval(() => {
+      fxLeft = Math.max(0, fxLeft - 1); fxDraw();
+      if (!fxLeft) { clearInterval(fxRun); fxRun = 0; fxState.textContent = 'сессия завершена'; fxLabel(false); celebrate(fxBtn, { count: 50 }); toast('Фокус-сессия завершена. Сделайте перерыв.'); }
+    }, 1000);
   });
-
-  /* ---------- walkthrough ---------- */
-  const walk = $('.walk');
-  const steps = $$('.step', walk), screens = $$('.walk-device .scr', walk);
-  // Mobile: every step carries its own small screen (a static copy).
-  steps.forEach((s, i) => {
-    const shot = document.createElement('div'); shot.className = 'step-shot'; shot.setAttribute('aria-hidden', 'true');
-    const scr = screens[i].cloneNode(true); scr.classList.add('is-on');
-    $$('[data-typed]', scr).forEach(t => { t.textContent = 'Новое дело'; t.style.color = 'var(--ink-3)'; t.removeAttribute('data-typed'); });
-    $$('[data-typed-item]', scr).forEach(t => { t.classList.add('is-in'); t.removeAttribute('data-typed-item'); });
-    $$('.caret', scr).forEach(c => c.remove());
-    shot.append(scr); s.append(shot);
+  $('[data-focus-reset]', fx).addEventListener('click', () => {
+    clearInterval(fxRun); fxRun = 0; fxLeft = 1500; fxDraw(); fxState.textContent = 'готово к старту'; fxLabel(false);
   });
-  const typed = $('[data-typed]', walk), typedItem = $('[data-typed-item]', walk);
-  let typeTimer = 0;
-  function playTyping() {
-    clearInterval(typeTimer);
-    const text = 'Позвонить в банк';
-    typedItem.classList.remove('is-in');
-    if (reduced.matches) { typed.textContent = text; typedItem.classList.add('is-in'); return; }
-    let i = 0; typed.textContent = '';
-    typeTimer = setInterval(() => {
-      typed.textContent = text.slice(0, ++i);
-      if (i >= text.length) { clearInterval(typeTimer); setTimeout(() => { typedItem.classList.add('is-in'); typed.textContent = ''; }, 380); }
-    }, 70);
-  }
-  let stepNow = -1;
-  function setStep(i) {
-    if (i === stepNow) return;
-    stepNow = i;
-    steps.forEach((s, k) => s.classList.toggle('is-on', k === i));
-    screens.forEach((s, k) => s.classList.toggle('is-on', k === i));
-    if (i === 0) playTyping();
-  }
-  // The step crossing the middle of the viewport drives the sticky phone.
-  const stepIO = new IntersectionObserver(entries => {
-    entries.forEach(en => { if (en.isIntersecting) setStep(steps.indexOf(en.target)); });
-  }, { rootMargin: '-48% 0px -48% 0px' });
-  steps.forEach(s => stepIO.observe(s));
-  setStep(0);
+  fxDraw();
 
-  /* ---------- first task form ---------- */
+  /* ---------- 8. first task, written as a sentence ---------- */
   const form = $('#first-task');
-  if (form) {
-    const input = $('#first-task-title'), err = $('#first-task-error'), submit = $('.ff-submit', form), out = $('.ff-list', form), live = $('#first-task-live');
-    const WHEN = { morning: ['Утром', 'завтра утром'], day: ['Днём', 'завтра днём'], evening: ['Вечером', 'завтра вечером'] };
-    let added = 0, busy = false;
-    const setErr = msg => {
-      err.textContent = msg;
-      if (msg) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', 'first-task-error first-task-hint'); }
-      else { input.removeAttribute('aria-invalid'); input.setAttribute('aria-describedby', 'first-task-hint'); }
-    };
-    input.addEventListener('input', () => { if (err.textContent) setErr(''); });
-    form.addEventListener('submit', e => {
-      e.preventDefault(); if (busy) return;
-      const v = input.value.trim();
-      if (v.length < 2) {
-        setErr('Напишите, что нужно сделать.');
-        if (window.gsap && motion()) gsap.fromTo(input, { x: 0 }, { keyframes: { x: [0, -6, 6, -3, 0] }, duration: .3, ease: 'none' });
-        input.focus(); return;
-      }
-      if (added >= 5) { setErr('В демо можно добавить до пяти дел.'); return; }
-      setErr(''); busy = true; added++;
-      const w = WHEN[(form.querySelector('input[name=when]:checked') || {}).value] || WHEN.morning;
-      submit.classList.add('is-done');
-      const li = T.taskRow(v, false, 'Завтра · ' + w[0].toLowerCase());
-      $('.check', li).addEventListener('click', () => toggleRow(li, null, true));
-      out.append(li);
-      if (window.gsap && motion()) gsap.from(li, { y: 10, opacity: 0, duration: .36, ease: 'power3.out' });
-      live.textContent = 'Добавлено дело: ' + v;
-      if (T.addDemoTask) T.addDemoTask(v, 'Завтра · ' + w[0].toLowerCase());
-      setTimeout(() => {
-        toggleRow(li, true);
-        if (T.celebrate) T.celebrate($('.check', li), { count: added === 1 ? 64 : 36 });
-        T.toast && T.toast(added === 1 ? `Первый шаг сделан: «${v}» — в плане на ${w[1]}.` : `«${v}» — в плане на ${w[1]}.`, 4200);
-      }, motion() ? 380 : 0);
-      setTimeout(() => { submit.classList.remove('is-done'); input.value = ''; input.focus({ preventScroll: true }); busy = false; }, motion() ? 1800 : 300);
-    });
-  }
-
-  /* ---------- FAQ: smooth open/close; plain <details> without JS ---------- */
-  $$('.faq-list details').forEach(d => {
-    const sum = $('summary', d);
-    sum.addEventListener('click', e => {
-      if (!document.documentElement.classList.contains('js-motion')) return;
-      e.preventDefault();
-      if (d.open) {
-        d.classList.remove('is-open');
-        setTimeout(() => { if (!d.classList.contains('is-open')) d.open = false; }, 420);
-      } else {
-        d.open = true;
-        requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('is-open')));
-      }
-    });
+  const input = $('#first-task-title', form), err = $('#first-task-error', form), list = $('[data-first-list]', form);
+  const WHEN = { morning: 'утром', day: 'днём', evening: 'вечером' };
+  let added = 0;
+  const setErr = t => { err.textContent = t; if (t) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); };
+  input.addEventListener('input', () => { if (err.textContent) setErr(''); });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = input.value.trim().replace(/\s+/g, ' ');
+    if (v.length < 2) { setErr('Напишите, что нужно сделать.'); input.focus(); return; }
+    if (added >= 5) { setErr('В демо можно добавить до пяти дел. Откройте демо, чтобы отметить их.'); return; }
+    setErr(''); added++;
+    const when = WHEN[new FormData(form).get('when')] || 'утром';
+    const title = v.charAt(0).toUpperCase() + v.slice(1);
+    const li = document.createElement('li');
+    li.innerHTML = '<svg aria-hidden="true"><use href="#i-check"/></svg><span></span><small></small>';
+    li.children[1].textContent = title; li.children[2].textContent = 'Завтра ' + when;
+    list.prepend(li);
+    if (T.addDemoTask) T.addDemoTask(title, 'Завтра · ' + when);
+    celebrate($('button[type=submit]', form), { count: 44 });
+    toast('Первый шаг сделан: «' + title + '» — в плане на завтра.');
+    input.value = '';
   });
-
-  /* ---------- reveal on scroll ---------- */
-  const revealIO = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      const el = en.target, sib = [...el.parentElement.children].filter(c => c.hasAttribute('data-reveal'));
-      el.style.setProperty('--delay', Math.min(sib.indexOf(el), 5) * 70 + 'ms');
-      el.classList.add('is-in'); revealIO.unobserve(el);
-    });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  $$('[data-reveal]').forEach(el => revealIO.observe(el));
 })();

@@ -38,7 +38,7 @@
   function close() {
     if (!dialog.open || dialog.classList.contains('is-closing')) return;
     const done = () => { dialog.classList.remove('is-closing'); dialog.close(); };
-    if (reduced.matches || !document.documentElement.classList.contains('js-motion')) { done(); return; }
+    if (reduced.matches || !document.documentElement.classList.contains('motion')) { done(); return; }
     dialog.classList.add('is-closing');
     dialog.addEventListener('animationend', done, { once: true });
     setTimeout(() => { if (dialog.open) done(); }, 400);
@@ -56,7 +56,11 @@
   $$('[data-close-demo]', dialog).forEach(b => b.addEventListener('click', close));
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-open-demo]');
-    if (b) { e.preventDefault(); open(b); }
+    if (!b) return;
+    e.preventDefault();
+    const tab = { tasks: 0, habits: 1, budget: 2 }[b.dataset.openDemo];
+    if (tab !== undefined) select(tab);
+    open(b);
   });
   /* Keep Tab inside the sheet (the modal already makes the page inert; this also
      stops focus escaping to the browser chrome). */
