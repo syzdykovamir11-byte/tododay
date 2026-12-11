@@ -3,3 +3,5 @@
 .design-loop-v8/
 __pycache__/
 *.pyc
+.reanimate/
+.extract-design-system/
