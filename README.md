@@ -1,37 +1,52 @@
 # Tododay
 
-Russian-language Tododay product page with five planning modules, liquid glass, GSAP scroll animation and an interactive local demo.
+Russian-language product page for Tododay: tasks, habits, projects, finances and notes in one calm place. Version 11 is a light page built from live HTML product UI, with an interactive demo window.
 
 ## Run
 
-Open index.html directly, or run:
+No build step. Serve the folder and open it:
 
 ```sh
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Visit http://127.0.0.1:8765/
+Visit http://127.0.0.1:8765/. Opening index.html straight from disk also works; a browser may then refuse the font preload, so a local server is preferred.
 
-## Portable build
+There are no network requests at runtime: fonts, GSAP and ScrollTrigger are local.
 
-```sh
-python3 package-v10.py
+## Structure
+
+```
+index.html          the page (8 sections, footer, demo dialog)
+css/tokens.css      fonts, colours, type scale, spacing, radii, shadows, motion
+css/site.css        base, buttons, navigation, task rows, reveal rules
+css/sections.css    every section, top to bottom
+css/demo.css        demo window
+js/spring.js        critically damped spring (damping ratio + response)
+js/celebrate.js     confetti and toast
+js/demo.js          demo window: tabs, tasks, habits, budget, focus trap
+js/site.js          navigation, hero, bento widgets, walkthrough, first-task form, FAQ
+js/motion.js        GSAP entrance and scroll scenes (skipped under reduced motion)
+fonts/              Inter variable, Cyrillic and Latin subsets (SIL OFL, see Inter-OFL.txt)
+vendor/             GSAP 3.12.5 and ScrollTrigger (GreenSock standard license)
+DESIGN-V11.md       art direction, tokens, motion rules, section plan (Russian)
+docs/v11/           final screenshots and qa.md
+archive/v10/        previous version with its build script; paths still work
 ```
 
-The script first copies motion-v9.css, widgets-v9.css, motion-v10.css and motion-v10.js into their inline blocks in index.html, then writes Tododay redesign v10.html with GSAP, ScrollTrigger, Lenis and the fonts embedded. The file works offline.
+## Design tokens in short
 
-## Source
+- Two gradients only. Moss `#E3E9D6 → #5F7A52` for the morning hero and progress; Dusk `#8D99AE → #23253A` for primary buttons, the demo header and the final block. Soft, hotspot upper left, light film grain.
+- Solids: paper `#F5F4EE`, surface `#FFFFFF`, sage `#EAEEE2`, ink `#1A2016` / `#485244` / `#646D5F`, forest `#4E6743` for accent text.
+- Type: Inter only; tracking tightens as size grows; display `clamp(50px, 6.3vw, 100px)`.
+- Motion: springs for anything touched (nav pill, magnetic buttons, segmented control), 120 ms press feedback on pointer-down, scroll scenes with GSAP ScrollTrigger. `prefers-reduced-motion`, `prefers-reduced-transparency` and `prefers-contrast` each have an answer.
 
-index.html contains the complete inline styles and logic. motion-v9.css, widgets-v9.css, motion-v10.css and motion-v10.js are the editable sources of the inline blocks; edit them and run package-v10.py, which syncs them into index.html. DESIGN-V10.md is the motion and scroll spec for v10. assets/ contains local Manrope, GSAP, ScrollTrigger, Lenis and the font license (see assets/README.md). original.html preserves the supplied v7 reference.
-
-v10 features: liquid-glass navigation that compacts, tracks the active section and slides away while reading down; pinned product story where the phone moves side to side between steps; manifest staircase of statement slabs; scroll-driven page colours; animated buttons; a first-task form with a confetti burst and an achievement toast. Smooth scrolling (Lenis) on desktop only.
-
-Earlier features: persistent glass navigation, continuously draggable module selector, scroll-driven background colors, five redesigned widgets, 3D phone motion and laptop hinge opening, interactive letters, FAQ and confetti. Reduced motion is supported. Demo state lasts until page reload.
+Full details and contrast figures are in DESIGN-V11.md.
 
 ## Validation
 
-v10: docs/v10/qa.md (Playwright checks, screenshots in docs/v10/).
+docs/v11/qa.md lists what was run (Playwright at 1440, 1024, 768, 390 and 360 px, axe, keyboard and dialog checks, reduced motion) and the results, including the weak spots.
 
-v9: Reports are in docs/: independent design critic APPROVED, frontend review APPROVE, browser QA PASS. Tested at360/768/1024/1440 widths, desktop/mobile selector clicks and drag, scroll stability, confetti, internal widget dimensions and offline use without external requests. Lab performance is not field performance.
+## Earlier versions
 
-21ST-SOURCES-v9.md records public references and catalog source-access limitations. SKILLS.md lists the skill collections and sources; globally installed skill packs are not bundled.
+archive/v10/ keeps the v10 page, its portable build script (package-v10.py) and its docs. docs/v10/ and earlier reports in docs/ are unchanged. SKILLS*.md describe the skill collections used across versions.
