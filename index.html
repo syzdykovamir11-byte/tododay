@@ -529,7 +529,7 @@
       <button role="tab" id="tab-budget" aria-controls="panel-budget" aria-selected="false" tabindex="-1">Бюджет</button>
     </div>
     <div class="demo-body">
-      <p class="demo-intro" id="demo-intro">Соберите небольшой план. Это демоданные: изменения останутся только на открытой странице.</p>
+      <p class="demo-intro" id="demo-intro">Это демоданные: отмечайте и добавляйте, изменения останутся только на открытой странице.</p>
 
       <section class="demo-panel" id="panel-tasks" role="tabpanel" aria-labelledby="tab-tasks" tabindex="0">
         <div class="dp-head"><b>Главное сегодня</b><span id="demo-progress" aria-live="polite">1 из 3 готово</span></div>
@@ -537,7 +537,7 @@
         <ul class="dp-tasks" id="demo-task-list"></ul>
         <form class="dp-add" id="add-task" novalidate>
           <label class="sr-only" for="new-task">Новое дело</label>
-          <input id="new-task" maxlength="100" placeholder="Добавить дело, например «позвонить близким»" autocomplete="off">
+          <input id="new-task" maxlength="100" placeholder="Например, позвонить маме" autocomplete="off">
           <button class="btn btn-dusk btn-sm" type="submit"><svg aria-hidden="true"><use href="#i-plus"/></svg>Добавить</button>
         </form>
         <p class="dp-error" id="add-error" role="alert"></p>
@@ -553,7 +553,7 @@
         <div class="db-top">
           <div class="db-ring" aria-hidden="true">
             <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle class="db-fg" cx="60" cy="60" r="50" pathLength="100"/></svg>
-            <span>57%</span>
+            <span>57%<small>потрачено</small></span>
           </div>
           <div>
             <p class="db-cap">Осталось в бюджете · пример</p>
