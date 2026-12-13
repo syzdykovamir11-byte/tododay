@@ -1,0 +1,95 @@
+/* Tododay v12 tokens. Two families, one variable file per script.
+   Geist (OFL), Cormorant Garamond Italic 500 (OFL), tenge sign from Inter (OFL). */
+
+@font-face {
+  font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/geist-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/geist-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00BB, U+00D7, U+2010-2014, U+2018-201E, U+2022, U+2026, U+2039-203A, U+2212;
+}
+@font-face {
+  font-family: "Cormorant"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("../fonts/cormorant-italic-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Cormorant"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("../fonts/cormorant-italic-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00BB, U+2010-2014, U+2018-201E, U+2026;
+}
+@font-face {
+  font-family: "Tenge"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/tenge.woff2") format("woff2");
+  unicode-range: U+20B8;
+}
+
+:root {
+  /* colour: solids */
+  --ivory: #F5F3EC;
+  --ivory-2: #ECE9DF;
+  --surface: #FFFFFF;
+  --surface-2: #FAF9F5;
+  --sage: #E1E7D7;
+  --sage-2: #C9D3BC;
+  --forest: #1F2B1D;
+  --forest-2: #2B3A28;
+  --ink: #191C17;
+  --ink-2: #464D42;
+  --ink-3: #656B60;          /* only on ivory, ivory-2 and white */
+  --green: #3F5636;          /* accent text */
+  --moss: #5F7A52;           /* fills, never small text */
+  --olive: #6A6840;
+  --olive-bg: #EAE8D8;
+  --on-dark: #EEF1E8;
+  --on-dark-2: #B5C0AC;
+  --line: rgba(25, 28, 23, .1);
+  --line-2: rgba(25, 28, 23, .16);
+  --line-dark: rgba(238, 241, 232, .14);
+  --focus: #191C17;
+
+  /* colour: the only two gradients */
+  --dusk-ink: #F4F5F8;     /* text on Dusk, 13.8:1 on #23253A */
+  --dusk-ink-2: #C9CEDA;   /* secondary on Dusk */
+  --moss-halo: rgba(95, 122, 82, .18);
+  --g-dusk: radial-gradient(120% 90% at 12% 0%, rgba(141, 153, 174, .55), transparent 55%), linear-gradient(170deg, #4A5169 0%, #2D3047 45%, #23253A 100%);
+  --g-moss: radial-gradient(110% 80% at 10% 0%, #E3E9D6 0%, transparent 60%), linear-gradient(160deg, #E3E9D6 0%, #B9C7A8 45%, #7E9670 80%, #5F7A52 100%);
+
+  /* type */
+  --sans: "Geist", "Tenge", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Cormorant", "Tenge", Georgia, "Times New Roman", serif;
+  --t-display: clamp(56px, 10.4vw, 164px);
+  --t-h2: clamp(40px, 6vw, 92px);
+  --t-h3: clamp(26px, 2.6vw, 38px);
+  --t-lead: clamp(18px, 1.45vw, 21px);
+  --t-body: 17px;
+  --t-small: 14px;
+  --t-label: 12px;
+
+  /* space and layout */
+  --gutter: clamp(20px, 4vw, 64px);
+  --max: 1320px;
+  --section: clamp(96px, 14vw, 200px);
+  --r-win: 20px;
+  --r-sm: 10px;
+  --r-pill: 999px;
+
+  /* depth: two shadows only */
+  --sh-win: 0 0 0 1px rgba(25, 28, 23, .07), 0 50px 100px -40px rgba(25, 28, 23, .35), 0 18px 36px -24px rgba(25, 28, 23, .2);
+  --sh-pop: 0 0 0 1px rgba(25, 28, 23, .06), 0 14px 30px -14px rgba(25, 28, 23, .3);
+
+  /* motion */
+  --e-out: cubic-bezier(.2, .7, .1, 1);
+  --e-std: cubic-bezier(.4, 0, .2, 1);
+  --d-press: 140ms;
+  --d-state: 320ms;
+  --d-reveal: 700ms;
+  --d-big: 900ms;
+}
+
+@media (prefers-contrast: more) {
+  :root { --ink-2: #2F352C; --ink-3: #3F453B; --line: rgba(25, 28, 23, .3); --line-2: rgba(25, 28, 23, .45); --on-dark-2: #DDE3D6; }
+}

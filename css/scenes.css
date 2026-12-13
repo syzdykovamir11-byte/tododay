@@ -1,0 +1,57 @@
+/* Scenes top to bottom: desktop first, then <= 1024. All px of HE:40-76 as rem. */
+
+/* ---------- loader ---------- */
+.app-loader { display: none; }
+.is-loading .app-loader, .app-loader.is-running { display: block; position: fixed; inset: 0; z-index: 200; pointer-events: none; }
+.app-loader__ground { position: absolute; inset: 0; background: var(--bg); pointer-events: auto; }
+.app-loader__mark { position: absolute; left: 50%; top: 50%; width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; }
+.app-loader__mark svg { width: 100%; height: 100%; }
+.app-loader__count {
+  position: absolute; left: 0; right: 0; top: calc(50% + 3rem); height: .9375rem; overflow: clip;
+  display: flex; justify-content: center; font-size: .9375rem; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.app-loader__count span { display: block; transform-origin: 50% 0; }
+
+/* ---------- 1. hero ---------- */
+.story__stage > .hero { overflow: hidden; }
+.hero__container {
+  position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 2.5rem;
+  width: min(100%, 90rem); height: 100%; margin: 0 auto; padding: 8.0625rem 4rem 1.5625rem;
+  color: #F5F5F7; mix-blend-mode: difference;
+}
+.hero__title { display: flex; justify-content: space-between; width: 100%; padding: 0 .1875rem 0 .125rem; font-size: 6.25rem; font-weight: 500; line-height: .9; }
+.hero__title > [aria-hidden] { display: contents; }
+.hero__title-group-1 { text-align: left; }
+.hero__title-group-2 { text-align: right; }
+.hero__title-line { display: block; white-space: nowrap; }
+.hero__title [data-split] { display: block; }
+.hero__marquee { position: relative; clip-path: inset(-3.125rem 0); text-align: left; }
+.hero__marquee-sizer { display: block; visibility: hidden; padding-right: 1.5625rem; }
+.hero__marquee-track { position: absolute; left: 0; top: 0; display: flex; width: max-content; animation: hero-marquee 3000ms linear infinite; }
+.hero__marquee-track > span { padding-right: 1.5625rem; }
+@keyframes hero-marquee { to { transform: translateX(-50%); } }
+
+.hero__texts { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; align-self: flex-start; width: 36.875rem; margin-left: 22.5625rem; }
+.hero__text-1 { width: 17.375rem; }
+.hero__text-2 { width: 16.0625rem; margin-left: 13.875rem; }
+.hero__text-3 { width: 9.125rem; margin-left: 27.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__marquee-track { animation: none; }
+  .hero__container { transition: opacity 200ms linear; }
+}
+
+@media (max-width: 1024px) {
+  .hero__container { padding: 6.5rem 1rem 2rem; }
+  .hero__title { flex-direction: column; justify-content: flex-start; gap: .5rem; padding: 0; font-size: 3.5rem; }
+  .hero__title-group-1 { align-self: flex-start; }
+  .hero__title-group-2 { align-self: flex-end; }
+  .hero__marquee-sizer, .hero__marquee-track > span { padding-right: .875rem; }
+  .hero__texts { width: 100%; margin-left: 0; }
+  .hero__text-1 { width: 14.75rem; }
+  .hero__text-2 { width: 14.375rem; margin-left: 6.625rem; }
+  .hero__text-3 { margin-left: 13.25rem; }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .hero__title { font-size: 5rem; }
+}
