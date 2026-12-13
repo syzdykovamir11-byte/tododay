@@ -173,8 +173,8 @@
   ];
   let habits = [];
   const grid = $('#demo-habits');
-  const streak = h => { const days = [...h.week, h.today ? 1 : 0]; let i = days.length - 1, n = 0; if (!days[i]) i--; while (i >= 0 && days[i]) { n++; i--; } return n; };
-  const plural = n => (n % 10 === 1 && n % 100 !== 11) ? 'день' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'дня' : 'дней';
+  const streak = T.streak || (h => { const days = [...h.week, h.today ? 1 : 0]; let i = days.length - 1, n = 0; if (!days[i]) i--; while (i >= 0 && days[i]) { n++; i--; } return n; });
+  const plural = T.plural || (n => (n % 10 === 1 && n % 100 !== 11) ? 'день' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'дня' : 'дней');
   function renderHabits() {
     grid.replaceChildren();
     const head = document.createElement('div'); head.className = 'dh-row head'; head.setAttribute('aria-hidden', 'true');

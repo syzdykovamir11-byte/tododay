@@ -165,21 +165,81 @@
             <div class="categories__still">
               <div class="categories__preview" id="categories-preview-1" role="region" aria-label="Задачи, пример">
                 <div class="categories__preview-head"><p class="categories__preview-label">Сегодня</p><p class="categories__preview-badge">пример</p></div>
+                <div class="dp-head"><b>Главное сегодня</b><span data-progress aria-live="polite">1 из 3 готово</span></div>
+                <span class="meter dp-bar"><i></i></span>
+                <ul class="dp-tasks"></ul>
               </div>
               <div class="categories__preview" id="categories-preview-2" role="region" aria-label="Привычки, пример" aria-hidden="true" inert>
                 <div class="categories__preview-head"><p class="categories__preview-label">Неделя привычек</p><p class="categories__preview-badge">пример</p></div>
+                <div class="dh-grid"></div>
               </div>
               <div class="categories__preview" id="categories-preview-3" role="region" aria-label="Финансы, пример" aria-hidden="true" inert>
                 <div class="categories__preview-head"><p class="categories__preview-label">Бюджет · декабрь</p><p class="categories__preview-badge">пример</p></div>
+                <p class="money-hero">42&nbsp;800<span>₸</span></p>
+                <p class="money-cap">свободно до конца месяца · из&nbsp;100&nbsp;000&nbsp;₸</p>
+                <span class="meter meter-lg"><i style="--p:57.2%"></i></span>
+                <p class="meter-cap"><span>Потрачено 57&nbsp;200&nbsp;₸</span><span>57%</span></p>
+                <ul class="cats">
+                  <li><span>Продукты</span><span class="meter"><i style="--p:56%"></i></span><b>32&nbsp;000&nbsp;₸</b></li>
+                  <li><span>Транспорт</span><span class="meter"><i style="--p:27%"></i></span><b>15&nbsp;200&nbsp;₸</b></li>
+                  <li><span>Другое</span><span class="meter"><i style="--p:17%"></i></span><b>10&nbsp;000&nbsp;₸</b></li>
+                </ul>
+                <p class="pv-sub">Последние траты</p>
+                <ul class="spends">
+                  <li><span>Продукты<small>сегодня · покупки</small></span><b>−4&nbsp;500&nbsp;₸</b></li>
+                  <li><span>Транспорт<small>сегодня · поездка</small></span><b>−1&nbsp;200&nbsp;₸</b></li>
+                </ul>
               </div>
               <div class="categories__preview" id="categories-preview-4" role="region" aria-label="Проекты, пример" aria-hidden="true" inert>
                 <div class="categories__preview-head"><p class="categories__preview-label">Проект</p><p class="categories__preview-badge">пример</p></div>
+                <p class="pj-title">Запуск сайта</p>
+                <p class="pj-progress"><span class="meter"><i style="--p:62.5%"></i></span><b>5 из 8 шагов</b></p>
+                <div class="pj-cols">
+                  <section>
+                    <p class="pj-col">Сделано <b>5</b></p>
+                    <p class="pj-item pj-done">Структура страниц<small>Аня · 2 дек</small></p>
+                    <p class="pj-item pj-done">Логотип и цвета<small>Макс · 4 дек</small></p>
+                    <p class="pj-more">и ещё 3 шага</p>
+                  </section>
+                  <section>
+                    <p class="pj-col">В работе <b>2</b></p>
+                    <p class="pj-item">Главный экран<small>Аня · сегодня</small></p>
+                    <p class="pj-item">Тексты сайта<small>Макс · завтра</small></p>
+                  </section>
+                  <section>
+                    <p class="pj-col">Дальше <b>1</b></p>
+                    <p class="pj-item">Проверить сайт<small>Запуск · 18 дек</small></p>
+                  </section>
+                </div>
               </div>
               <div class="categories__preview" id="categories-preview-5" role="region" aria-label="Заметки, пример" aria-hidden="true" inert>
                 <div class="categories__preview-head"><p class="categories__preview-label">Заметки</p><p class="categories__preview-badge">пример</p></div>
+                <p class="nt-search"><svg aria-hidden="true"><use href="#i-search"/></svg>Поиск по заметкам</p>
+                <div class="nt-folders" role="group" aria-label="Папки">
+                  <button type="button" aria-pressed="true" data-folder="all">Все <b>4</b></button>
+                  <button type="button" aria-pressed="false" data-folder="work">Работа <b>2</b></button>
+                  <button type="button" aria-pressed="false" data-folder="me">Личное <b>2</b></button>
+                </div>
+                <ul class="nt-list">
+                  <li data-f="work"><b>Идеи для нового проекта</b><span>Одна цель. Понятный следующий шаг. И место для смелых идей.</span><small>Работа · сегодня · закреплена</small></li>
+                  <li data-f="me"><b>Книги на декабрь</b><span>Три романа и одна книга о привычках.</span><small>Личное · вчера</small></li>
+                  <li data-f="work"><b>Итоги встречи</b><span>Согласовать макет, затем тексты.</span><small>Работа · 9 декабря</small></li>
+                  <li data-f="me"><b>Подарки к Новому году</b><span>Маме — шарф, брату — настольная игра.</span><small>Личное · 8 декабря</small></li>
+                </ul>
               </div>
               <div class="categories__preview" id="categories-preview-6" role="region" aria-label="Фокус-сессия" aria-hidden="true" inert>
                 <div class="categories__preview-head"><p class="categories__preview-label">Фокус-сессия</p><p class="categories__preview-badge">работает</p></div>
+                <div class="fx" data-focus>
+                  <div class="fx-ring">
+                    <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90"/><circle class="fx-fg" cx="100" cy="100" r="90" pathLength="100"/></svg>
+                    <p><b data-focus-time>25:00</b><small data-focus-state>готово к старту</small></p>
+                  </div>
+                  <p class="fx-task">Собрать презентацию<small>одно дело · 25 минут</small></p>
+                  <div class="fx-btns">
+                    <button class="btn btn-ink" type="button" data-focus-toggle><svg aria-hidden="true"><use href="#i-play"/></svg><span>Начать</span></button>
+                    <button class="btn btn-line" type="button" data-focus-reset>Сбросить</button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -347,6 +407,7 @@
 <script src="js/motion.js" defer></script>
 <script src="js/split.js" defer></script>
 <script src="js/scroll.js" defer></script>
+<script src="js/screens.js" defer></script>
 <script src="js/cards.js" defer></script>
 <script src="js/scenes/loader-hero.js" defer></script>
 <script src="js/scenes/library.js" defer></script>
