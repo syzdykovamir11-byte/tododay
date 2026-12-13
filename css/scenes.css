@@ -47,7 +47,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero__marquee-track { animation: none; }
-  .hero__container { transition: opacity 200ms linear; }
+  .hero__container, .library__frame { transition: opacity 200ms linear; }
 }
 
 @media (max-width: 1024px) {

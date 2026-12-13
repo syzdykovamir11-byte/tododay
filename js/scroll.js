@@ -103,8 +103,10 @@
   }
 
   let raf = 0, before = 0, pS = scrollY, pC = scrollY, seenY = -1, changed = 0;
+  const cost = []; // ms spent in the last 60 frames, ?debug=1 only
   function frame(now) {
     raf = 0;
+    const began = plate && performance.now();
     const dt = clamp(now - (before || now), 0, 64);
     before = now;
 
@@ -139,7 +141,8 @@
       }
     }
     if (plate) {
-      plate.textContent = `scrollY ${Math.round(y)}\nS ${(y / H).toFixed(3)}\nscene ${scenes.filter(s => s.el.classList.contains('is-on')).map(s => s.el.dataset.phase ? `${s.name} phase ${s.el.dataset.phase}` : s.name).join(' + ') || '-'}\npS ${pS.toFixed(1)}\npC ${pC.toFixed(1)}`;
+      if (cost.push(performance.now() - began) > 60) cost.shift();
+      plate.textContent =`scrollY ${Math.round(y)}\nS ${(y / H).toFixed(3)}\nscene ${scenes.filter(s => s.el.classList.contains('is-on')).map(s => s.el.dataset.phase ? `${s.name} phase ${s.el.dataset.phase}` : s.name).join(' + ') || '-'}\npS ${pS.toFixed(1)}\npC ${pC.toFixed(1)}\nframe ${(cost.reduce((a, b) => a + b, 0) / cost.length).toFixed(2)} ms`;
     }
     if (busy || now - changed < 1000) raf = requestAnimationFrame(frame);
     else before = 0;
