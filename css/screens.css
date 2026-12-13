@@ -1,0 +1,51 @@
+/* Card screens (plan 9e): 300x400 design px, scaled to the card by cards.js. */
+
+.card__face, .card__back { position: absolute; inset: 0; border-radius: var(--r-card); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.card__face { overflow: hidden; background: var(--surface); }
+.card__back { background: var(--border); transform: rotateY(180deg); }
+
+.card__screen {
+  position: absolute; left: 0; top: 0; width: 300px; height: 400px;
+  transform: scale(var(--card-scale, .5)); transform-origin: 0 0;
+  font-size: 17px; font-weight: 500; color: var(--ink);
+}
+.card__screen small { display: block; font-size: 15px; font-weight: 500; color: var(--muted); }
+
+.card__head { display: flex; align-items: center; height: 72px; padding: 0 24px; font-size: 28px; font-weight: 600; line-height: 1; }
+.card__screen--v0 .card__head { border-bottom: 1px solid var(--line); }
+.card__screen--v1 .card__head { background: var(--track); }
+.card__screen--v2 .card__head { background: var(--ink); color: var(--bg); }
+.card__body { display: flex; flex-direction: column; gap: 12px; padding: 20px 24px; }
+
+.card__task { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 14px; border-radius: 12px; background: var(--bg); }
+.card__task span { flex: 1; min-width: 0; }
+.card__dot { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border: 2px solid var(--ink); border-radius: 50%; }
+.card__task--done { color: var(--muted); }
+.card__task--done span { text-decoration: line-through; }
+.card__task--done .card__dot { border-color: var(--moss); background: var(--moss); color: var(--surface); }
+.card__dot svg { width: 12px; height: 12px; }
+
+.card__bar { flex: none; height: 8px; overflow: hidden; border-radius: var(--r-pill); background: var(--track); }
+.card__bar i { display: block; height: 100%; background: var(--moss); }
+
+.card__habit { display: flex; flex-wrap: wrap; gap: 8px; }
+.card__habit span { flex-basis: 100%; }
+.card__habit i { width: 24px; height: 24px; border: 2px solid var(--tick); border-radius: 50%; }
+.card__habit i.on { border-color: var(--moss); background: var(--moss); }
+
+.card__sum { font-size: 40px; font-weight: 600; }
+.card__row { display: flex; justify-content: space-between; }
+
+.card__columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.card__columns > div { display: flex; flex-direction: column; gap: 8px; }
+.card__columns p { padding: 10px; border-radius: var(--r-card); background: var(--bg); font-size: 15px; }
+
+.card__note { padding: 12px 14px; border-radius: 12px; background: var(--bg); }
+.card__note b { display: block; font-weight: 600; }
+
+.card__body--focus { align-items: center; text-align: center; }
+.card__ring { position: relative; display: grid; place-items: center; width: 160px; height: 160px; }
+.card__ring svg { position: absolute; inset: 0; width: 160px; height: 160px; fill: none; stroke-width: 10; transform: rotate(-90deg); }
+.card__ring circle { stroke: var(--track); }
+.card__ring circle + circle { stroke: var(--moss); stroke-dasharray: 30 100; }
+.card__ring b { font-size: 40px; font-weight: 600; font-variant-numeric: tabular-nums; }

@@ -36,6 +36,15 @@
 .hero__text-2 { width: 16.0625rem; margin-left: 13.875rem; }
 .hero__text-3 { width: 9.125rem; margin-left: 27.75rem; }
 
+/* ---------- 3. library (plan 9e) ---------- */
+.library__frame { position: absolute; top: 0; bottom: 0; left: calc(50% - 45rem); width: 90rem; }
+.library__title { position: absolute; left: 52.5625rem; top: 12.9875rem; width: 28.3125rem; font-size: 6.25rem; font-weight: 500; line-height: .9; }
+.library__copy { position: absolute; left: 52.5625rem; top: calc(50% + 4.25rem); width: 28.3125rem; }
+.library__copy-1 { width: 14.625rem; }
+.library__copy-2 { width: 14.5rem; margin: .75rem 0 0 13.8125rem; }
+.library__action { position: absolute; left: 52.5625rem; bottom: 13rem; clip-path: inset(-6px); }
+.library__action .app-button { display: flex; width: 10.5625rem; }
+
 @media (prefers-reduced-motion: reduce) {
   .hero__marquee-track { animation: none; }
   .hero__container { transition: opacity 200ms linear; }
@@ -51,13 +60,19 @@
   .hero__text-1 { width: 14.75rem; }
   .hero__text-2 { width: 14.375rem; margin-left: 6.625rem; }
   .hero__text-3 { margin-left: 13.25rem; }
+
+  .library__frame { top: auto; bottom: 2rem; left: 0; right: 0; width: auto; padding: 0 1rem; }
+  .library__title, .library__copy, .library__action { position: static; width: auto; }
+  .library__title { margin-bottom: 1.24375rem; font-size: 3.5rem; }
+  .library__copy-2 { width: min(14.5rem, 100% - 8.625rem); margin-left: 8.625rem; }
+  .library__action { margin-top: 1.75rem; }
 }
 @media (min-width: 641px) and (max-width: 1024px) {
   .hero__title { font-size: 5rem; }
 }
 @media (max-width: 389px) {
   /* plan 8.3: longest heading word must fit W - 32 */
-  .hero__title { font-size: min(3.5rem, calc((100vw - 2rem) / 5.47)); line-height: .9; }
+  .hero__title, .library__title { font-size: min(3.5rem, calc((100vw - 2rem) / 5.47)); line-height: .9; }
   /* plan 7.11: the 390 staircase (HE:74-75) as shares of .hero__texts */
   .hero__text-1 { width: 65.92%; }
   .hero__text-2 { width: 64.25%; margin-left: 29.61%; }

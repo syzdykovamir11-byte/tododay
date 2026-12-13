@@ -139,7 +139,7 @@
       }
     }
     if (plate) {
-      plate.textContent = `scrollY ${Math.round(y)}\nS ${(y / H).toFixed(3)}\nscene ${scenes.filter(s => s.el.classList.contains('is-on')).map(s => s.name).join(' + ') || '-'}\npS ${pS.toFixed(1)}\npC ${pC.toFixed(1)}`;
+      plate.textContent = `scrollY ${Math.round(y)}\nS ${(y / H).toFixed(3)}\nscene ${scenes.filter(s => s.el.classList.contains('is-on')).map(s => s.el.dataset.phase ? `${s.name} phase ${s.el.dataset.phase}` : s.name).join(' + ') || '-'}\npS ${pS.toFixed(1)}\npC ${pC.toFixed(1)}`;
     }
     if (busy || now - changed < 1000) raf = requestAnimationFrame(frame);
     else before = 0;

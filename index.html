@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/stage.css">
 <link rel="stylesheet" href="css/scenes.css">
+<link rel="stylesheet" href="css/screens.css">
 <link rel="stylesheet" href="css/demo.css">
 <script>
   (function (d) {
@@ -29,6 +30,13 @@
       if (loader) loader.remove();
       var button = document.querySelector('.app-nav__right .app-button');
       if (button) button.style.transform = '';
+      /* plan 9b: the heading must not stay at the loader's opacity 0 */
+      T.loaderReleased = true;
+      document.querySelectorAll('.hero .reveal-char, .hero .reveal-line').forEach(function (el) {
+        el.style.removeProperty('transform');
+        el.style.removeProperty('opacity');
+      });
+      if (T.wake) T.wake();
     } };
     T.loaderSafety = setTimeout(T.releaseLoader, 6000);
   })(document.documentElement);
@@ -59,6 +67,7 @@
 </div>
 
 <header class="app-nav">
+  <div class="app-nav__scrim" hidden></div>
   <div class="app-nav__bar">
     <a class="app-nav__logo" href="#main"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-mark"/></svg><span>tododay</span></a>
     <nav class="app-nav__links" aria-label="Разделы">
@@ -98,7 +107,7 @@
     <span class="story__mark" id="fokus" style="top: calc(var(--H, 100vh) * 31.9078)"></span>
 
     <div class="story__stage">
-      <div class="cards" aria-hidden="true"></div>
+      <div class="cards" aria-hidden="true" data-scene="cards" data-range="0,7300"></div>
       <canvas class="focus-gl" aria-hidden="true"></canvas>
 
       <section class="hero" data-scene="hero" data-range="0,650">
@@ -125,7 +134,16 @@
       </section>
 
       <!-- stubs for the later scenes: order and scroll ranges (px at 1440x900) -->
-      <section class="library" data-scene="library" data-range="2900,5800"></section>
+      <section class="library" data-scene="library" data-range="2900,5800">
+        <div class="library__frame">
+          <h2 class="library__title" data-split="chars">Весь день на&nbsp;виду</h2>
+          <div class="library__copy">
+            <p class="library__copy-1" data-split="lines">Дела, привычки и&nbsp;траты лежат рядом, а&nbsp;не в&nbsp;пяти приложениях.</p>
+            <p class="library__copy-2" data-split="lines">Рядом&nbsp;— экраны Tododay: задачи, привычки, бюджет, проекты, заметки, фокус.</p>
+          </div>
+          <div class="library__action"><button class="app-button" type="button" data-open-demo="tasks">Открыть демо</button></div>
+        </div>
+      </section>
       <section class="categories" data-scene="categories" data-range="7333,16550"></section>
       <section class="shortcut" data-scene="shortcut" data-range="15901,18410"></section>
       <section class="customization" id="try" data-scene="customization" data-range="18375,28660"></section>
@@ -215,9 +233,81 @@
 
 <div class="toast" role="status" aria-live="polite" hidden><span class="toast-medal" aria-hidden="true"><svg><use href="#i-check"/></svg></span><span class="toast-text"></span></div>
 
+<!-- card screens, template k mod 6 (plan 9e) -->
+<template class="card-screen">
+  <div class="card__screen">
+    <div class="card__head">Сегодня</div>
+    <div class="card__body">
+      <div class="card__task"><i class="card__dot"></i><span>Собрать презентацию</span><small>10:00</small></div>
+      <div class="card__task"><i class="card__dot"></i><span>Обсудить новый проект</span><small>13:30</small></div>
+      <div class="card__task card__task--done"><i class="card__dot"><svg><use href="#i-check"/></svg></i><span>Прочитать 10 страниц</span></div>
+      <div class="card__bar"><i style="width: 33%"></i></div>
+    </div>
+  </div>
+</template>
+<template class="card-screen">
+  <div class="card__screen">
+    <div class="card__head">Неделя</div>
+    <div class="card__body">
+      <div class="card__habit"><span>Прочитать 10 страниц</span><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+      <div class="card__habit"><span>Выйти на прогулку</span><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i></div>
+      <div class="card__habit"><span>Выпить стакан воды</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</template>
+<template class="card-screen">
+  <div class="card__screen">
+    <div class="card__head">Декабрь</div>
+    <div class="card__body">
+      <div class="card__sum">42&nbsp;800&nbsp;₸</div>
+      <div class="card__bar"><i style="width: 57%"></i></div>
+      <div class="card__row"><span>Продукты</span><span>32&nbsp;000&nbsp;₸</span></div>
+      <div class="card__row"><span>Транспорт</span><span>15&nbsp;200&nbsp;₸</span></div>
+      <div class="card__row"><span>Другое</span><span>10&nbsp;000&nbsp;₸</span></div>
+    </div>
+  </div>
+</template>
+<template class="card-screen">
+  <div class="card__screen">
+    <div class="card__head">Запуск сайта</div>
+    <div class="card__body">
+      <small>5 из 8 шагов</small>
+      <div class="card__bar"><i style="width: 62.5%"></i></div>
+      <div class="card__columns">
+        <div><small>Сделано</small><p>Структура страниц</p></div>
+        <div><small>В&nbsp;работе</small><p>Главный экран</p></div>
+        <div><small>Дальше</small><p>Проверить сайт</p></div>
+      </div>
+    </div>
+  </div>
+</template>
+<template class="card-screen">
+  <div class="card__screen">
+    <div class="card__head">Заметки</div>
+    <div class="card__body">
+      <div class="card__note"><b>Идеи для нового проекта</b><small>сегодня</small></div>
+      <div class="card__note"><b>Книги на декабрь</b><small>вчера</small></div>
+      <div class="card__note"><b>Итоги встречи</b><small>9 декабря</small></div>
+    </div>
+  </div>
+</template>
+<template class="card-screen">
+  <div class="card__screen">
+    <div class="card__head">Фокус</div>
+    <div class="card__body card__body--focus">
+      <div class="card__ring">
+        <svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="75"/><circle cx="80" cy="80" r="75" pathLength="100"/></svg>
+        <b>25:00</b>
+      </div>
+      <span>Собрать презентацию</span>
+    </div>
+  </div>
+</template>
+
 <script src="js/motion.js" defer></script>
 <script src="js/split.js" defer></script>
 <script src="js/scroll.js" defer></script>
+<script src="js/cards.js" defer></script>
 <script src="js/scenes/loader-hero.js" defer></script>
 <script src="js/chrome.js" defer></script>
 <script src="js/spring.js" defer></script>

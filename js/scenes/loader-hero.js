@@ -25,6 +25,8 @@
   let titleAt = -Infinity, textAt = -Infinity, entering = false, yS = scrollY, H = innerHeight;
 
   function render(now) {
+    /* plan 9b: the safety timer released the loader, so the entrance will never be scheduled */
+    if (T.loaderReleased && (titleAt === Infinity || textAt === Infinity)) { titleAt = textAt = -Infinity; entering = false; }
     const y = yS / H * 900; // px at 1440x900
     chars.forEach((el, i) => {
       const t = titleAt + 20.8 * i;
@@ -104,8 +106,10 @@
         released = now;
         digits = [...'100'].map(c => { const s = document.createElement('span'); s.textContent = c; return s; });
         count.replaceChildren(...digits);
-        titleAt = released + (small.matches ? 1056 : 1019);
-        textAt = released + (small.matches ? 1628 : 1612);
+        if (!T.loaderReleased) { // a revived tab must not replay the entrance (plan 9b)
+          titleAt = released + (small.matches ? 1056 : 1019);
+          textAt = released + (small.matches ? 1628 : 1612);
+        }
       }
     } else {
       /* times after "100" = HE:83-90 minus 1360 */
