@@ -38,14 +38,14 @@
 .app-nav.is-hidden .app-nav__bar { pointer-events: none; }
 .is-loading .app-nav__logo, .is-loading .app-nav__links, .is-loading .app-nav__link, .is-loading .app-nav__menu-button { visibility: hidden; }
 .app-nav a, .app-nav__menu a { font-weight: 500; line-height: 1; }
-/* MISSING (ask): gap between the 22px mark and the wordmark */
-.app-nav__logo { display: flex; align-items: center; font-size: .9375rem; }
+.app-nav__logo { display: flex; align-items: center; gap: .5rem; font-size: .9375rem; }
 .app-nav__logo svg { width: 1.375rem; height: 1.375rem; }
 .app-nav__links { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; gap: 1.75rem; font-size: .9375rem; white-space: nowrap; }
 .app-nav__links a, .app-nav__link { position: relative; }
 .app-nav__links a::after, .app-nav__link::after { content: ""; position: absolute; inset: -15px -6px; }
 .app-nav__right { display: flex; align-items: center; gap: 1.25rem; }
 .app-nav__link { font-size: .9375rem; }
+.app-nav .app-button { width: 10.375rem; }
 .app-nav__menu-button, .app-nav__menu { display: none; }
 @media (prefers-reduced-motion: reduce) { .app-nav__bar { transition: none; } }
 @media (prefers-reduced-transparency: reduce) { .app-nav__bar { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; } }
@@ -55,10 +55,28 @@
   .app-nav__bar { padding-left: 1rem; }
   .app-nav__links, .app-nav__link { display: none; }
   .app-nav__right { gap: .5rem; }
-  /* MISSING (ask): icon bar geometry of the menu button */
-  .app-nav__menu-button { display: block; position: relative; width: 2.5rem; height: 2.5rem; border-radius: 50%; }
-  .app-nav__menu-button::after { content: ""; position: absolute; inset: -2px; }
-  /* MISSING (ask): menu panel background, radius, offset, padding, shadow */
-  .app-nav__menu:not([hidden]) { display: block; position: absolute; top: 100%; left: 0; right: 0; pointer-events: auto; }
+  .app-nav__menu-button {
+    display: block; position: relative; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    background: var(--glass); border: 1px solid var(--line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .app-nav__menu-button::after { content: ""; position: absolute; inset: -3px; }  /* 44px: inset counts from inside the 1px border */
+  /* PROVISIONAL (capture): menu bars */
+  .app-menu-button__bar {
+    position: absolute; left: calc(50% - .5rem); top: calc(50% - 3px - .75px); width: 1rem; height: 1.5px;
+    border-radius: var(--r-pill); background: var(--ink); transition: transform .2s var(--e-expo);
+  }
+  .app-menu-button__bar + .app-menu-button__bar { top: calc(50% + 3px - .75px); }
+  [aria-expanded="true"] > .app-menu-button__bar { transform: translateY(3px) rotate(45deg); }
+  [aria-expanded="true"] > .app-menu-button__bar + .app-menu-button__bar { transform: translateY(-3px) rotate(-45deg); }
+  /* PROVISIONAL (capture): menu panel */
+  .app-nav__menu:not([hidden]) {
+    display: block; position: absolute; top: calc(100% + .5rem); left: 0; right: 0; padding: .5rem 1rem; pointer-events: auto;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xl); box-shadow: var(--sh-caption);
+  }
   .app-nav__menu a { display: flex; align-items: center; height: 3rem; font-size: 1rem; }
 }
+@media (max-width: 389px) {
+  /* plan 7.11: only the mark fits; the wordmark stays as the link name (same rules as .sr-only) */
+  .app-nav__logo span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .app-menu-button__bar { transition: none; } }

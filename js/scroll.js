@@ -54,6 +54,15 @@
     target = clamp((anim ? target : scrollY) + dy, 0, max);
     animate(target, 500);
   }, { passive: false });
+  /* plan 7.9: the loader also holds touch and keyboard scrolling */
+  const scrollKeys = [' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'];
+  addEventListener('touchmove', e => {
+    if (root.classList.contains('is-loading')) e.preventDefault();
+  }, { passive: false });
+  addEventListener('keydown', e => {
+    if (root.classList.contains('is-loading') && scrollKeys.includes(e.key)
+      && !e.target.closest('input, textarea, [contenteditable]')) e.preventDefault();
+  });
   addEventListener('scroll', () => {
     if (!anim) target = scrollY;
     else if (Math.abs(scrollY - last) > 2) stop(); // touch, keys, scrollbar or native anchor took over

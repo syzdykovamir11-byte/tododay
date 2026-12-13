@@ -12,17 +12,13 @@
   const hero = $('.hero'), box = $('.hero__container');
   const out3 = bezier(.165, .84, .44, 1), inOut3 = bezier(.77, 0, .175, 1), outSine = bezier(.61, 1, .88, 1);
   const in1 = bezier(.55, .085, .68, .53), in2 = bezier(.55, .055, .675, .19), inSine = bezier(.12, 0, .39, 0);
-  const LINE_STARTS = [272, 256, 250, 220, 208, 174];
   const at = (now, t0, dur, ease) => ease(clamp((now - t0) / dur));
 
   let chars = [], lines = [];
   function collect() {
     chars = [...hero.querySelectorAll('.hero__title .reveal-char')];
-    lines = [...hero.querySelectorAll('.hero__texts p')].flatMap((p, block) =>
-      [...p.querySelectorAll('.reveal-line')].map((el, j) => ({ el, delay: [0, 148, 286][block] + 33 * j })));
-    if (lines.length > LINE_STARTS.length && /[?&]debug=1\b/.test(location.search)) {
-      console.warn('hero: ' + lines.length + ' paragraph lines, HE:120 lists ' + LINE_STARTS.length + ' exit starts');
-    }
+    lines = [...hero.querySelectorAll('.hero__texts p')].flatMap((p, k) =>
+      [...p.querySelectorAll('.reveal-line')].map((el, j, all) => ({ el, k, j, n: all.length, delay: [0, 148, 286][k] + 33 * j })));
   }
 
   /* clock: titleAt / textAt are absolute rAF times; -Infinity means already at rest */
@@ -38,15 +34,12 @@
       el.style.transform = `translateY(${(50 * (1 - sp) + 50 * p).toFixed(3)}%) scaleY(${((1 + .4 * (1 - sp)) * (1 + .4 * p)).toFixed(4)})`;
       el.style.opacity = (at(now, t + 110, 235, outSine) * (1 - inSine(clamp((y - start - 170) / 140)))).toFixed(3);
     });
-    /* fewer lines than HE:120 lists: take the tail of the list (plan, scene 1) */
-    /* a narrow screen may wrap into 7 lines: HE:133 lists those starts, in 390x844 px */
-    const starts = small.matches && lines.length > LINE_STARTS.length
-      ? [254, 244, 234, 210, 200, 190, 166].map(v => v / 844 * 900) : LINE_STARTS;
-    const skip = starts.length - lines.length;
-    lines.forEach(({ el, delay }, i) => {
+    lines.forEach(({ el, k, j, n, delay }) => {
       const t = textAt + delay;
-      /* shortcut: more lines than listed share the first value, until the number is given */
-      const start = starts[Math.max(0, skip + i)];
+      /* plan 7.5: the last line of paragraph k leaves at the base value, lines above it later */
+      const start = small.matches
+        ? ([234, 190, 166][k] + 10 * (n - 1 - j)) * 900 / 844
+        : [250, 208, 174][k] + 11 * (n - 1 - j);
       const p = in2(clamp((y - start) / 178));
       el.style.transform = `translateY(${(120 * (1 - at(now, t, 670, out3)) + 120 * p).toFixed(3)}%)`;
       el.style.opacity = (at(now, t, 730, out3) * (1 - in2(clamp((y - start + 16) / 195)))).toFixed(3);
@@ -72,11 +65,14 @@
 
   /* ---------- loader ---------- */
   const loader = $('.app-loader');
-  if (!root.classList.contains('is-loading')) { loader.remove(); return; }
+  if (!root.classList.contains('is-loading')) { loader?.remove(); return; } // the head safety timer may have removed it
   try { sessionStorage.setItem('tododay-loader', '1'); } catch (e) { /* private mode: the loader simply repeats */ }
 
   const ground = $('.app-loader__ground'), mark = $('.app-loader__mark'), count = $('.app-loader__count');
   const navMark = $('.app-nav__logo svg'), button = $('.app-nav__right .app-button');
+  /* plan 7.10: 3000 font wait + 1311 loader removal + 689 spare */
+  clearTimeout(T.loaderSafety);
+  T.loaderSafety = setTimeout(T.releaseLoader, 5000);
   loader.classList.add('is-running');
   entering = true;
   titleAt = textAt = Infinity;
@@ -131,6 +127,7 @@
       if (t >= 1210) { buttonSet = true; button.style.transform = `translateY(${110 * (1 - at(t, 1523, 700, out3))}%)`; }
       if (t >= 1311 && !navShown) {
         navShown = true;
+        clearTimeout(T.loaderSafety);
         root.classList.remove('is-loading', 'is-nav-in');
         loader.remove();
       }

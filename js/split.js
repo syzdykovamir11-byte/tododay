@@ -36,7 +36,7 @@
       if (mode === 'chars') {
         words.forEach((w, i) => {
           const word = span('reveal-word');
-          word.append(...[...w].map(c => span('reveal-char', c)));
+          word.append(...[...w].map(c => c === ' ' ? c : span('reveal-char', c))); // nbsp takes no stagger slot (plan 8.3)
           if (i) line.append(' ');
           line.append(word);
         });

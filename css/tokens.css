@@ -1,19 +1,14 @@
-/* Tododay v13 tokens (docs/v13/plan.md 4.4). Inter Tight (OFL), tenge sign from Inter (OFL). */
+/* Tododay v13 tokens (docs/v13/plan.md 4.4). Onest (OFL). */
 
 @font-face {
-  font-family: "Inter Tight"; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url("../fonts/inter-tight-cyrillic.woff2") format("woff2");
+  font-family: "Onest"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/onest-cyrillic.woff2") format("woff2");
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 @font-face {
-  font-family: "Inter Tight"; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url("../fonts/inter-tight-latin.woff2") format("woff2");
-  unicode-range: U+0020-007E, U+00A0-00BB, U+00D7, U+2010-2014, U+2018-201E, U+2022, U+2026, U+2039-203A, U+2212;
-}
-@font-face {
-  font-family: "Tenge"; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url("../fonts/tenge.woff2") format("woff2");
-  unicode-range: U+20B8;
+  font-family: "Onest"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/onest-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00BB, U+00D7, U+2010-2014, U+2018-201E, U+2022, U+2026, U+2039-203A, U+20B8, U+2192, U+2212;
 }
 
 :root {
@@ -36,7 +31,7 @@
   --green: #3F5636;
   --g-dusk: radial-gradient(120% 90% at 12% 0%, rgba(141, 153, 174, .55), transparent 55%), linear-gradient(170deg, #4A5169 0%, #2D3047 45%, #23253A 100%);
   --g-moss: radial-gradient(110% 80% at 10% 0%, #E3E9D6 0%, transparent 60%), linear-gradient(160deg, #E3E9D6 0%, #B9C7A8 45%, #7E9670 80%, #5F7A52 100%);
-  --font: "Inter Tight", "Tenge", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   --r-card: 10px;
   --r-xl: 20px;

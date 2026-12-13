@@ -25,7 +25,6 @@ ul, ol { list-style: none; }
 .skip:focus { top: 16px; }
 
 /* ---------- app-button ---------- */
-/* MISSING (ask): horizontal padding / width of app-button */
 .app-button {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
   height: 2.5rem; border-radius: var(--r-pill); background: var(--ink); color: #fff;

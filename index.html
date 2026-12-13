@@ -7,7 +7,8 @@
 <meta name="description" content="Задачи на день, привычки, бюджет, проекты, заметки и фокус-таймер в одном приложении. Демо без регистрации.">
 <meta name="theme-color" content="#F5F5F7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7.04' fill='%231D1D1F'/%3E%3Cpath d='m9.5 16.5 4.2 4.2 8.8-9.4' fill='none' stroke='%23F5F5F7' stroke-width='2.88' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/inter-tight-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/stage.css">
@@ -19,7 +20,17 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     d.classList.add('motion');
     var seen; try { seen = sessionStorage.getItem('tododay-loader'); } catch (e) {}
-    if (!seen) d.classList.add('is-loading');
+    if (seen) return;
+    d.classList.add('is-loading');
+    /* plan 7.10: if scripts fail to load or break, open the page at rest */
+    var T = window.tododay = { releaseLoader: function () {
+      d.classList.remove('is-loading', 'is-nav-in');
+      var loader = document.querySelector('.app-loader');
+      if (loader) loader.remove();
+      var button = document.querySelector('.app-nav__right .app-button');
+      if (button) button.style.transform = '';
+    } };
+    T.loaderSafety = setTimeout(T.releaseLoader, 6000);
   })(document.documentElement);
 </script>
 </head>
@@ -59,7 +70,7 @@
     <div class="app-nav__right">
       <a class="app-nav__link" href="https://www.instagram.com/tododay.kz/" target="_blank" rel="noopener noreferrer">Instagram</a>
       <button class="app-button" type="button" data-open-demo>Открыть демо</button>
-      <button class="app-nav__menu-button" type="button" aria-expanded="false" aria-controls="app-menu" aria-label="Меню"></button>
+      <button class="app-nav__menu-button" type="button" aria-expanded="false" aria-controls="app-menu" aria-label="Меню"><span class="app-menu-button__bar" aria-hidden="true"></span><span class="app-menu-button__bar" aria-hidden="true"></span></button>
     </div>
   </div>
   <nav class="app-nav__menu" id="app-menu" aria-label="Меню" hidden>

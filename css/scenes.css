@@ -55,3 +55,11 @@
 @media (min-width: 641px) and (max-width: 1024px) {
   .hero__title { font-size: 5rem; }
 }
+@media (max-width: 389px) {
+  /* plan 8.3: longest heading word must fit W - 32 */
+  .hero__title { font-size: min(3.5rem, calc((100vw - 2rem) / 5.47)); line-height: .9; }
+  /* plan 7.11: the 390 staircase (HE:74-75) as shares of .hero__texts */
+  .hero__text-1 { width: 65.92%; }
+  .hero__text-2 { width: 64.25%; margin-left: 29.61%; }
+  .hero__text-3 { width: 40.78%; margin-left: 59.22%; }
+}
