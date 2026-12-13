@@ -67,8 +67,8 @@
 | № | Шаг | Сцена (план) | Spec | Файл |
 |---|---|---|---|---|
 | 8 | shortcut → манифест (бегущая фраза), заодно правки categories из списка решений выше и фазы 8–9 карточек | сцена 6 | `shortcut.md` | `js/scenes/shortcut.js`, `cards.js`, `categories.js` |
-| 9 | «Попробуйте»: окно, шаги 01–04, форма первой задачи, фраза, хэндофф | сцена 7 | `customization.md` | `js/scenes/try.js` |
-| 10 | «Режим фокуса»: сначала canvas 2D, потом WebGL2 (искажение) | сцена 8 | `distortion.md` | `js/scenes/focus.js` |
+| 9 | «Попробуйте»: окно, шаги 01–04, форма первой задачи, фраза, хэндофф | сцена 7 | `customization.md` | `js/scenes/customization.js` — собрано, сверка с premotio не выполнена; нет влёта карточек стопки (фаза 10) |
+| 10 | «Режим фокуса»: сначала canvas 2D, потом WebGL2 (искажение) | сцена 8 | `distortion.md` | `js/scenes/distortion.js` — собрано (canvas 2D + WebGL2, запасной режим 2D); сверка с premotio не выполнена |
 | 11 | «Журнал дня» и туннель | сцены 9, 10 | `agents.md` | `js/scenes/journal.js` |
 | 12 | «В кармане» (телефон) | сцена 11 | `devices.md` | `js/scenes/devices.js` |
 | 13 | «День / Неделя / Месяц» | сцена 12 | `export.md` | `js/scenes/formats.js` |

@@ -28,6 +28,8 @@
 <link rel="stylesheet" href="css/stage.css">
 <link rel="stylesheet" href="css/scenes.css">
 <link rel="stylesheet" href="css/screens.css">
+<link rel="stylesheet" href="css/customization.css">
+<link rel="stylesheet" href="css/distortion.css">
 <link rel="stylesheet" href="css/demo.css">
 <script>
   (function (d) {
@@ -275,8 +277,139 @@
         </div>
       </section>
       <section class="shortcut" data-scene="shortcut" data-range="15901,18410"></section>
-      <section class="customization" id="try" data-scene="customization" data-range="18375,28660"></section>
-      <section class="distortion" data-scene="distortion" data-range="27575,31750"></section>
+      <section class="customization" id="try" data-scene="customization" data-range="18375,28660" aria-labelledby="customization-title">
+        <h2 class="sr-only" id="customization-title">Попробуйте: начните с одного дела</h2>
+        <div class="customization__panel">
+          <div class="customization__window" aria-hidden="true">
+            <aside class="cw-side">
+              <p class="cw-brand"><svg viewBox="0 0 32 32"><use href="#i-mark"/></svg>tododay</p>
+              <ul>
+                <li class="is-on">Задачи</li><li>Привычки</li><li>Финансы</li><li>Проекты</li><li>Заметки</li><li>Фокус</li>
+              </ul>
+            </aside>
+            <div class="cw-main">
+              <p class="cw-head"><b>Завтра</b><span>пример</span></p>
+              <div class="cw-block cw-tasks">
+                <ul data-first-list>
+                  <li class="is-done"><i></i><span>Собрать презентацию</span><small>утром</small></li>
+                  <li><i></i><span>Позвонить в банк</span><small>днём</small></li>
+                  <li class="is-done"><i></i><span>Прочитать 10 страниц</span><small>вечером</small></li>
+                </ul>
+              </div>
+              <div class="cw-block cw-habits">
+                <div class="cw-fill cw-fill--1"></div><div class="cw-fill cw-fill--2"></div><div class="cw-fill cw-fill--3"></div>
+                <div class="cw-habits__copy cw-habits__copy--dark">
+                  <p class="cw-title">Привычки</p>
+                  <ul><li class="is-done"><i></i>Вода</li><li class="is-done"><i></i>Прогулка</li><li><i></i>Чтение</li><li><i></i>Сон</li></ul>
+                </div>
+                <div class="cw-habits__copy cw-habits__copy--light">
+                  <p class="cw-title">Привычки</p>
+                  <ul><li class="is-done"><i></i>Вода</li><li class="is-done"><i></i>Прогулка</li><li><i></i>Чтение</li><li><i></i>Сон</li></ul>
+                </div>
+              </div>
+              <div class="cw-block cw-sum">
+                <p class="cw-title">Итог дня</p>
+                <p><b data-sum-tasks>2 из 3</b> дел</p>
+                <p><b data-sum-habits>2</b> <span data-sum-habits-word>привычки</span></p>
+              </div>
+              <div class="customization__timeline">
+                <span class="customization__clip customization__clip--1"><i>Утро</i></span>
+                <span class="customization__clip customization__clip--2"><i>День</i></span>
+                <span class="customization__clip customization__clip--3"><i>Вечер</i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="customization__steps">
+          <canvas class="customization__ruler" aria-hidden="true"></canvas>
+          <div class="customization__view">
+            <ol class="customization__list">
+              <li class="customization__step" data-step="1">
+                <div class="customization__head">
+                  <span class="customization__number">01</span>
+                  <h3 class="customization__name">Дело</h3>
+                  <p class="customization__text">Напишите одно дело на завтра.</p>
+                </div>
+                <form class="customization__pick customization__form" id="first-task" novalidate>
+                  <label class="sr-only" for="first-task-title">Главное дело на завтра</label>
+                  <input id="first-task-title" name="title" type="text" maxlength="80" autocomplete="off" placeholder="собрать презентацию" aria-describedby="first-task-error">
+                  <button class="customization__submit" type="submit">Добавить</button>
+                  <p class="customization__error" id="first-task-error" role="status"></p>
+                </form>
+              </li>
+              <li class="customization__step" data-step="2">
+                <div class="customization__head">
+                  <span class="customization__number">02</span>
+                  <h3 class="customization__name">Время</h3>
+                  <p class="customization__text">Когда за него взяться.</p>
+                </div>
+                <div class="customization__pick customization__radios" role="radiogroup" aria-label="Когда" data-when>
+                  <label><input type="radio" name="when" value="morning" checked form="first-task"><span>утром</span></label>
+                  <label><input type="radio" name="when" value="day" form="first-task"><span>днём</span></label>
+                  <label><input type="radio" name="when" value="evening" form="first-task"><span>вечером</span></label>
+                </div>
+              </li>
+              <li class="customization__step" data-step="3">
+                <div class="customization__head">
+                  <span class="customization__number">03</span>
+                  <h3 class="customization__name">Привычка</h3>
+                  <p class="customization__text">Отметьте, что уже сделали сегодня.</p>
+                </div>
+                <div class="customization__pick customization__swatches">
+                  <div class="customization__row">
+                    <button type="button" class="customization__swatch" aria-pressed="true" aria-label="Вода" title="Вода">В</button>
+                    <button type="button" class="customization__swatch" aria-pressed="true" aria-label="Прогулка" title="Прогулка">П</button>
+                    <button type="button" class="customization__swatch" aria-pressed="false" aria-label="Чтение" title="Чтение">Ч</button>
+                    <button type="button" class="customization__swatch" aria-pressed="false" aria-label="Сон" title="Сон">С</button>
+                    <span class="customization__ring" aria-hidden="true"></span>
+                  </div>
+                  <p class="customization__caption" aria-hidden="true">Вода, прогулка, чтение, сон</p>
+                </div>
+              </li>
+              <li class="customization__step" data-step="4">
+                <div class="customization__head">
+                  <span class="customization__number">04</span>
+                  <h3 class="customization__name">План</h3>
+                  <p class="customization__text">Всё, что вы добавили, уже ждёт в демо.</p>
+                </div>
+                <div class="customization__pick">
+                  <button class="app-button customization__demo" type="button" data-open-demo="tasks">Открыть демо</button>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <p class="customization__more" aria-hidden="true">
+          <span class="customization__line" data-line="1"><span class="customization__arrow"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span><span class="customization__chars">Начните</span></span>
+          <span class="customization__line customization__line--in" data-line="2"><span class="customization__chars">с одного дела,</span></span>
+          <span class="customization__line customization__line--right" data-line="3"><span class="customization__chars">остальное</span></span>
+          <span class="customization__line customization__line--end" data-line="4"><span class="customization__chars">подождёт.</span></span>
+        </p>
+        <p class="sr-only">Начните с одного дела, остальное подождёт.</p>
+      </section>
+      <section class="distortion" data-scene="distortion" data-range="27575,31750" aria-labelledby="distortion-title">
+        <div class="distortion__scrim"></div>
+        <div class="distortion__words">
+          <h2 class="distortion__title" id="distortion-title">
+            <span class="sr-only">Режим фокуса</span>
+            <span aria-hidden="true"><span class="distortion__line" data-split="chars">Режим</span><span class="distortion__line" data-split="chars">фокуса</span></span>
+          </h2>
+          <div class="distortion__controls">
+            <div class="app-switch" role="radiogroup" aria-label="Этап фокус-сессии">
+              <span class="app-switch__pill" aria-hidden="true"></span>
+              <button class="app-switch__option" type="button" role="radio" aria-checked="false" data-stage="stop">Стоп</button>
+              <button class="app-switch__option" type="button" role="radio" aria-checked="false" data-stage="pause">Пауза</button>
+              <button class="app-switch__option" type="button" role="radio" aria-checked="true" data-stage="focus">Фокус</button>
+              <button class="app-switch__option" type="button" role="radio" aria-checked="false" data-stage="start">Старт</button>
+            </div>
+            <div class="distortion__amount" role="img" aria-label="Таймер фокус-сессии">
+              <span class="distortion__fill"></span>
+              <span class="distortion__label">Таймер</span>
+              <span class="distortion__value">25:00</span>
+            </div>
+          </div>
+        </div>
+      </section>
       <section class="agents" data-scene="agents" data-range="31300,39600"></section>
       <section class="devices" data-scene="devices" data-range="39600,42800"></section>
       <section class="export" data-scene="export" data-range="42700,46300"></section>
@@ -441,6 +574,8 @@
 <script src="js/scenes/loader-hero.js" defer></script>
 <script src="js/scenes/library.js" defer></script>
 <script src="js/scenes/categories.js" defer></script>
+<script src="js/scenes/customization.js" defer></script>
+<script src="js/scenes/distortion.js" defer></script>
 <script src="js/chrome.js" defer></script>
 <script src="js/spring.js" defer></script>
 <script src="js/celebrate.js" defer></script>
