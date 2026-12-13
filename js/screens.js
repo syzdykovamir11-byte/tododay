@@ -1,5 +1,5 @@
 /* Shared live screens (plan 4.1): streak and plural from demo.js, notes folders and the
-   focus timer from site.js, and the contents of the categories previews. */
+   focus timer from archive/v12/js/site.js, and the contents of the categories previews. */
 (() => {
   'use strict';
   const T = window.tododay = window.tododay || {};
