@@ -14,7 +14,7 @@
 }
 .cards.is-on .card { will-change: transform; }
 @media (max-width: 1024px) {
-  .cards { perspective: 1000px; }
+  .cards { perspective: 1000px; transform-origin: 50% 0; }
   .card { width: 6rem; height: 8rem; }
 }
 @media (prefers-reduced-motion: reduce) { .cards { transition: opacity 100ms linear; } }
@@ -22,7 +22,8 @@
 /* no z-index on scenes: it would isolate the hero's mix-blend-mode from the stage */
 .story__stage > section { position: absolute; inset: 0; overflow: hidden; }
 .js .story__stage > section:not(.is-on) { visibility: hidden; }
-.story__stage > section.is-far { content-visibility: hidden; }
+/* library stays laid out: cards.js measures its title (plan 10e) */
+.story__stage > section.is-far:not(.library) { content-visibility: hidden; }
 
 /* stubs: final heights so scroll thresholds are already right */
 .pricing { position: relative; height: 81.4375rem; background: var(--bg); }

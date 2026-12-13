@@ -133,6 +133,7 @@
         navShown = true;
         clearTimeout(T.loaderSafety);
         root.classList.remove('is-loading', 'is-nav-in');
+        T.wake(); // library may start under the loader's place right away (plan 10c)
         loader.remove();
       }
     }

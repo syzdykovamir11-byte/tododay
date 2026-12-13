@@ -24,6 +24,9 @@
   /* idle -> play -> done; t0 is the rAF time of the start */
   let phase = 'idle', t0 = 0, shown = false;
 
+  /* plan 10b: an invisible button takes neither Tab nor clicks */
+  const setInert = off => { if (button.inert !== off) button.inert = off; };
+
   function render(now, y) {
     const t = phase === 'idle' ? 0 : phase === 'done' ? Infinity : now - t0;
     const time = tau(t), mobile = small.matches;
@@ -43,15 +46,18 @@
     });
     const start = mobile ? 856 : 933;
     button.style.transform = `translateY(${(110 * (1 - at(t, start, 770, outExpo)) + 110 * at(y, 5230, 210, in2)).toFixed(3)}%)`;
-    button.style.opacity = (at(t, start, 870, outExpo) * (1 - at(y, 5250, 200, in2))).toFixed(3);
+    const opacity = at(t, start, 870, outExpo) * (1 - at(y, 5250, 200, in2));
+    button.style.opacity = opacity.toFixed(3);
+    setInert(opacity < .5);
   }
 
   T.scene('library', {
     update(state) {
       const y = state.yS / state.H * 900; // px at 1440x900
-      frame.style.opacity = '';
+      frame.style.opacity = chars.length ? '' : '0'; // unsplit title must not flash (plan 10d)
       if (y < 2900) phase = 'idle';
-      else if (phase === 'idle' && y >= 3260 && y < 5800) { phase = 'play'; t0 = state.now; }
+      else if (phase === 'idle' && y >= 3260 && y < 5800 && chars.length > 0
+        && !document.documentElement.classList.contains('is-loading')) { phase = 'play'; t0 = state.now; }
       const t = state.now - t0;
       /* last spring settled for 2000 ms of title time and the button has arrived */
       if (phase === 'play' && tau(t) >= 15 * (chars.length - 1) + 2000 && t >= 933 + 870) phase = 'done';
@@ -65,6 +71,7 @@
       phase = 'idle';
       [...chars, ...lines.map(l => l.el), button].forEach(el => { el.style.transform = el.style.opacity = ''; });
       frame.style.opacity = shown ? '1' : '0';
+      setInert(!shown);
     },
   });
   const resplit = () => { collect(); T.wake(); };

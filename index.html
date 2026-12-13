@@ -144,7 +144,47 @@
           <div class="library__action"><button class="app-button" type="button" data-open-demo="tasks">Открыть демо</button></div>
         </div>
       </section>
-      <section class="categories" data-scene="categories" data-range="7333,16550"></section>
+      <section class="categories" data-scene="categories" data-range="7333,16550" aria-labelledby="categories-title">
+        <h2 class="sr-only" id="categories-title">Разделы Tododay</h2>
+        <div class="categories__body">
+          <div class="categories__list">
+            <div class="app-ruler categories__ruler" aria-hidden="true"><canvas class="app-ruler__canvas"></canvas></div>
+            <div class="categories__rows">
+              <span class="categories__arrow" aria-hidden="true"><span>→</span></span>
+              <ul class="categories__items">
+                <li class="categories__item"><button class="categories__pick" type="button" aria-controls="categories-preview-1" aria-label="Задачи" aria-current="true"><span class="categories__name"><span class="reveal-line-mask"><span class="reveal-line"><span class="categories__letter">З</span><span class="categories__letter">а</span><span class="categories__letter">д</span><span class="categories__letter">а</span><span class="categories__letter">ч</span><span class="categories__letter">и</span></span></span></span></button></li>
+                <li class="categories__item"><button class="categories__pick" type="button" aria-controls="categories-preview-2" aria-label="Привычки"><span class="categories__name"><span class="reveal-line-mask"><span class="reveal-line"><span class="categories__letter">П</span><span class="categories__letter">р</span><span class="categories__letter">и</span><span class="categories__letter">в</span><span class="categories__letter">ы</span><span class="categories__letter">ч</span><span class="categories__letter">к</span><span class="categories__letter">и</span></span></span></span></button></li>
+                <li class="categories__item"><button class="categories__pick" type="button" aria-controls="categories-preview-3" aria-label="Финансы"><span class="categories__name"><span class="reveal-line-mask"><span class="reveal-line"><span class="categories__letter">Ф</span><span class="categories__letter">и</span><span class="categories__letter">н</span><span class="categories__letter">а</span><span class="categories__letter">н</span><span class="categories__letter">с</span><span class="categories__letter">ы</span></span></span></span></button></li>
+                <li class="categories__item"><button class="categories__pick" type="button" aria-controls="categories-preview-4" aria-label="Проекты"><span class="categories__name"><span class="reveal-line-mask"><span class="reveal-line"><span class="categories__letter">П</span><span class="categories__letter">р</span><span class="categories__letter">о</span><span class="categories__letter">е</span><span class="categories__letter">к</span><span class="categories__letter">т</span><span class="categories__letter">ы</span></span></span></span></button></li>
+                <li class="categories__item"><button class="categories__pick" type="button" aria-controls="categories-preview-5" aria-label="Заметки"><span class="categories__name"><span class="reveal-line-mask"><span class="reveal-line"><span class="categories__letter">З</span><span class="categories__letter">а</span><span class="categories__letter">м</span><span class="categories__letter">е</span><span class="categories__letter">т</span><span class="categories__letter">к</span><span class="categories__letter">и</span></span></span></span></button></li>
+                <li class="categories__item"><button class="categories__pick" type="button" aria-controls="categories-preview-6" aria-label="Фокус"><span class="categories__name"><span class="reveal-line-mask"><span class="reveal-line"><span class="categories__letter">Ф</span><span class="categories__letter">о</span><span class="categories__letter">к</span><span class="categories__letter">у</span><span class="categories__letter">с</span></span></span></span></button></li>
+              </ul>
+            </div>
+          </div>
+          <div class="categories__cards">
+            <div class="categories__still">
+              <div class="categories__preview" id="categories-preview-1" role="region" aria-label="Задачи, пример">
+                <div class="categories__preview-head"><p class="categories__preview-label">Сегодня</p><p class="categories__preview-badge">пример</p></div>
+              </div>
+              <div class="categories__preview" id="categories-preview-2" role="region" aria-label="Привычки, пример" aria-hidden="true" inert>
+                <div class="categories__preview-head"><p class="categories__preview-label">Неделя привычек</p><p class="categories__preview-badge">пример</p></div>
+              </div>
+              <div class="categories__preview" id="categories-preview-3" role="region" aria-label="Финансы, пример" aria-hidden="true" inert>
+                <div class="categories__preview-head"><p class="categories__preview-label">Бюджет · декабрь</p><p class="categories__preview-badge">пример</p></div>
+              </div>
+              <div class="categories__preview" id="categories-preview-4" role="region" aria-label="Проекты, пример" aria-hidden="true" inert>
+                <div class="categories__preview-head"><p class="categories__preview-label">Проект</p><p class="categories__preview-badge">пример</p></div>
+              </div>
+              <div class="categories__preview" id="categories-preview-5" role="region" aria-label="Заметки, пример" aria-hidden="true" inert>
+                <div class="categories__preview-head"><p class="categories__preview-label">Заметки</p><p class="categories__preview-badge">пример</p></div>
+              </div>
+              <div class="categories__preview" id="categories-preview-6" role="region" aria-label="Фокус-сессия" aria-hidden="true" inert>
+                <div class="categories__preview-head"><p class="categories__preview-label">Фокус-сессия</p><p class="categories__preview-badge">работает</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
       <section class="shortcut" data-scene="shortcut" data-range="15901,18410"></section>
       <section class="customization" id="try" data-scene="customization" data-range="18375,28660"></section>
       <section class="distortion" data-scene="distortion" data-range="27575,31750"></section>
@@ -310,6 +350,7 @@
 <script src="js/cards.js" defer></script>
 <script src="js/scenes/loader-hero.js" defer></script>
 <script src="js/scenes/library.js" defer></script>
+<script src="js/scenes/categories.js" defer></script>
 <script src="js/chrome.js" defer></script>
 <script src="js/spring.js" defer></script>
 <script src="js/celebrate.js" defer></script>

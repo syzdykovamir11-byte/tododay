@@ -48,7 +48,10 @@
     const a = deg * Math.PI / 180, t = tilt * Math.PI / 180;
     return { x: R * Math.sin(a), y: -R * Math.cos(a) * Math.sin(t), z: R * Math.cos(a) * Math.cos(t) - 1.2 * R, ry: deg };
   }
-  const ring = k => k < 26 ? circle(theta + k * 360 / 26, (small.matches ? .55 : .3) * W, 12) : { o: 0 };
+  const ring = k => {
+    const R = (small.matches ? .55 : .3) * W;
+    return k < 26 ? circle(theta + k * 360 / 26, R, 12) : { ...circle(theta + k * 360 / 37, R, 12), o: 0 };
+  };
   const burst = k => circle(theta + k * 360 / 37, 1.9 * W, 0);
 
   /* card 36 waits here, unseen, from the drum to its fly-by */
@@ -66,11 +69,14 @@
     if (y < 3115) return -.0694 * W * out(span(y, 2850, 265));
     return lerp(-.0694, -.0229, phase2(span(y, 3115, 185))) * W;
   }
-  function wall(y) {
-    const mobile = small.matches, g = .0139 * W;
-    const m = new DOMMatrix()
+  function wallMatrix(y) {
+    const mobile = small.matches;
+    return new DOMMatrix()
       .translate(mobile ? 0 : -.22 * W + shift(y), mobile ? -.22 * H : 0, (mobile ? -.3 : -.25) * W)
       .rotateAxisAngle(1, 0, 0, 18).rotateAxisAngle(0, 1, 0, 24).rotateAxisAngle(0, 0, 1, -12);
+  }
+  function wall(y) {
+    const g = .0139 * W, m = wallMatrix(y);
     return k => {
       if (k === 36) return PARKED;
       const p = m.transformPoint({ x: (k % 6 - 2.5) * (cardW + g), y: (Math.floor(k / 6) - 2.5) * (cardH + g), z: 0 });
@@ -87,7 +93,6 @@
     if (phase === 0) return ring;
     if (phase === 1) {
       const u = phase1(span(y, 600, 400));
-      /* cards 26-36 have no phase 0 geometry in the plan: they start from the rest pose (centre) */
       return k => ({ ...mix(ring(k), burst(k), u), o: k < 26 ? 1 : span(y, 600 + 20 * (k - 26), 20) });
     }
     if (phase === 2) { const u = phase2(span(y, 1000, 450)); return k => mix(burst(k), drum(k, 0), u); }
@@ -118,14 +123,40 @@
     cardW = parseFloat(style.width);
     cardH = parseFloat(style.height);
     layer.style.setProperty('--card-scale', cardW / 300);
+    fit();
   }
+
+  /* plan 10e: on <= 1024 the wall is fitted above the library title */
+  const frame = document.querySelector('.library__frame'), title = document.querySelector('.library__title');
+  let fitS = 1, fitA = 0;
+  function fit() {
+    fitS = 1;
+    fitA = 0;
+    if (!W || !small.matches) return;
+    const limit = frame.offsetTop + title.offsetTop - 32;
+    const g = .0139 * W, lx = 2.5 * (cardW + g) + cardW / 2, ly = 2.5 * (cardH + g) + cardH / 2;
+    const m = wallMatrix(0);
+    const ys = [[-lx, -ly], [lx, -ly], [-lx, ly], [lx, ly]].map(([x, y]) => {
+      const p = m.transformPoint({ x, y, z: 0 });
+      return H / 2 + p.y * 1000 / (1000 - p.z); // 1000 = .cards perspective on <= 1024
+    });
+    const top = Math.min(...ys);
+    fitS = Math.min(1, limit / (Math.max(...ys) - top));
+    fitA = -top * fitS;
+  }
+  /* line wrapping moves the title */
+  const refit = () => { fit(); if (T.wake) T.wake(); };
+  document.addEventListener('tododay:split', refit);
+  T.splitReady.then(refit); // the first split may fire before this script has run
 
   function draw(y) {
     const phase = phaseOf(y);
     const still = phase === 0 || phase === 6 || phase === 8; // nothing there depends on y
-    const key = `${phase} ${still ? '' : y} ${theta} ${sized}`;
+    const key = `${phase} ${still ? '' : y} ${theta} ${sized} ${fitS} ${fitA}`;
     if (key === drawn) return;
     drawn = key;
+    const k = y < 2400 ? 0 : phase4(span(y, 2400, 500));
+    layer.style.transform = k ? `translateY(${(fitA * k).toFixed(2)}px) scale(${(1 + (fitS - 1) * k).toFixed(4)})` : '';
     const pose = poses(y, phase);
     cards.forEach((card, k) => place(card, pose(k)));
     layer.dataset.phase = phase;
