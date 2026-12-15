@@ -198,7 +198,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .phone__over { position: absolute; top: 16.95cqw; left: 5.55cqw; width: 42.3cqw; height: 42.1cqw; }
 /* the same slot as on a real home screen: medium spans the row, large takes two more rows of icons */
 .phone__over.widget--m { left: 5.2cqw; width: 90cqw; height: 42.1cqw; }
-.phone__over.widget--l { left: 5.2cqw; width: 90cqw; height: 92.4cqw; }
+.phone__over.widget--l { left: 5.2cqw; width: 90cqw; height: 97cqw; }
 .widget--solid { background: var(--surface); box-shadow: 0 .6cqw 2cqw rgb(0 0 0 / .22); }
 
 /* a widget on its own, larger than in the phone */
