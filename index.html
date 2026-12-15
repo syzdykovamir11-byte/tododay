@@ -237,13 +237,14 @@
       </div>
       <div class="formats__card" id="fmt-panel" role="tabpanel" aria-labelledby="fmt-tab-day" tabindex="0">
         <div class="formats__view is-on" data-view="0">
-          <p class="formats__cap">Сегодня</p>
-          <ul class="formats__tasks">
-            <li><i></i><span><b>Собрать презентацию</b><small>Работа · 10:00</small></span></li>
-            <li><i></i><span><b>Обсудить новый проект</b><small>Команда · 13:30</small></span></li>
-            <li class="is-done"><i><svg aria-hidden="true"><use href="#i-check"/></svg></i><span><b>Прочитать 10 страниц</b><small>Привычка</small></span></li>
-          </ul>
-          <p class="formats__foot">1 из 3 готово</p>
+          <p class="formats__cap">План на&nbsp;день</p>
+          <ol class="formats__day">
+            <li><span class="formats__when">Утро</span><span class="formats__slot"><b>Собрать презентацию</b><small>Работа · 10:00</small></span></li>
+            <li class="is-focus"><span class="formats__when">&nbsp;</span><span class="formats__slot"><b>Фокус-сессия</b><small>одно дело · 25&nbsp;минут</small><em>25:00</em></span></li>
+            <li><span class="formats__when">День</span><span class="formats__slot"><b>Обсудить новый проект</b><small>Команда · 13:30</small></span></li>
+            <li><span class="formats__when">Вечер</span><span class="formats__slot"><b>Прочитать 10 страниц</b><small>Привычка</small></span></li>
+          </ol>
+          <p class="formats__foot">Утром план, днём фокус-таймер, вечером отметка привычек.</p>
         </div>
         <div class="formats__view" data-view="1" hidden>
           <p class="formats__cap">Неделя привычек</p>

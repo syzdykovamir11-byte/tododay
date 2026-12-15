@@ -161,14 +161,24 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .formats__view[hidden] { display: none; }
 .formats__view.is-entering { animation: flow-in .45s var(--e-expo) both; }
 .formats__cap { color: var(--on-inverse-2); font-size: .9375rem; font-weight: 500; }
-.formats__tasks { margin-top: 1rem; }
-.formats__tasks li { display: flex; align-items: center; gap: .875rem; padding: 1.125rem 0; border-bottom: 1px solid var(--inv-line); }
-.formats__tasks i { display: grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; border: 1.5px solid var(--inv-ring); border-radius: 50%; }
-.formats__tasks .is-done i { border: 0; background: var(--moss); }
-.formats__tasks svg { width: .875rem; height: .875rem; color: #fff; }
-.formats__tasks b { display: block; font-size: 1.0625rem; font-weight: 500; }
-.formats__tasks small { display: block; margin-top: .25rem; color: var(--on-inverse-2); font-size: .8125rem; font-weight: 500; }
-.formats__tasks .is-done b { text-decoration: line-through; color: var(--on-inverse-2); }
+.formats__day { position: relative; margin-top: 1.5rem; }
+.formats__day li { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; }
+.formats__when { padding-top: .875rem; color: var(--on-inverse-2); font-size: .8125rem; font-weight: 500; }
+/* the line and a dot per slot */
+.formats__slot { position: relative; display: block; padding: .875rem 0 .875rem 1.5rem; border-left: 1.5px solid var(--inv-track); }
+.formats__slot::before {
+  content: ""; position: absolute; left: -.34rem; top: 1.25rem; width: .5625rem; height: .5625rem; border-radius: 50%;
+  background: var(--ink); box-shadow: 0 0 0 1.5px var(--inv-ring);
+}
+.formats__slot b { display: block; font-size: 1.0625rem; font-weight: 500; }
+.formats__slot small { display: block; margin-top: .25rem; color: var(--on-inverse-2); font-size: .8125rem; font-weight: 500; }
+.formats__day .is-focus .formats__slot {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem;
+  margin: .25rem 0; padding: .875rem 1rem .875rem 1.5rem; border-radius: 0 .875rem .875rem 0; background: var(--inv-fill);
+}
+.formats__day .is-focus .formats__slot::before { background: var(--moss); box-shadow: none; }
+.formats__day .is-focus small { grid-column: 1; }
+.formats__day .is-focus em { grid-column: 2; grid-row: 1 / 3; font-style: normal; font-size: 1.5rem; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .formats__foot { margin-top: auto; padding-top: 1.5rem; color: var(--on-inverse-2); font-size: .875rem; font-weight: 500; }
 .formats__week { display: grid; grid-template-columns: 1fr repeat(7, 1.75rem); gap: .875rem .5rem; align-items: center; margin-top: 1.5rem; }
 .formats__week span { font-size: .9375rem; font-weight: 500; }
@@ -280,6 +290,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
   .journal__wrap, .formats__wrap { grid-template-columns: 1fr; gap: 3rem; }
   .formats { padding-top: 2rem; }
   .formats__card { min-height: 28rem; padding: 1.5rem; }
+  .formats__day li { grid-template-columns: 3rem 1fr; gap: .625rem; }
+  .formats__slot { padding-left: 1.125rem; }
+  .formats__day .is-focus .formats__slot { padding: .75rem .875rem .75rem 1.125rem; column-gap: .5rem; }
+  .formats__day .is-focus em { font-size: 1.125rem; }
   .formats__week { grid-template-columns: 1fr repeat(7, 1.375rem); gap: .75rem .375rem; }
   .formats__week i { width: 1.375rem; height: 1.375rem; }
   .formats__week span { font-size: .875rem; }
