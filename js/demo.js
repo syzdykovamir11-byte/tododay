@@ -1,4 +1,5 @@
-/* Demo window. Logic ported from the v10 demo dialog: tasks (add, complete, reset),
+/* Demo window. Tick or add a task here and every widget on the page redraws
+   (event tododay:tasks). Logic ported from the v10 demo dialog: tasks (add, complete, reset),
    habits (now a week grid with today's mark and streaks) and the budget summary.
    All state is local to the open page. */
 (() => {
@@ -112,7 +113,9 @@
     const n = tasks.filter(t => t.done).length;
     progress.textContent = n + ' из ' + tasks.length + ' готово';
     meter.style.width = (tasks.length ? n / tasks.length * 100 : 0) + '%';
+    document.dispatchEvent(new CustomEvent('tododay:tasks', { detail: tasks }));
   }
+  T.tasks = () => tasks;
   function render(newIndex = -1) {
     list.replaceChildren();
     tasks.forEach((task, i) => {
@@ -137,9 +140,11 @@
   }
   function reset() {
     tasks = [...fromForm.map(t => ({ title: t.title, done: false, meta: t.meta })),
+      { title: 'Прочитать 10 страниц', done: true, meta: 'Привычка · 08:30' },
       { title: 'Собрать презентацию', done: false, meta: 'Работа · 10:00' },
       { title: 'Обсудить новый проект', done: false, meta: 'Команда · 13:30' },
-      { title: 'Прочитать 10 страниц', done: true, meta: 'Привычка' }];
+      { title: 'Купить продукты', done: false, meta: 'Дом · 18:00' },
+      { title: 'Позвонить маме', done: false, meta: 'Семья · 20:00' }];
     render();
     $('#new-task').value = ''; $('#add-error').textContent = '';
     resetHabits();

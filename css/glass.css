@@ -1,0 +1,47 @@
+/* Liquid glass, the same material as ranari (css .nav-glass and .menu-panel).
+   Base: frosted tint, blur and saturate, inset highlights. In Chromium js/glass.js swaps the blur
+   for an SVG displacement filter per element (.is-liquid): the edge bends the backdrop and splits it
+   into a thin coloured rim. Glass needs a colourful backdrop to show, so it sits on the wallpapers
+   (--wp-sage, --wp-dusk in css/tokens.css). */
+
+.glass {
+  --tint: 255 250 243;
+  --glass-frost: .34;
+  --glass-saturation: 1.5;
+  --glass-blur: 18px;
+  --glass-shadow: inset 0 0 2px 1px rgb(255 255 255 / 55%), inset 0 0 10px 4px rgb(255 255 255 / 22%),
+    inset 0 4px 16px rgb(17 17 26 / 5%), inset 0 8px 24px rgb(17 17 26 / 5%),
+    0 18px 40px -22px rgb(51 36 29 / 45%), 0 2px 6px rgb(51 36 29 / 8%);
+  position: relative; isolation: isolate;
+  background: rgb(var(--tint) / var(--glass-frost));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  box-shadow: var(--glass-shadow);
+}
+/* ranari's menu panel: more frost, more blur, a deeper shadow */
+.glass--panel {
+  --glass-frost: .5;
+  --glass-saturation: 1.6;
+  --glass-blur: 26px;
+  --glass-shadow: inset 0 0 2px 1px rgb(255 255 255 / 60%), inset 0 0 14px 4px rgb(255 255 255 / 24%),
+    inset 0 8px 24px rgb(17 17 26 / 5%), 0 30px 60px -28px rgb(51 36 29 / 55%);
+}
+/* app icons: many small pieces, so blur only (no displacement map each) */
+.glass--icon {
+  --glass-frost: .3;
+  --glass-blur: 14px;
+  --glass-shadow: inset 0 0 2px 1px rgb(255 255 255 / 55%), inset 0 0 8px 2px rgb(255 255 255 / 20%), 0 6px 14px -8px rgb(51 36 29 / 40%);
+}
+.liquid .glass.is-liquid {
+  -webkit-backdrop-filter: var(--glass-url) saturate(var(--glass-saturation));
+  backdrop-filter: var(--glass-url) saturate(var(--glass-saturation));
+}
+.glass-filter { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+
+@media (prefers-reduced-transparency: reduce) {
+  /* !important: some glass pieces set their own tint with a longer selector */
+  .glass { background: rgb(var(--tint) / .92) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { --glass-frost: .9; }
+}
