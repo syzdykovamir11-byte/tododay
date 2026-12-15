@@ -88,33 +88,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
   border-radius: 2.9rem; background: var(--wp-sage); color: var(--ink);
 }
 .phone__island { position: absolute; top: 2.8cqw; left: 50%; z-index: 3; width: 31cqw; height: 9.2cqw; border-radius: 9cqw; background: #000; transform: translateX(-50%); }
-.phone__status {
-  position: absolute; top: 4.6cqw; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center;
-  padding: 0 8cqw 0 12cqw; font-size: 4.3cqw; font-weight: 600; font-variant-numeric: tabular-nums;
-}
-.phone__sys { display: flex; align-items: flex-end; gap: .7cqw; height: 3cqw; }
-.phone__sys i { width: .9cqw; border-radius: .3cqw; background: currentColor; }
-.phone__sys i:nth-child(1) { height: 1.4cqw; }
-.phone__sys i:nth-child(2) { height: 2.2cqw; }
-.phone__sys i:nth-child(3) { height: 3cqw; }
-.phone__sys b { width: 6.2cqw; height: 3cqw; margin-left: 1.6cqw; border-radius: .9cqw; background: currentColor; box-shadow: 0 0 0 .4cqw rgb(29 29 31 / .3); }
-.phone__home {
-  position: absolute; top: 18cqw; left: 7.5cqw; right: 7.5cqw; height: 137cqw; overflow: hidden;
-  display: grid; grid-template-columns: repeat(4, 16cqw); grid-auto-rows: 16cqw; column-gap: 7cqw; row-gap: 8.2cqw;
-  grid-auto-flow: row dense; align-content: start;
-}
-.phone__apps { display: contents; }
-.app { display: grid; place-items: center; width: 16cqw; height: 16cqw; border-radius: 3.8cqw; color: var(--ink); }
-.app svg { width: 7cqw; height: 7cqw; }
-.phone__search {
-  position: absolute; bottom: 32cqw; left: 50%; display: flex; align-items: center; gap: 1.2cqw;
-  height: 8cqw; padding: 0 3.6cqw; border-radius: 4cqw; font-size: 3.6cqw; font-weight: 500; transform: translateX(-50%);
-}
-.phone__search svg { width: 3.6cqw; height: 3.6cqw; }
-.phone__dock {
-  position: absolute; left: 3.5cqw; right: 3.5cqw; bottom: 3.5cqw; display: flex; justify-content: space-around; align-items: center;
-  height: 24cqw; padding: 0 2cqw; border-radius: 10cqw;
-}
 
 /* ---------- the widget: content sized in iOS points (--pt), relative to the widget's own width ---------- */
 .widget {
@@ -223,6 +196,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .phone__screen--shot { background: #0c2b2e; }
 .phone__shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .phone__over { position: absolute; top: 16.95cqw; left: 5.55cqw; width: 42.3cqw; height: 42.1cqw; }
+/* the same slot as on a real home screen: medium spans the row, large takes two more rows of icons */
+.phone__over.widget--m { left: 5.2cqw; width: 90cqw; height: 42.1cqw; }
+.phone__over.widget--l { left: 5.2cqw; width: 90cqw; height: 92.4cqw; }
 .widget--solid { background: var(--surface); box-shadow: 0 .6cqw 2cqw rgb(0 0 0 / .22); }
 
 /* a widget on its own, larger than in the phone */
