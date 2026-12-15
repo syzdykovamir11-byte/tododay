@@ -152,19 +152,28 @@
     </div>
   </section>
 
-  <section class="block steps" id="kak" aria-labelledby="steps-title">
-    <div class="page__wrap">
-      <header class="block__head">
-        <p class="kicker">Установка</p>
-        <h2 class="block__title" id="steps-title">Четыре касания.</h2>
-      </header>
-      <ol class="steps__row">
-        <li><a href="ustanovka.html#shag-1"><span class="steps__num" aria-hidden="true">1</span><b>Удерживайте экран «Домой»</b></a></li>
-        <li><a href="ustanovka.html#shag-2"><span class="steps__num" aria-hidden="true">2</span><b>«Изменить» → «Добавить виджет»</b></a></li>
-        <li><a href="ustanovka.html#shag-3"><span class="steps__num" aria-hidden="true">3</span><b>Найдите Tododay</b></a></li>
-        <li><a href="ustanovka.html#shag-5"><span class="steps__num" aria-hidden="true">4</span><b>«Добавить виджет» → «Готово»</b></a></li>
-      </ol>
-      <p class="steps__more"><a class="link-more" href="ustanovka.html">Инструкция со&nbsp;скриншотами<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  <!-- The install video sits behind the steps. With motion allowed, js/install.js scrubs it with the scroll
+       and lights the step it shows; otherwise it rests on its last frame and every step is shown. -->
+  <section class="block steps" id="kak" aria-labelledby="steps-title" data-install>
+    <div class="steps__track">
+      <div class="steps__stage">
+        <video class="steps__video" src="video/install.mp4" poster="video/install-end.webp" data-start-poster="video/install-start.webp" width="1080" height="1920" muted playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video>
+        <div class="page__wrap steps__wrap">
+          <div class="steps__text">
+            <header class="steps__head">
+              <p class="kicker">Установка</p>
+              <h2 class="block__title" id="steps-title">Четыре касания.</h2>
+            </header>
+            <ol class="steps__row">
+              <li data-at="0"><a href="ustanovka.html#shag-1"><span class="steps__num" aria-hidden="true">1</span><span class="steps__copy"><b>Удерживайте экран «Домой»</b><span class="steps__note"><span>Задержите палец на&nbsp;свободном месте экрана. Значки задрожат.</span></span></span><i class="steps__bar" aria-hidden="true"></i></a></li>
+              <li data-at="0.7"><a href="ustanovka.html#shag-2"><span class="steps__num" aria-hidden="true">2</span><span class="steps__copy"><b>«Изменить» → «Добавить виджет»</b><span class="steps__note"><span>Кнопка в&nbsp;левом верхнем углу. Снизу выедет галерея виджетов.</span></span></span><i class="steps__bar" aria-hidden="true"></i></a></li>
+              <li data-at="1.6"><a href="ustanovka.html#shag-3"><span class="steps__num" aria-hidden="true">3</span><span class="steps__copy"><b>Найдите Tododay</b><span class="steps__note"><span>Наберите «Tododay» в&nbsp;поиске и&nbsp;нажмите на&nbsp;приложение.</span></span></span><i class="steps__bar" aria-hidden="true"></i></a></li>
+              <li data-at="3.8"><a href="ustanovka.html#shag-5"><span class="steps__num" aria-hidden="true">4</span><span class="steps__copy"><b>«Добавить виджет» → «Готово»</b><span class="steps__note"><span>Выберите виджет и&nbsp;нажмите «Добавить виджет». Потом&nbsp;— галочку в&nbsp;правом верхнем углу.</span></span></span><i class="steps__bar" aria-hidden="true"></i></a></li>
+            </ol>
+            <p class="steps__more"><a class="link-more" href="ustanovka.html">Инструкция со&nbsp;скриншотами<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -291,5 +300,6 @@
 <script src="js/widget.js" defer></script>
 <script src="js/glass.js" defer></script>
 <script src="js/cta.js" defer></script>
+<script src="js/install.js" defer></script>
 </body>
 </html>
