@@ -247,7 +247,7 @@
 
   /* focus in a step that is not active scrolls to it (plan scene 7) */
   stepEls.forEach((el, k) => el.addEventListener('focusin', () => {
-    if (k !== active && scene.classList.contains('is-on')) T.scrollTo(T.px(THRESH[k] + 120));
+    if (k !== active && scene.classList.contains('is-on')) T.scrollTo(T.px(Math.max(19400, THRESH[k] + 120)));  // steps are hidden below 19340
   }));
 
   T.fontsReady.then(() => { sized = ''; T.wake(); });

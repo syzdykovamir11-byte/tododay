@@ -80,10 +80,21 @@
     items.forEach(el => io.observe(el));
   } else items.forEach(el => el.classList.add('is-in'));
 
-  /* ---------- "Первое дело": scroll.js runs the anchor scroll (1000 ms), then focus step 1 ---------- */
+  /* ---------- "Первое дело": scroll to where step 1 is open (customization: steps show from 19340), then focus its field ---------- */
+  const T = window.tododay;
+  let wait = 0;
   document.addEventListener('click', e => {
-    if (!e.target.closest('[data-first-task]')) return;
+    const a = e.target.closest('[data-first-task]');
     const field = document.getElementById('first-task-title');
-    if (field) setTimeout(() => field.focus({ preventScroll: true }), 1050);
+    if (!a || !field || !T.scrollTo) return;
+    e.preventDefault();
+    T.scrollTo(T.px(19400));
+    clearInterval(wait);
+    const t0 = performance.now();
+    wait = setInterval(() => {
+      const shown = field.checkVisibility ? field.checkVisibility({ visibilityProperty: true }) : field.offsetParent !== null;
+      if (shown) field.focus({ preventScroll: true });
+      if (document.activeElement === field || performance.now() - t0 > 3000) clearInterval(wait);
+    }, 100);
   });
 })();
