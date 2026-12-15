@@ -3,8 +3,7 @@
    Tasks and habits draw from the demo (js/demo.js: events tododay:tasks and tododay:habits), so a tick
    in the demo shows up in every widget on the page. Finance uses the demo's example budget.
    Tapping a widget opens the demo on its tab, as a tap on a real widget opens the app.
-   Also: the status-bar clock, the «Один взгляд» switch and the kind and size switchers.
-   Nothing follows the scroll position. */
+   The orbit and the hero share a square display with the same live values. */
 (() => {
   'use strict';
   const T = window.tododay = window.tododay || {};
@@ -81,35 +80,59 @@
       `<span class="w-sub">Последние</span><ul class="w-money w-recent">${BUDGET.recent.map(([n, v]) => `<li><span>${n}</span><b>−${money(v)}</b></li>`).join('')}</ul>`];
   }
 
+  function crystal(kind) {
+    const action = '<span class="crystal__action">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>';
+    const summary = (title, value, caption, chart) =>
+      '<span class="crystal__head">' + mark + title + '</span>' +
+      '<span class="crystal__metric"><span><b>' + value + '</b><small>' + caption + '</small></span>' + chart + '</span>';
+    if (kind === 'finance') {
+      const { limit, spent, cats } = BUDGET;
+      return summary('Финансы', money(limit - spent), 'осталось из ' + money(limit), '') +
+        '<span class="crystal__rows">' + cats.map(([name, n]) =>
+          '<span class="crystal__row"><span>' + name + '</span>' + bar(n / spent * 100) + '<b>' + money(n) + '</b></span>'
+        ).join('') + '</span>' + action;
+    }
+    if (kind === 'habits') {
+      const habits = T.habits?.() || [];
+      const done = habits.filter(h => h.today).length;
+      return summary('Привычки', done + ' из ' + habits.length, 'сегодня отмечено', ring(100 * done / (habits.length || 1))) +
+        '<span class="crystal__rows">' + habits.map(h =>
+          '<span class="crystal__row"><span class="w-title">' + esc(h.name) + '</span>' + dots(h) + '</span>'
+        ).join('') + '</span>' + action;
+    }
+    const tasks = T.tasks?.() || [];
+    const next = tasks.filter(t => !t.done).sort(byTime);
+    const done = tasks.length - next.length;
+    return summary('Задачи', done + ' из ' + tasks.length, 'готово сегодня', ring(100 * done / (tasks.length || 1))) +
+      '<span class="crystal__rows">' + (next.slice(0, 3).map(t =>
+        '<span class="crystal__row"><i class="w-dot"></i><span class="w-title">' + esc(t.title) +
+        '</span><time>' + esc(time(t)) + '</time></span>'
+      ).join('') || 'Все дела на сегодня готовы') + '</span>' + action;
+  }
+
   function render(el) {
     const kind = el.dataset.kind || 'tasks', size = el.dataset.size;
+    const body = el.querySelector('[data-widget-body]');
+    if (el.classList.contains('crystal')) {
+      if (body.classList.contains('compact')) {
+        const habits = T.habits?.() || [];
+        const done = habits.filter(h => h.today).length;
+        body.innerHTML = '<span>Привычки<span class="w-ringbox">' + ring(100 * done / (habits.length || 1)) +
+          '<b>' + done + '<small>/' + habits.length + '</small></b></span></span><span class="sr-only">Открыть демо</span>';
+      } else {
+        body.innerHTML = crystal(kind);
+      }
+      return;
+    }
     const [label, html] = kind === 'habits' ? habitsWidget(size, T.habits ? T.habits() : [])
       : kind === 'finance' ? financeWidget(size) : tasksWidget(size, T.tasks ? T.tasks() : []);
-    el.querySelector('[data-widget-body]').innerHTML = html;
-    if (el.tagName === 'BUTTON') el.setAttribute('aria-label', label + '. Открыть демо');
+    body.innerHTML = html;
+    if (el.tagName === 'BUTTON') body.insertAdjacentHTML('beforeend', '<span class="sr-only">' + esc(label.split(':')[0]) + '. Открыть демо</span>');
   }
   const draw = kind => $$('[data-widget]').filter(el => !kind || (el.dataset.kind || 'tasks') === kind).forEach(render);
   document.addEventListener('tododay:tasks', () => draw('tasks'));
   document.addEventListener('tododay:habits', () => draw('habits'));
   draw();
-
-  /* the status bar shows the local time, like the lock screen would */
-  const clocks = $$('[data-clock]');
-  const tickClock = () => {
-    const d = new Date();
-    clocks.forEach(c => { c.textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); });
-  };
-  tickClock();
-  setInterval(tickClock, 20000);
-
-  /* ---------- «Один взгляд»: each switch brings one part of the widget forward ---------- */
-  const focusZoom = document.querySelector('.glance .zoom');
-  $$('[data-focus-pick]').forEach(b => b.addEventListener('click', () => {
-    $$('[data-focus-pick]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
-    focusZoom.dataset.focus = '';
-    void focusZoom.offsetWidth;  // replays the tap hint on a second press
-    focusZoom.dataset.focus = b.dataset.focusPick;
-  }));
 
   /* ---------- «Три виджета. Три размера.»: two segmented controls, one phone ---------- */
   const panel = document.getElementById('sizes-panel');
