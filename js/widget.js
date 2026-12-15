@@ -65,6 +65,15 @@
   tickClock();
   setInterval(tickClock, 20000);
 
+  /* ---------- «Один взгляд»: each switch brings one part of the widget forward ---------- */
+  const focusZoom = document.querySelector('.glance .zoom');
+  $$('[data-focus-pick]').forEach(b => b.addEventListener('click', () => {
+    $$('[data-focus-pick]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+    focusZoom.dataset.focus = '';
+    void focusZoom.offsetWidth;  // replays the tap hint on a second press
+    focusZoom.dataset.focus = b.dataset.focusPick;
+  }));
+
   /* ---------- size switcher: one phone, three widget sizes ---------- */
   const list = document.querySelector('.sizes [role="tablist"]');
   if (!list) return;
