@@ -38,11 +38,18 @@
   }
   function close() {
     if (!dialog.open || dialog.classList.contains('is-closing')) return;
-    const done = () => { dialog.classList.remove('is-closing'); dialog.close(); };
+    let timeout;
+    const done = event => {
+      if (event && (event.target !== dialog || event.animationName !== 'sheet-out')) return;
+      clearTimeout(timeout);
+      dialog.removeEventListener('animationend', done);
+      dialog.classList.remove('is-closing');
+      dialog.close();
+    };
     if (reduced.matches || !document.documentElement.classList.contains('motion')) { done(); return; }
     dialog.classList.add('is-closing');
-    dialog.addEventListener('animationend', done, { once: true });
-    setTimeout(() => { if (dialog.open) done(); }, 400);
+    dialog.addEventListener('animationend', done);
+    timeout = setTimeout(done, 400);
   }
   dialog.addEventListener('close', () => {
     document.documentElement.style.overflow = '';

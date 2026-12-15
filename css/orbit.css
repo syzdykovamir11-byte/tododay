@@ -1,24 +1,27 @@
 /* The stage stays in normal flow until both the script and motion are available. */
 .flight {
-  --inset: .5rem;
   --size: min(68vw, 38svh, 22rem);
   --air: clamp(1rem, 3svh, 2rem);
   --steel: linear-gradient(168deg, #f2f1ef, #77777b 14%, #c9c9c7 26%, #706d68 60%, #d9d8d5 86%, #545355);
   --light: #f5f5f7;
   --sub: #d9dde8;
   position: relative;
-  margin: var(--inset);
 }
-.flight__stage { position: relative; overflow: clip; border-radius: 2rem; }
-.flight__skip { display: none; }
-.is-flying .flight__skip:not([hidden]) { display: block; top: -100vh; }
-.is-flying .flight__skip:focus { top: 6rem; }
+.flight__stage { position: relative; overflow: clip; background: url("../img/hero/refraction.svg") center / 100% 100% no-repeat, var(--twilight); }
+@media (max-width: 899px) {
+  .flight__stage { background: var(--twilight); }
+  .flight__stage::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: url("../img/hero/refraction.svg") 64% bottom / 180% 100% no-repeat;
+    mask-image: linear-gradient(transparent 28%, black 50%);
+  }
+}
 .flight__anchor { position: absolute; top: var(--anchor, 0); }
 .is-flying .flight__anchor { top: calc(var(--anchor) + 6rem); }
-.flight .hero__panel { display: grid; align-items: center; min-height: calc(100svh - 2 * var(--inset)); }
-.flight .hero__note { color: var(--sub); }
+.flight .hero__panel { display: grid; align-items: center; min-height: 100svh; }
 .flight :focus-visible { outline-color: white; }
-.device { width: min(17rem, 78vw); justify-self: center; }
+.device .crystal:focus-visible { outline-color: white; box-shadow: 0 0 0 4px var(--ink); }
+.device { width: min(17rem, 66vw); justify-self: center; }
 .device__model, .device__rim { transform-style: preserve-3d; }
 .device__model {
   position: relative;
@@ -49,7 +52,7 @@
 }
 .orbit {
   position: relative; color: var(--light); text-align: center;
-  padding: 4rem 0; background: #1e2033;
+  padding: 4rem 0; background: var(--twilight);
 }
 .orbit__items, .orbit__item { display: grid; justify-items: center; gap: 4rem; }
 .orbit__item { width: 100%; gap: var(--air); align-content: center; }
@@ -125,22 +128,20 @@
   .crystal:hover .crystal__action { background: white; }
   .orbit__picks button:hover { background: #fff2; }
 }
-@media (min-width: 1025px) {
-  .flight { --inset: .75rem; }
-  .flight__stage { border-radius: 2.5rem; }
-  .device { width: 20rem; margin-right: 3rem; }
+@media (min-width: 900px) {
+  .device { width: min(24vw, 20rem, 36svh); }
 }
 
 .is-flying::after { content: ""; display: block; height: var(--travel); }
 .is-flying .flight__stage { position: sticky; top: var(--pin); }
 .is-flying .orbit {
-  position: absolute; inset: auto 0 0; height: calc(100svh - 2 * var(--inset));
+  position: absolute; inset: auto 0 0; height: 100svh;
   display: grid; align-content: center; justify-items: center; gap: var(--air);
   background: none; padding: 4rem 0 0; pointer-events: none;
 }
 .is-flying .orbit__sky {
   display: grid; position: absolute; inset: 0; place-items: center;
-  background: radial-gradient(ellipse at 50% 48%, #445875, #242c44 60%, #161c2e);
+  background: linear-gradient(#0003, #0004), var(--twilight);
 }
 .orbit__sky svg {
   position: absolute; top: 49%; width: min(96vw, 86rem); height: calc(1.16 * var(--size));
@@ -171,7 +172,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .device__model { transform: none; }
-  .motion .cta::after { animation: none; }
   .flight .widget:is(:hover, :active) { transform: none; }
 }
 

@@ -12,7 +12,7 @@
   const orbit = get('.orbit');
   const sky = get('.orbit__sky');
   const picks = get('.orbit__picks');
-  const skip = get('.flight__skip');
+  const explore = get('.hero__explore');
   const items = [...flight.querySelectorAll('.orbit__item')].map(el => ({
     el, slot: el.querySelector('.orbit__slot'), model: el.querySelector('.orbit__model'), title: el.querySelector('h2'),
     text: el.querySelector('p'), button: el.querySelector('button')
@@ -56,7 +56,6 @@
         el.removeAttribute('style');
         el.inert = false;
       });
-      skip.hidden = false;
       items.forEach(({ button }) => button.removeAttribute('tabindex'));
       return;
     }
@@ -113,7 +112,6 @@
       ' rotateX(' + (5 + 38 * fall) * (1 - push) + 'deg)' +
       ' rotateY(' + (-16 - 14 * fall) * (1 - push) + 'deg)' +
       ' rotateZ(' + (5 - 29 * fall) * (1 - push) + 'deg) scale(' + (lerp(1, zoom, push) - shrink * tilt) + ')';
-    if (skip.hidden !== (t >= .9)) skip.hidden = t >= .9;
     device.style.visibility = fade === 1 ? 'hidden' : '';
     const lifted = t >= .89;
     if (device.inert !== lifted) device.inert = lifted;
@@ -148,7 +146,7 @@
       model.style.transform = 'perspective(' + distance + 'px) translate3d(' + px + 'px,' + py + 'px,' + z + 'px)' +
         ' rotateY(' + (-side * 38) + 'deg) rotateX(' + (depth * 14) + 'deg) rotateZ(' + (side * 9) + 'deg)';
       slot.style.zIndex = 100 - Math.round(depth * 100);
-      slot.style.opacity = (i === 0 ? 1 : reveal) * (1 - .48 * depth);
+      slot.style.opacity = (i === 0 ? 1 : reveal) * (1 - .18 * depth);
       const offset = Math.round(turn) - turn;
       const amount = i === current ? 1 - .25 * smooth(.28, .5, Math.abs(offset)) : 0;
       title.style.opacity = text.style.opacity = reveal * amount;
@@ -156,9 +154,10 @@
     });
   }
 
-  skip.addEventListener('click', e => {
-    if (!scene) return;
+  explore.addEventListener('click', e => {
+    if (!scene || e.detail !== 0) return;
     e.preventDefault();
+    if (location.hash !== explore.hash) history.pushState(null, '', explore.hash);
     scrollTo({ top: scene.start + scene.unit * stops[0], behavior: 'instant' });
     draw();
     items[0].button.focus({ preventScroll: true });

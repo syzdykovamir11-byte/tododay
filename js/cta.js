@@ -3,11 +3,13 @@
    Off under reduced motion. Nothing here follows the scroll position. */
 (() => {
   'use strict';
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const PULL = 0.18, MAX = 8;
-  document.querySelectorAll('.cta').forEach(el => {
+  document.querySelectorAll('.cta:not(.hero .cta)').forEach(el => {
     let raf = 0;
     el.addEventListener('pointermove', e => {
+      if (reduced.matches) return;
       const r = el.getBoundingClientRect();
       const x = e.clientX - r.left, y = e.clientY - r.top;
       cancelAnimationFrame(raf);
@@ -20,10 +22,12 @@
         el.style.setProperty('--ty', dy.toFixed(1) + 'px');
       });
     });
-    el.addEventListener('pointerleave', () => {
+    const reset = () => {
       cancelAnimationFrame(raf);
       el.style.setProperty('--tx', '0px');
       el.style.setProperty('--ty', '0px');
-    });
+    };
+    el.addEventListener('pointerleave', reset);
+    reduced.addEventListener('change', reset);
   });
 })();

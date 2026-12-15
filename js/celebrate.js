@@ -71,9 +71,15 @@
     if (toast.hidden) return;
     if (reduced.matches || !document.documentElement.classList.contains('motion')) { toast.hidden = true; return; }
     toast.classList.remove('is-in'); toast.classList.add('is-out');
-    toast.addEventListener('animationend', () => { if (toast.classList.contains('is-out')) { toast.hidden = true; toast.classList.remove('is-out'); } }, { once: true });
+  }
+  function finishHide() {
+    if (!toast.classList.contains('is-out')) return;
+    toast.hidden = true;
+    toast.classList.remove('is-out');
   }
   if (toast) {
+    toast.addEventListener('animationend', finishHide);
+    reduced.addEventListener('change', () => { if (reduced.matches) finishHide(); });
     toast.addEventListener('pointerenter', () => clearTimeout(tid));
     toast.addEventListener('pointerleave', () => { tid = setTimeout(hide, 1600); });
   }

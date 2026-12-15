@@ -109,3 +109,10 @@
   .dh-row i { width: 14px; height: 14px; }
 }
 @media (prefers-reduced-transparency: reduce) { .demo::backdrop { background: rgba(25, 28, 23, .72); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .demo, .demo::backdrop, .demo *, .demo *::before, .demo *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

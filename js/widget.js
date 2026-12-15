@@ -148,6 +148,7 @@
   function update() {
     const { kind, size } = widget.dataset;
     widget.className = widget.className.replace(/widget--\w/, 'widget--' + size);
+    panel.setAttribute('aria-labelledby', `kind-${kind} size-${size}`);
     widget.dataset.openDemo = DEMO_TAB[kind];
     widget.classList.remove('is-entering'); void widget.offsetWidth; widget.classList.add('is-entering');
     render(widget);
