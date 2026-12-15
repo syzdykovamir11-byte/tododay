@@ -1,0 +1,87 @@
+/* Tododay tokens. Onest (OFL). */
+
+@font-face {
+  font-family: "Onest"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/onest-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Onest"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/onest-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00BB, U+00D7, U+2010-2014, U+2018-201E, U+2022, U+2026, U+2039-203A, U+20B8, U+2192, U+2212;
+}
+
+:root {
+  --bg: #F5F5F7;
+  --ink: #1D1D1F;
+  --muted: #6E6E73;
+  --surface: #FFFFFF;
+  --glass: rgba(255, 255, 255, .5);
+  --line: rgba(29, 29, 31, .1);
+  --border: #E5E5EA;
+  --track: #EDEDF0;
+  --field: #F0F0F2;
+  --tick: #D9D9D9;
+  --btn-2: #EFEFEF;
+  --btn-2-hover: #E4E4E7;
+  --ink-hover: #3A3A3D;
+  /* on the dark cards */
+  --inv-fill: rgba(255, 255, 255, .06);
+  --inv-line: rgba(255, 255, 255, .1);
+  --inv-track: rgba(255, 255, 255, .12);
+  --inv-ring: rgba(255, 255, 255, .4);
+  --sh-card: 0 30px 60px -30px rgba(29, 29, 31, .22);
+  --sh-cta: 0 1.25rem 2.5rem -1.25rem rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .7);
+  --sh-cta-hover: 0 1.75rem 3rem -1.25rem rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .9);
+  --cta-light: rgba(255, 255, 255, .55);
+  --scrim: rgba(0, 0, 0, .2);
+  --inverse: #000000;
+  --on-inverse: #F5F5F7;
+  --on-inverse-2: #98989D;
+  --moss: #5F7A52;
+  --green: #3F5636;
+  --g-dusk: radial-gradient(120% 90% at 12% 0%, rgba(141, 153, 174, .55), transparent 55%), linear-gradient(170deg, #4A5169 0%, #2D3047 45%, #23253A 100%);
+  --g-moss: radial-gradient(110% 80% at 10% 0%, #E3E9D6 0%, transparent 60%), linear-gradient(160deg, #E3E9D6 0%, #B9C7A8 45%, #7E9670 80%, #5F7A52 100%);
+  /* iPhone wallpapers behind the glass: soft colour fields the glass can bend */
+  --wp-sage: radial-gradient(55% 35% at 18% 12%, #F4F7EE 0%, transparent 70%), radial-gradient(50% 30% at 88% 34%, #AFC2A0 0%, transparent 70%),
+    radial-gradient(70% 40% at 20% 78%, #7E9670 0%, transparent 70%), radial-gradient(60% 35% at 95% 95%, #4F6845 0%, transparent 70%),
+    linear-gradient(175deg, #E3E9D6 0%, #C9D3BC 45%, #8FA681 100%);
+  --wp-dusk: radial-gradient(45% 40% at 85% 10%, rgba(201, 211, 188, .5) 0%, transparent 70%), radial-gradient(55% 50% at 5% 85%, rgba(95, 122, 82, .75) 0%, transparent 70%),
+    radial-gradient(40% 35% at 60% 60%, rgba(141, 153, 174, .35) 0%, transparent 70%), linear-gradient(170deg, #4A5169 0%, #2D3047 50%, #1E2033 100%);
+  --bezel: #0B0B0C;
+  --bezel-edge: #2C2C30;
+  --font: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --r-card: 10px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+  --sh-caption: 0 8px 24px rgba(29, 29, 31, .12);
+
+  --e-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --e-std: cubic-bezier(0.45, 0, 0.55, 1);
+  --e-in: cubic-bezier(0.42, 0, 1, 1);
+  --e-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* v12 names used by css/demo.css and the shared demo components */
+  --ivory: var(--bg);
+  --ivory-2: var(--track);
+  --surface-2: var(--bg);
+  --sage: #E3E9D6;
+  --sage-2: #C9D3BC;
+  --ink-2: #48484B;
+  --ink-3: var(--muted);
+  --sans: var(--font);
+  --serif: var(--font);
+  --olive: #6A6840;
+  --on-dark-2: #B5C0AC;
+  --line-2: rgba(25, 28, 23, .16);
+  --focus: var(--ink);
+  --sh-pop: 0 0 0 1px rgba(25, 28, 23, .06), 0 14px 30px -14px rgba(25, 28, 23, .3);
+  --e-out: cubic-bezier(.2, .7, .1, 1);
+  --d-press: 140ms;
+  --d-state: 320ms;
+}
+
+@media (prefers-contrast: more) {
+  :root { --muted: #48484B; --line: rgba(29, 29, 31, .3); }
+}

@@ -1,0 +1,50 @@
+/* Fixed nav and the mobile menu (plan 9a). The bar, the menu button and the menu are liquid glass (css/glass.css). */
+
+/* ---------- nav ---------- */
+.app-nav { position: fixed; top: 1.25rem; left: calc(50% - 41rem); width: 82rem; height: 3.5rem; z-index: 100; pointer-events: none; }
+.app-nav__bar {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  height: 100%; padding: 0 .5rem 0 1.375rem; pointer-events: auto;
+  border-radius: var(--r-pill);
+}
+.app-nav a, .app-nav__menu a { font-weight: 500; line-height: 1; }
+.app-nav__logo { display: flex; align-items: center; gap: .5rem; font-size: .9375rem; }
+.app-nav__logo svg { width: 1.375rem; height: 1.375rem; }
+.app-nav__links { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; gap: 1.75rem; font-size: .9375rem; white-space: nowrap; }
+.app-nav__links a, .app-nav__link { position: relative; }
+.app-nav__links a::after, .app-nav__link::after { content: ""; position: absolute; inset: -15px -6px; }
+.app-nav__right { display: flex; align-items: center; gap: 1.25rem; }
+.app-nav__link { font-size: .9375rem; }
+.app-nav .app-button { width: 10.375rem; }
+.app-nav__menu-button, .app-nav__menu, .app-nav__scrim { display: none; }
+
+@media (max-width: 1024px) {
+  .app-nav { top: 1rem; left: 1rem; right: 1rem; width: auto; }
+  .app-nav__bar { padding-left: 1rem; }
+  .app-nav__links, .app-nav__link { display: none; }
+  .app-nav__right { gap: .5rem; }
+  .app-nav__menu-button {
+    display: block; position: relative; width: 2.5rem; height: 2.5rem; border-radius: var(--r-pill);
+  }
+  .app-nav__menu-button::after { content: ""; position: absolute; inset: -2px; }  /* 44px hit area */
+  /* plan 9a */
+  .app-menu-button__bar {
+    position: absolute; left: calc(50% - .5rem); top: calc(50% - .75px); width: 1rem; height: 1.5px;
+    background: var(--ink); transform: translateY(-3.25px); transition: transform .2s var(--e-expo);
+  }
+  .app-menu-button__bar + .app-menu-button__bar { transform: translateY(3.25px); }
+  [aria-expanded="true"] > .app-menu-button__bar { transform: rotate(45deg); }
+  [aria-expanded="true"] > .app-menu-button__bar + .app-menu-button__bar { transform: rotate(-45deg); }
+  .app-nav__scrim:not([hidden]) { display: block; position: fixed; inset: 0; z-index: -1; background: var(--scrim); pointer-events: auto; }
+  .app-nav__menu:not([hidden]) {
+    display: flex; flex-direction: column; gap: .75rem; position: absolute; top: calc(100% + .5rem); left: 0; right: 0;
+    padding: 1.375rem; pointer-events: auto; border-radius: var(--r-xl);
+  }
+  .app-nav__menu a { display: block; position: relative; width: max-content; font-size: 2rem; line-height: 2rem; }
+  .app-nav__menu a::after { content: ""; position: absolute; inset: -6px 0; }  /* 44px, neighbours 12px apart */
+}
+@media (max-width: 389px) {
+  /* plan 7.11: only the mark fits; the wordmark stays as the link name (same rules as .sr-only) */
+  .app-nav__logo span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .app-menu-button__bar { transition: none; } }
