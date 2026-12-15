@@ -25,6 +25,12 @@
   --btn-2: #EFEFEF;
   --btn-2-hover: #E4E4E7;
   --ink-hover: #3A3A3D;
+  /* on the dark cards */
+  --inv-fill: rgba(255, 255, 255, .06);
+  --inv-line: rgba(255, 255, 255, .1);
+  --inv-track: rgba(255, 255, 255, .12);
+  --inv-ring: rgba(255, 255, 255, .4);
+  --sh-card: 0 30px 60px -30px rgba(29, 29, 31, .22);
   --scrim: rgba(0, 0, 0, .2);
   --inverse: #000000;
   --on-inverse: #F5F5F7;

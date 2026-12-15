@@ -1,32 +1,4 @@
-/* Story, stage, page flow, nav (plan 2.1, 3.4). */
-
-.story { position: relative; overflow-x: clip; }
-.story__mark { position: absolute; left: 0; width: 0; height: 0; }
-.story__stage { position: sticky; top: 0; height: var(--H, 100vh); isolation: isolate; background: var(--bg); }
-.story__room { height: calc(var(--H, 100vh) * 34.8889); }  /* pin ends at y 31400: the focus scene scrolls off as it fades */
-.cards, .focus-gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-/* preserve-3d on the layer: without it overlapping cards paint in DOM order, not by depth */
-.cards { perspective: 1600px; perspective-origin: 50% 50%; transform-style: preserve-3d; }
-.js .cards:not(.is-on) { visibility: hidden; }
-.card {
-  position: absolute; left: 50%; top: 50%; width: 9.375rem; height: 12.5rem;
-  border-radius: var(--r-card); box-shadow: 0 6px 14px -8px rgba(29, 29, 31, .35); transform-style: preserve-3d;
-}
-.cards.is-on .card { will-change: transform; }
-@media (max-width: 1024px) {
-  .cards { perspective: 1000px; transform-origin: 50% 0; }
-  .card { width: 6rem; height: 8rem; }
-}
-@media (prefers-reduced-motion: reduce) { .cards { transition: opacity 100ms linear; } }
-
-/* no z-index on scenes: it would isolate the hero's mix-blend-mode from the stage */
-.story__stage > section { position: absolute; inset: 0; overflow: hidden; }
-.js .story__stage > section:not(.is-on) { visibility: hidden; }
-/* library stays laid out: cards.js measures its title (plan 10e) */
-.story__stage > section.is-far:not(.library) { content-visibility: hidden; }
-
-@media (max-width: 1024px) { .scroll-ruler { display: none; } }
-.scroll-ruler { position: fixed; top: 0; right: 0; width: 14px; height: 100%; z-index: 90; pointer-events: none; }
+/* Fixed nav and the mobile menu (plan 9a). */
 
 /* ---------- nav ---------- */
 .app-nav { position: fixed; top: 1.25rem; left: calc(50% - 41rem); width: 82rem; height: 3.5rem; z-index: 100; pointer-events: none; }
@@ -37,10 +9,6 @@
   background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   transition: transform .45s var(--e-expo);
 }
-.app-nav.is-hidden .app-nav__bar, .is-loading .app-nav__bar { transform: translateY(calc(-100% - 1.25rem)); }
-.is-loading.is-nav-in .app-nav__bar { transform: none; }  /* slides in with the loader mark, HE:87 */
-.app-nav.is-hidden .app-nav__bar { pointer-events: none; }
-.is-loading .app-nav__logo, .is-loading .app-nav__links, .is-loading .app-nav__link, .is-loading .app-nav__menu-button { visibility: hidden; }
 .app-nav a, .app-nav__menu a { font-weight: 500; line-height: 1; }
 .app-nav__logo { display: flex; align-items: center; gap: .5rem; font-size: .9375rem; }
 .app-nav__logo svg { width: 1.375rem; height: 1.375rem; }

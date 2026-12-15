@@ -1,32 +1,36 @@
-/* Flow sections after the story (css/flow.css): segmented tabs, once-only reveal, "Первое дело". */
+/* Page behaviour (css/flow.css): hero tasks, tabbed blocks, footer links to a section tab.
+   Nothing here follows the scroll position. */
 (() => {
   'use strict';
+  const T = window.tododay = window.tododay || {};
 
-  /* ---------- segmented tablists: arrows, Home, End move and select (as in demo.js) ---------- */
+  /* ---------- tablists: arrows, Home, End move and select (as in demo.js) ---------- */
   function tablist(list, onSelect) {
     const tabs = [...list.querySelectorAll('[role="tab"]')];
     const pill = list.querySelector('.seg__pill');
     let current = Math.max(0, tabs.findIndex(t => t.getAttribute('aria-selected') === 'true'));
     const place = () => {
+      if (!pill) return;
       const t = tabs[current];
       pill.style.setProperty('--x', t.offsetLeft + 'px');
       pill.style.setProperty('--w', t.offsetWidth + 'px');
     };
     const select = (i, focus) => {
-      if (i === current) { if (focus) tabs[i].focus(); return; }
+      if (focus) tabs[i].focus();
+      tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (i === current) return;
       current = i;
       tabs.forEach((t, k) => {
         t.setAttribute('aria-selected', String(k === i));
         t.tabIndex = k === i ? 0 : -1;
       });
-      if (focus) tabs[i].focus();
       place();
       onSelect(i, tabs[i]);
     };
     tabs.forEach((t, i) => t.addEventListener('click', () => select(i, false)));
     list.addEventListener('keydown', e => {
       const n = tabs.length;
-      const to = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: n - 1 }[e.key];
+      const to = { ArrowRight: current + 1, ArrowDown: current + 1, ArrowLeft: current - 1, ArrowUp: current - 1, Home: 0, End: n - 1 }[e.key];
       if (to === undefined) return;
       e.preventDefault();
       select((to + n) % n, true);
@@ -34,6 +38,7 @@
     place();
     addEventListener('resize', place);
     if (document.fonts) document.fonts.ready.then(place);
+    return select;
   }
 
   /* shows view i of a group and replays its entry animation */
@@ -44,6 +49,18 @@
     });
     void views[i].offsetWidth;
     views[i].classList.add('is-entering');
+  }
+
+  /* ---------- sections: six tabs, live previews from screens.js ---------- */
+  const sections = document.querySelector('.sections');
+  if (sections) {
+    const panels = [...sections.querySelectorAll('.categories__preview')];
+    const select = tablist(sections.querySelector('[role="tablist"]'), i => swap(panels, i));
+    /* footer links "Задачи" … "Фокус" open their tab, then the anchor scrolls to the block */
+    document.addEventListener('click', e => {
+      const a = e.target.closest('[data-razdel]');
+      if (a) select(Number(a.dataset.razdel) - 1, false);
+    });
   }
 
   const fmt = document.querySelector('.formats');
@@ -69,32 +86,25 @@
     });
   }
 
-  /* ---------- reveal once on entry ---------- */
-  const items = document.querySelectorAll('[data-reveal]');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('is-in');
-      io.unobserve(e.target);
-    }), { rootMargin: '0px 0px -10% 0px', threshold: .1 });
-    items.forEach(el => io.observe(el));
-  } else items.forEach(el => el.classList.add('is-in'));
-
-  /* ---------- "Первое дело": scroll to where step 1 is open (customization: steps show from 19340), then focus its field ---------- */
-  const T = window.tododay;
-  let wait = 0;
-  document.addEventListener('click', e => {
-    const a = e.target.closest('[data-first-task]');
-    const field = document.getElementById('first-task-title');
-    if (!a || !field || !T.scrollTo) return;
-    e.preventDefault();
-    T.scrollTo(T.px(19400));
-    clearInterval(wait);
-    const t0 = performance.now();
-    wait = setInterval(() => {
-      const shown = field.checkVisibility ? field.checkVisibility({ visibilityProperty: true }) : field.offsetParent !== null;
-      if (shown) field.focus({ preventScroll: true });
-      if (document.activeElement === field || performance.now() - t0 > 3000) clearInterval(wait);
-    }, 100);
-  });
+  /* ---------- hero card: tasks can be ticked ---------- */
+  const card = document.querySelector('.hero__card');
+  if (card) {
+    const checks = [...card.querySelectorAll('.hero__check')];
+    const progress = card.querySelector('[data-hero-progress]');
+    const bar = card.querySelector('[data-hero-bar]');
+    const update = () => {
+      const n = checks.filter(c => c.getAttribute('aria-pressed') === 'true').length;
+      progress.textContent = n + ' из ' + checks.length + ' готово';
+      bar.style.setProperty('--p', (n / checks.length * 100).toFixed(1) + '%');
+      return n;
+    };
+    checks.forEach(c => c.addEventListener('click', () => {
+      const on = c.getAttribute('aria-pressed') !== 'true';
+      c.setAttribute('aria-pressed', String(on));
+      const n = update();
+      if (on && T.celebrate) T.celebrate(c, { count: 26 });
+      if (on && n === checks.length && T.toast) T.toast('Все дела на сегодня готовы.');
+    }));
+    update();
+  }
 })();

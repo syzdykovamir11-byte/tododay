@@ -4,8 +4,8 @@
 * { margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; font-size: 16px; overflow-x: clip; }
 @media (min-width: 1025px) {
-  /* 16px at 1440x900 (plan 1.10) */
-  html { font-size: min(calc(100vw / 90), calc(var(--H, 100vh) / 56.25)); }
+  /* 16px at 1440 wide, between 14 and 18 px */
+  html { font-size: clamp(14px, calc(100vw / 90), 18px); }
 }
 body {
   font-family: var(--font); font-size: 1rem; font-weight: 600; line-height: 1.1;

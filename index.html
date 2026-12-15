@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tododay — каждый день в порядке</title>
 <meta name="description" content="Задачи на день, привычки, бюджет, проекты, заметки и фокус-таймер в одном приложении. Демо без регистрации.">
 <meta name="theme-color" content="#F5F5F7">
@@ -11,51 +11,20 @@
 <meta property="og:title" content="Tododay — каждый день в порядке">
 <meta property="og:description" content="Задачи на день, привычки, бюджет, проекты, заметки и фокус-таймер в одном приложении. Демо без регистрации.">
 <meta name="twitter:card" content="summary">
-<noscript>
-<style>
-  .story, .scroll-ruler, .app-loader, .app-nav__links, .app-nav__menu-button, .app-nav__menu, [data-open-demo] { display: none !important; }
-  .no-js { max-width: 40rem; margin: 0 auto; padding: 7rem 1rem 4rem; font: 400 1.125rem/1.5 Onest, system-ui, sans-serif; color: #1D1D1F; }
-  .no-js h1 { font-size: clamp(2.25rem, 8vw, 4rem); line-height: 1.05; font-weight: 500; margin: 0 0 1.5rem; }
-  .no-js p, .no-js ul { margin: 0 0 1rem; }
-  .no-js ul { padding-left: 1.25rem; }
-</style>
-</noscript>
+<noscript><style>.app-nav__menu-button, .app-nav__menu, [data-open-demo] { display: none !important; }</style></noscript>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7.04' fill='%231D1D1F'/%3E%3Cpath d='m9.5 16.5 4.2 4.2 8.8-9.4' fill='none' stroke='%23F5F5F7' stroke-width='2.88' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/stage.css">
-<link rel="stylesheet" href="css/scenes.css">
+<link rel="stylesheet" href="css/nav.css">
 <link rel="stylesheet" href="css/screens.css">
-<link rel="stylesheet" href="css/customization.css">
-<link rel="stylesheet" href="css/distortion.css">
 <link rel="stylesheet" href="css/flow.css">
 <link rel="stylesheet" href="css/demo.css">
 <script>
   (function (d) {
     d.classList.add('js');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    d.classList.add('motion');
-    var seen; try { seen = sessionStorage.getItem('tododay-loader'); } catch (e) {}
-    if (seen) return;
-    d.classList.add('is-loading');
-    /* plan 7.10: if scripts fail to load or break, open the page at rest */
-    var T = window.tododay = { releaseLoader: function () {
-      d.classList.remove('is-loading', 'is-nav-in');
-      var loader = document.querySelector('.app-loader');
-      if (loader) loader.remove();
-      var button = document.querySelector('.app-nav__right .app-button');
-      if (button) button.style.transform = '';
-      /* plan 9b: the heading must not stay at the loader's opacity 0 */
-      T.loaderReleased = true;
-      document.querySelectorAll('.hero .reveal-char, .hero .reveal-line').forEach(function (el) {
-        el.style.removeProperty('transform');
-        el.style.removeProperty('opacity');
-      });
-      if (T.wake) T.wake();
-    } };
-    T.loaderSafety = setTimeout(T.releaseLoader, 6000);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
   })(document.documentElement);
 </script>
 </head>
@@ -77,21 +46,14 @@
 
 <a class="skip" href="#main">Перейти к содержимому</a>
 
-<div class="app-loader" aria-hidden="true">
-  <div class="app-loader__ground"></div>
-  <div class="app-loader__mark"><svg viewBox="0 0 32 32"><use href="#i-mark"/></svg></div>
-  <div class="app-loader__count"><span>0</span></div>
-</div>
-
 <header class="app-nav">
   <div class="app-nav__scrim" hidden></div>
   <div class="app-nav__bar">
     <a class="app-nav__logo" href="#main"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-mark"/></svg><span>tododay</span></a>
     <nav class="app-nav__links" aria-label="Разделы">
       <a href="#razdely">Разделы</a>
-      <a href="#poprobuyte">Попробовать</a>
-      <a href="#fokus">Фокус</a>
-      <a href="#faq">Вопросы</a>
+      <a href="#zhurnal">Журнал</a>
+            <a href="#faq">Вопросы</a>
     </nav>
     <div class="app-nav__right">
       <a class="app-nav__link" href="https://www.instagram.com/tododay.kz/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -101,323 +63,142 @@
   </div>
   <nav class="app-nav__menu" id="app-menu" aria-label="Меню" hidden>
     <a href="#razdely">Разделы</a>
-    <a href="#poprobuyte">Попробовать</a>
-    <a href="#fokus">Фокус</a>
-    <a href="#faq">Вопросы</a>
+    <a href="#zhurnal">Журнал</a>
+        <a href="#faq">Вопросы</a>
     <a href="https://www.instagram.com/tododay.kz/" target="_blank" rel="noopener noreferrer">Instagram</a>
   </nav>
 </header>
 
-<div class="scroll-ruler" aria-hidden="true"><canvas></canvas></div>
-
 <main class="home" id="main" tabindex="-1">
-  <noscript>
-    <div class="no-js">
-      <h1>Каждый день в порядке</h1>
-      <p>Задачи на день, привычки со стриками, бюджет, проекты, заметки и фокус-таймер — в одном приложении.</p>
-      <ul>
-        <li>Задачи на день</li>
-        <li>Привычки</li>
-        <li>Финансы</li>
-        <li>Проекты</li>
-        <li>Заметки</li>
-        <li>Фокус</li>
-      </ul>
-      <p>Для анимированной страницы и демо нужен JavaScript.</p>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="flow__wrap hero__wrap">
+      <div class="hero__copy">
+        <h1 class="hero__title" id="hero-title">Каждый день<br>в&nbsp;порядке</h1>
+        <p class="flow__text">Задачи на&nbsp;день, привычки со&nbsp;стриками, бюджет, проекты и&nbsp;заметки&nbsp;— в&nbsp;одном спокойном месте.</p>
+        <p class="flow__text flow__text--muted">Утром план, днём фокус-таймер, вечером отметка привычек.</p>
+        <div class="hero__actions">
+          <button class="faq__btn faq__btn--ink" type="button" data-open-demo="tasks">Открыть демо</button>
+          <a class="faq__btn" href="#razdely">Разделы</a>
+        </div>
+        <p class="hero__note">Без регистрации · данные на&nbsp;странице&nbsp;— пример</p>
+      </div>
+      <div class="hero__card">
+        <div class="hero__head"><b>Сегодня</b><span class="hero__badge">пример</span></div>
+        <p class="hero__progress"><span data-hero-progress aria-live="polite">1 из 3 готово</span></p>
+        <span class="hero__bar" aria-hidden="true"><i data-hero-bar style="--p:33.3%"></i></span>
+        <ul class="hero__tasks">
+          <li><button class="hero__check" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Готово: Собрать презентацию</span></button><span><b>Собрать презентацию</b><small>Работа · 10:00</small></span></li>
+          <li><button class="hero__check" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Готово: Обсудить новый проект</span></button><span><b>Обсудить новый проект</b><small>Команда · 13:30</small></span></li>
+          <li><button class="hero__check" type="button" aria-pressed="true"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Готово: Прочитать 10 страниц</span></button><span><b>Прочитать 10 страниц</b><small>Привычка</small></span></li>
+        </ul>
+        <div class="hero__rows">
+          <p><span>Привычки</span><b>Прогулка · серия 5&nbsp;дней</b></p>
+          <p><span>Бюджет</span><b>42&nbsp;800&nbsp;₸ свободно</b></p>
+        </div>
+      </div>
     </div>
-  </noscript>
-  <div class="story">
-    <!-- anchors, in screens (plan 3.5) -->
-    <span class="story__mark" id="razdely" style="top: calc(var(--H, 100vh) * 9.5833)"></span>
-    <span class="story__mark" id="razdel-1" style="top: calc(var(--H, 100vh) * 9.5838)"></span>
-    <span class="story__mark" id="razdel-2" style="top: calc(var(--H, 100vh) * 11.0536)"></span>
-    <span class="story__mark" id="razdel-3" style="top: calc(var(--H, 100vh) * 12.5234)"></span>
-    <span class="story__mark" id="razdel-4" style="top: calc(var(--H, 100vh) * 13.9933)"></span>
-    <span class="story__mark" id="razdel-5" style="top: calc(var(--H, 100vh) * 15.4631)"></span>
-    <span class="story__mark" id="razdel-6" style="top: calc(var(--H, 100vh) * 16.9329)"></span>
-    <span class="story__mark" id="poprobuyte" style="top: calc(var(--H, 100vh) * 21.3333)"></span>
-    <span class="story__mark" id="fokus" style="top: calc(var(--H, 100vh) * 31.9078)"></span>
+  </section>
 
-    <div class="story__stage">
-      <div class="cards" aria-hidden="true" data-scene="cards" data-range="0,7300"></div>
-      <canvas class="focus-gl" aria-hidden="true"></canvas>
-
-      <section class="hero" data-scene="hero" data-range="0,650">
-        <div class="hero__container">
-          <h1 class="hero__title">
-            <span class="sr-only">Каждый день в порядке</span>
-            <span aria-hidden="true">
-              <span class="hero__title-group-1">
-                <span class="hero__title-line" data-split="chars">Каждый</span>
-                <span class="hero__title-line" data-split="chars">день</span>
-              </span>
-              <span class="hero__title-group-2">
-                <span class="hero__title-line" data-split="chars">в</span>
-                <span class="hero__title-line"><span class="reveal-char">(</span><span class="reveal-char hero__marquee"><span class="hero__marquee-sizer">порядке</span><span class="hero__marquee-track"><span>порядке</span><span>порядке</span></span></span><span class="reveal-char">)</span></span>
-              </span>
-            </span>
-          </h1>
-          <div class="hero__texts">
-            <p class="hero__text-1" data-split="lines">Задачи на&nbsp;день, привычки со&nbsp;стриками, бюджет, проекты и&nbsp;заметки&nbsp;— в&nbsp;одном спокойном месте.</p>
-            <p class="hero__text-2" data-split="lines">Утром план, днём фокус-таймер, вечером отметка привычек.</p>
-            <p class="hero__text-3" data-split="lines">Листайте вниз.</p>
+  <section class="flow sections" id="razdely" aria-labelledby="sections-title">
+    <div class="flow__wrap sections__wrap">
+      <div class="sections__copy">
+        <h2 class="flow__title" id="sections-title">Весь день<br>на&nbsp;виду</h2>
+        <p class="flow__text">Дела, привычки и&nbsp;траты лежат рядом, а&nbsp;не в&nbsp;пяти приложениях.</p>
+        <div class="sections__tabs" role="tablist" aria-label="Разделы" aria-orientation="vertical">
+          <button type="button" role="tab" id="sec-tab-1" aria-controls="categories-preview-1" aria-selected="true"><b>Задачи</b><span>Главное на сегодня и отметка выполненного.</span></button>
+          <button type="button" role="tab" id="sec-tab-2" aria-controls="categories-preview-2" aria-selected="false" tabindex="-1"><b>Привычки</b><span>Неделя привычек и серия дней подряд.</span></button>
+          <button type="button" role="tab" id="sec-tab-3" aria-controls="categories-preview-3" aria-selected="false" tabindex="-1"><b>Финансы</b><span>Бюджет месяца, категории и последние траты.</span></button>
+          <button type="button" role="tab" id="sec-tab-4" aria-controls="categories-preview-4" aria-selected="false" tabindex="-1"><b>Проекты</b><span>Шаги проекта: сделано, в работе, дальше.</span></button>
+          <button type="button" role="tab" id="sec-tab-5" aria-controls="categories-preview-5" aria-selected="false" tabindex="-1"><b>Заметки</b><span>Заметки по папкам и поиск по ним.</span></button>
+          <button type="button" role="tab" id="sec-tab-6" aria-controls="categories-preview-6" aria-selected="false" tabindex="-1"><b>Фокус</b><span>Таймер на 25 минут для одного дела.</span></button>
+        </div>
+      </div>
+      <div class="sections__card">
+        <div class="categories__preview" id="categories-preview-1" role="tabpanel" aria-labelledby="sec-tab-1" tabindex="0">
+          <div class="categories__preview-head"><p class="categories__preview-label">Сегодня</p><p class="categories__preview-badge">пример</p></div>
+          <div class="dp-head"><b>Главное сегодня</b><span data-progress aria-live="polite">1 из 3 готово</span></div>
+          <span class="meter dp-bar"><i></i></span>
+          <ul class="dp-tasks"></ul>
+        </div>
+        <div class="categories__preview" id="categories-preview-2" role="tabpanel" aria-labelledby="sec-tab-2" tabindex="0" hidden>
+          <div class="categories__preview-head"><p class="categories__preview-label">Неделя привычек</p><p class="categories__preview-badge">пример</p></div>
+          <div class="dh-grid"></div>
+        </div>
+        <div class="categories__preview" id="categories-preview-3" role="tabpanel" aria-labelledby="sec-tab-3" tabindex="0" hidden>
+          <div class="categories__preview-head"><p class="categories__preview-label">Бюджет · декабрь</p><p class="categories__preview-badge">пример</p></div>
+          <p class="money-hero">42&nbsp;800<span>₸</span></p>
+          <p class="money-cap">свободно до конца месяца · из&nbsp;100&nbsp;000&nbsp;₸</p>
+          <span class="meter meter-lg"><i style="--p:57.2%"></i></span>
+          <p class="meter-cap"><span>Потрачено 57&nbsp;200&nbsp;₸</span><span>57%</span></p>
+          <ul class="cats">
+            <li><span>Продукты</span><span class="meter"><i style="--p:56%"></i></span><b>32&nbsp;000&nbsp;₸</b></li>
+            <li><span>Транспорт</span><span class="meter"><i style="--p:27%"></i></span><b>15&nbsp;200&nbsp;₸</b></li>
+            <li><span>Другое</span><span class="meter"><i style="--p:17%"></i></span><b>10&nbsp;000&nbsp;₸</b></li>
+          </ul>
+          <p class="pv-sub">Последние траты</p>
+          <ul class="spends">
+            <li><span>Продукты<small>сегодня · покупки</small></span><b>−4&nbsp;500&nbsp;₸</b></li>
+            <li><span>Транспорт<small>сегодня · поездка</small></span><b>−1&nbsp;200&nbsp;₸</b></li>
+          </ul>
+        </div>
+        <div class="categories__preview" id="categories-preview-4" role="tabpanel" aria-labelledby="sec-tab-4" tabindex="0" hidden>
+          <div class="categories__preview-head"><p class="categories__preview-label">Проект</p><p class="categories__preview-badge">пример</p></div>
+          <p class="pj-title">Запуск сайта</p>
+          <p class="pj-progress"><span class="meter"><i style="--p:62.5%"></i></span><b>5 из 8 шагов</b></p>
+          <div class="pj-cols">
+            <section>
+              <p class="pj-col">Сделано <b>5</b></p>
+              <p class="pj-item pj-done">Структура страниц<small>Аня · 2 дек</small></p>
+              <p class="pj-item pj-done">Логотип и цвета<small>Макс · 4 дек</small></p>
+              <p class="pj-more">и ещё 3 шага</p>
+            </section>
+            <section>
+              <p class="pj-col">В работе <b>2</b></p>
+              <p class="pj-item">Главный экран<small>Аня · сегодня</small></p>
+              <p class="pj-item">Тексты сайта<small>Макс · завтра</small></p>
+            </section>
+            <section>
+              <p class="pj-col">Дальше <b>1</b></p>
+              <p class="pj-item">Проверить сайт<small>Запуск · 18 дек</small></p>
+            </section>
           </div>
         </div>
-      </section>
-
-      <!-- stubs for the later scenes: order and scroll ranges (px at 1440x900) -->
-      <section class="library" data-scene="library" data-range="2900,5800">
-        <div class="library__frame">
-          <h2 class="library__title" data-split="chars">Весь день на&nbsp;виду</h2>
-          <div class="library__copy">
-            <p class="library__copy-1" data-split="lines">Дела, привычки и&nbsp;траты лежат рядом, а&nbsp;не в&nbsp;пяти приложениях.</p>
-            <p class="library__copy-2" data-split="lines">Рядом&nbsp;— экраны Tododay: задачи, привычки, бюджет, проекты, заметки, фокус.</p>
+        <div class="categories__preview" id="categories-preview-5" role="tabpanel" aria-labelledby="sec-tab-5" tabindex="0" hidden>
+          <div class="categories__preview-head"><p class="categories__preview-label">Заметки</p><p class="categories__preview-badge">пример</p></div>
+          <p class="nt-search"><svg aria-hidden="true"><use href="#i-search"/></svg>Поиск по заметкам</p>
+          <div class="nt-folders" role="group" aria-label="Папки">
+            <button type="button" aria-pressed="true" data-folder="all">Все <b>4</b></button>
+            <button type="button" aria-pressed="false" data-folder="work">Работа <b>2</b></button>
+            <button type="button" aria-pressed="false" data-folder="me">Личное <b>2</b></button>
           </div>
-          <div class="library__action"><button class="app-button" type="button" data-open-demo="tasks">Открыть демо</button></div>
+          <ul class="nt-list">
+            <li data-f="work"><b>Идеи для нового проекта</b><span>Одна цель. Понятный следующий шаг. И место для смелых идей.</span><small>Работа · сегодня · закреплена</small></li>
+            <li data-f="me"><b>Книги на декабрь</b><span>Три романа и одна книга о привычках.</span><small>Личное · вчера</small></li>
+            <li data-f="work"><b>Итоги встречи</b><span>Согласовать макет, затем тексты.</span><small>Работа · 9 декабря</small></li>
+            <li data-f="me"><b>Подарки к Новому году</b><span>Маме — шарф, брату — настольная игра.</span><small>Личное · 8 декабря</small></li>
+          </ul>
         </div>
-      </section>
-      <section class="categories" data-scene="categories" data-range="7333,16550" aria-labelledby="categories-title">
-        <h2 class="sr-only" id="categories-title">Разделы Tododay</h2>
-        <div class="categories__body">
-          <div class="categories__list">
-            <div class="app-ruler categories__ruler" aria-hidden="true"><canvas class="app-ruler__canvas"></canvas></div>
-            <div class="categories__rows">
-              <span class="categories__arrow" aria-hidden="true"><span>→</span></span>
-              <ul class="categories__items">
-                <li class="categories__item"><button class="categories__pick" type="button" aria-controls="categories-preview-1" aria-label="Задачи" aria-current="true"><span class="categories__name"><span class="reveal-line-mask"><span class="reveal-line"><span class="categories__letter">З</span><span class="categories__letter">а</span><span class="categories__letter">д</span><span class="categories__letter">а</span><span class="categories__letter">ч</span><span class="categories__letter">и</span></span></span></span></button></li>
-                <li class="categories__item"><button class="categories__pick" type="button" aria-controls="categories-preview-2" aria-label="Привычки"><span class="categories__name"><span class="reveal-line-mask"><span class="reveal-line"><span class="categories__letter">П</span><span class="categories__letter">р</span><span class="categories__letter">и</span><span class="categories__letter">в</span><span class="categories__letter">ы</span><span class="categories__letter">ч</span><span class="categories__letter">к</span><span class="categories__letter">и</span></span></span></span></button></li>
-                <li class="categories__item"><button class="categories__pick" type="button" aria-controls="categories-preview-3" aria-label="Финансы"><span class="categories__name"><span class="reveal-line-mask"><span class="reveal-line"><span class="categories__letter">Ф</span><span class="categories__letter">и</span><span class="categories__letter">н</span><span class="categories__letter">а</span><span class="categories__letter">н</span><span class="categories__letter">с</span><span class="categories__letter">ы</span></span></span></span></button></li>
-                <li class="categories__item"><button class="categories__pick" type="button" aria-controls="categories-preview-4" aria-label="Проекты"><span class="categories__name"><span class="reveal-line-mask"><span class="reveal-line"><span class="categories__letter">П</span><span class="categories__letter">р</span><span class="categories__letter">о</span><span class="categories__letter">е</span><span class="categories__letter">к</span><span class="categories__letter">т</span><span class="categories__letter">ы</span></span></span></span></button></li>
-                <li class="categories__item"><button class="categories__pick" type="button" aria-controls="categories-preview-5" aria-label="Заметки"><span class="categories__name"><span class="reveal-line-mask"><span class="reveal-line"><span class="categories__letter">З</span><span class="categories__letter">а</span><span class="categories__letter">м</span><span class="categories__letter">е</span><span class="categories__letter">т</span><span class="categories__letter">к</span><span class="categories__letter">и</span></span></span></span></button></li>
-                <li class="categories__item"><button class="categories__pick" type="button" aria-controls="categories-preview-6" aria-label="Фокус"><span class="categories__name"><span class="reveal-line-mask"><span class="reveal-line"><span class="categories__letter">Ф</span><span class="categories__letter">о</span><span class="categories__letter">к</span><span class="categories__letter">у</span><span class="categories__letter">с</span></span></span></span></button></li>
-              </ul>
+        <div class="categories__preview" id="categories-preview-6" role="tabpanel" aria-labelledby="sec-tab-6" tabindex="0" hidden>
+          <div class="categories__preview-head"><p class="categories__preview-label">Фокус-сессия</p><p class="categories__preview-badge">работает</p></div>
+          <div class="fx" data-focus>
+            <div class="fx-ring">
+              <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90"/><circle class="fx-fg" cx="100" cy="100" r="90" pathLength="100"/></svg>
+              <p><b data-focus-time>25:00</b><small data-focus-state>готово к старту</small></p>
             </div>
-          </div>
-          <div class="categories__cards">
-            <div class="categories__still">
-              <div class="categories__preview" id="categories-preview-1" role="region" aria-label="Задачи, пример">
-                <div class="categories__preview-head"><p class="categories__preview-label">Сегодня</p><p class="categories__preview-badge">пример</p></div>
-                <div class="dp-head"><b>Главное сегодня</b><span data-progress aria-live="polite">1 из 3 готово</span></div>
-                <span class="meter dp-bar"><i></i></span>
-                <ul class="dp-tasks"></ul>
-              </div>
-              <div class="categories__preview" id="categories-preview-2" role="region" aria-label="Привычки, пример" aria-hidden="true" inert>
-                <div class="categories__preview-head"><p class="categories__preview-label">Неделя привычек</p><p class="categories__preview-badge">пример</p></div>
-                <div class="dh-grid"></div>
-              </div>
-              <div class="categories__preview" id="categories-preview-3" role="region" aria-label="Финансы, пример" aria-hidden="true" inert>
-                <div class="categories__preview-head"><p class="categories__preview-label">Бюджет · декабрь</p><p class="categories__preview-badge">пример</p></div>
-                <p class="money-hero">42&nbsp;800<span>₸</span></p>
-                <p class="money-cap">свободно до конца месяца · из&nbsp;100&nbsp;000&nbsp;₸</p>
-                <span class="meter meter-lg"><i style="--p:57.2%"></i></span>
-                <p class="meter-cap"><span>Потрачено 57&nbsp;200&nbsp;₸</span><span>57%</span></p>
-                <ul class="cats">
-                  <li><span>Продукты</span><span class="meter"><i style="--p:56%"></i></span><b>32&nbsp;000&nbsp;₸</b></li>
-                  <li><span>Транспорт</span><span class="meter"><i style="--p:27%"></i></span><b>15&nbsp;200&nbsp;₸</b></li>
-                  <li><span>Другое</span><span class="meter"><i style="--p:17%"></i></span><b>10&nbsp;000&nbsp;₸</b></li>
-                </ul>
-                <p class="pv-sub">Последние траты</p>
-                <ul class="spends">
-                  <li><span>Продукты<small>сегодня · покупки</small></span><b>−4&nbsp;500&nbsp;₸</b></li>
-                  <li><span>Транспорт<small>сегодня · поездка</small></span><b>−1&nbsp;200&nbsp;₸</b></li>
-                </ul>
-              </div>
-              <div class="categories__preview" id="categories-preview-4" role="region" aria-label="Проекты, пример" aria-hidden="true" inert>
-                <div class="categories__preview-head"><p class="categories__preview-label">Проект</p><p class="categories__preview-badge">пример</p></div>
-                <p class="pj-title">Запуск сайта</p>
-                <p class="pj-progress"><span class="meter"><i style="--p:62.5%"></i></span><b>5 из 8 шагов</b></p>
-                <div class="pj-cols">
-                  <section>
-                    <p class="pj-col">Сделано <b>5</b></p>
-                    <p class="pj-item pj-done">Структура страниц<small>Аня · 2 дек</small></p>
-                    <p class="pj-item pj-done">Логотип и цвета<small>Макс · 4 дек</small></p>
-                    <p class="pj-more">и ещё 3 шага</p>
-                  </section>
-                  <section>
-                    <p class="pj-col">В работе <b>2</b></p>
-                    <p class="pj-item">Главный экран<small>Аня · сегодня</small></p>
-                    <p class="pj-item">Тексты сайта<small>Макс · завтра</small></p>
-                  </section>
-                  <section>
-                    <p class="pj-col">Дальше <b>1</b></p>
-                    <p class="pj-item">Проверить сайт<small>Запуск · 18 дек</small></p>
-                  </section>
-                </div>
-              </div>
-              <div class="categories__preview" id="categories-preview-5" role="region" aria-label="Заметки, пример" aria-hidden="true" inert>
-                <div class="categories__preview-head"><p class="categories__preview-label">Заметки</p><p class="categories__preview-badge">пример</p></div>
-                <p class="nt-search"><svg aria-hidden="true"><use href="#i-search"/></svg>Поиск по заметкам</p>
-                <div class="nt-folders" role="group" aria-label="Папки">
-                  <button type="button" aria-pressed="true" data-folder="all">Все <b>4</b></button>
-                  <button type="button" aria-pressed="false" data-folder="work">Работа <b>2</b></button>
-                  <button type="button" aria-pressed="false" data-folder="me">Личное <b>2</b></button>
-                </div>
-                <ul class="nt-list">
-                  <li data-f="work"><b>Идеи для нового проекта</b><span>Одна цель. Понятный следующий шаг. И место для смелых идей.</span><small>Работа · сегодня · закреплена</small></li>
-                  <li data-f="me"><b>Книги на декабрь</b><span>Три романа и одна книга о привычках.</span><small>Личное · вчера</small></li>
-                  <li data-f="work"><b>Итоги встречи</b><span>Согласовать макет, затем тексты.</span><small>Работа · 9 декабря</small></li>
-                  <li data-f="me"><b>Подарки к Новому году</b><span>Маме — шарф, брату — настольная игра.</span><small>Личное · 8 декабря</small></li>
-                </ul>
-              </div>
-              <div class="categories__preview" id="categories-preview-6" role="region" aria-label="Фокус-сессия" aria-hidden="true" inert>
-                <div class="categories__preview-head"><p class="categories__preview-label">Фокус-сессия</p><p class="categories__preview-badge">работает</p></div>
-                <div class="fx" data-focus>
-                  <div class="fx-ring">
-                    <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90"/><circle class="fx-fg" cx="100" cy="100" r="90" pathLength="100"/></svg>
-                    <p><b data-focus-time>25:00</b><small data-focus-state>готово к старту</small></p>
-                  </div>
-                  <p class="fx-task">Собрать презентацию<small>одно дело · 25 минут</small></p>
-                  <div class="fx-btns">
-                    <button class="btn btn-ink" type="button" data-focus-toggle><svg aria-hidden="true"><use href="#i-play"/></svg><span>Начать</span></button>
-                    <button class="btn btn-line" type="button" data-focus-reset>Сбросить</button>
-                  </div>
-                </div>
-              </div>
+            <p class="fx-task">Собрать презентацию<small>одно дело · 25 минут</small></p>
+            <div class="fx-btns">
+              <button class="btn btn-ink" type="button" data-focus-toggle><svg aria-hidden="true"><use href="#i-play"/></svg><span>Начать</span></button>
+              <button class="btn btn-line" type="button" data-focus-reset>Сбросить</button>
             </div>
           </div>
         </div>
-      </section>
-      <section class="shortcut" data-scene="shortcut" data-range="15901,18410"></section>
-      <section class="customization" id="try" data-scene="customization" data-range="18375,28660" aria-labelledby="customization-title">
-        <h2 class="sr-only" id="customization-title">Попробуйте: начните с одного дела</h2>
-        <div class="customization__panel">
-          <div class="customization__window" aria-hidden="true">
-            <aside class="cw-side">
-              <p class="cw-brand"><svg viewBox="0 0 32 32"><use href="#i-mark"/></svg>tododay</p>
-              <ul>
-                <li class="is-on">Задачи</li><li>Привычки</li><li>Финансы</li><li>Проекты</li><li>Заметки</li><li>Фокус</li>
-              </ul>
-            </aside>
-            <div class="cw-main">
-              <p class="cw-head"><b>Завтра</b><span>пример</span></p>
-              <div class="cw-block cw-tasks">
-                <ul data-first-list>
-                  <li class="is-done"><i></i><span>Собрать презентацию</span><small>утром</small></li>
-                  <li><i></i><span>Позвонить в банк</span><small>днём</small></li>
-                  <li class="is-done"><i></i><span>Прочитать 10 страниц</span><small>вечером</small></li>
-                </ul>
-              </div>
-              <div class="cw-block cw-habits">
-                <div class="cw-fill cw-fill--1"></div><div class="cw-fill cw-fill--2"></div><div class="cw-fill cw-fill--3"></div>
-                <div class="cw-habits__copy cw-habits__copy--dark">
-                  <p class="cw-title">Привычки</p>
-                  <ul><li class="is-done"><i></i>Вода</li><li class="is-done"><i></i>Прогулка</li><li><i></i>Чтение</li><li><i></i>Сон</li></ul>
-                </div>
-                <div class="cw-habits__copy cw-habits__copy--light">
-                  <p class="cw-title">Привычки</p>
-                  <ul><li class="is-done"><i></i>Вода</li><li class="is-done"><i></i>Прогулка</li><li><i></i>Чтение</li><li><i></i>Сон</li></ul>
-                </div>
-              </div>
-              <div class="cw-block cw-sum">
-                <p class="cw-title">Итог дня</p>
-                <p><b data-sum-tasks>2 из 3</b> дел</p>
-                <p><b data-sum-habits>2</b> <span data-sum-habits-word>привычки</span></p>
-              </div>
-              <div class="customization__timeline">
-                <span class="customization__clip customization__clip--1"><i>Утро</i></span>
-                <span class="customization__clip customization__clip--2"><i>День</i></span>
-                <span class="customization__clip customization__clip--3"><i>Вечер</i></span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="customization__steps">
-          <canvas class="customization__ruler" aria-hidden="true"></canvas>
-          <div class="customization__view">
-            <ol class="customization__list">
-              <li class="customization__step" data-step="1">
-                <div class="customization__head">
-                  <span class="customization__number">01</span>
-                  <h3 class="customization__name">Дело</h3>
-                  <p class="customization__text">Напишите одно дело на завтра.</p>
-                </div>
-                <form class="customization__pick customization__form" id="first-task" novalidate>
-                  <label class="sr-only" for="first-task-title">Главное дело на завтра</label>
-                  <input id="first-task-title" name="title" type="text" maxlength="80" autocomplete="off" placeholder="собрать презентацию" aria-describedby="first-task-error">
-                  <button class="customization__submit" type="submit">Добавить</button>
-                  <p class="customization__error" id="first-task-error" role="status"></p>
-                </form>
-              </li>
-              <li class="customization__step" data-step="2">
-                <div class="customization__head">
-                  <span class="customization__number">02</span>
-                  <h3 class="customization__name">Время</h3>
-                  <p class="customization__text">Когда за него взяться.</p>
-                </div>
-                <div class="customization__pick customization__radios" role="radiogroup" aria-label="Когда" data-when>
-                  <label><input type="radio" name="when" value="morning" checked form="first-task"><span>утром</span></label>
-                  <label><input type="radio" name="when" value="day" form="first-task"><span>днём</span></label>
-                  <label><input type="radio" name="when" value="evening" form="first-task"><span>вечером</span></label>
-                </div>
-              </li>
-              <li class="customization__step" data-step="3">
-                <div class="customization__head">
-                  <span class="customization__number">03</span>
-                  <h3 class="customization__name">Привычка</h3>
-                  <p class="customization__text">Отметьте, что уже сделали сегодня.</p>
-                </div>
-                <div class="customization__pick customization__swatches">
-                  <div class="customization__row">
-                    <button type="button" class="customization__swatch" aria-pressed="true" aria-label="Вода" title="Вода">В</button>
-                    <button type="button" class="customization__swatch" aria-pressed="true" aria-label="Прогулка" title="Прогулка">П</button>
-                    <button type="button" class="customization__swatch" aria-pressed="false" aria-label="Чтение" title="Чтение">Ч</button>
-                    <button type="button" class="customization__swatch" aria-pressed="false" aria-label="Сон" title="Сон">С</button>
-                    <span class="customization__ring" aria-hidden="true"></span>
-                  </div>
-                  <p class="customization__caption" aria-hidden="true">Вода, прогулка, чтение, сон</p>
-                </div>
-              </li>
-              <li class="customization__step" data-step="4">
-                <div class="customization__head">
-                  <span class="customization__number">04</span>
-                  <h3 class="customization__name">План</h3>
-                  <p class="customization__text">Всё, что вы добавили, уже ждёт в демо.</p>
-                </div>
-                <div class="customization__pick">
-                  <button class="app-button customization__demo" type="button" data-open-demo="tasks">Открыть демо</button>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </div>
-        <p class="customization__more" aria-hidden="true">
-          <span class="customization__line" data-line="1"><span class="customization__arrow"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span><span class="customization__chars">Начните</span></span>
-          <span class="customization__line customization__line--in" data-line="2"><span class="customization__chars">с одного дела,</span></span>
-          <span class="customization__line customization__line--right" data-line="3"><span class="customization__chars">остальное</span></span>
-          <span class="customization__line customization__line--end" data-line="4"><span class="customization__chars">подождёт.</span></span>
-        </p>
-        <p class="sr-only">Начните с одного дела, остальное подождёт.</p>
-      </section>
-      <section class="distortion" data-scene="distortion" data-range="27575,31750" aria-labelledby="distortion-title">
-        <div class="distortion__scrim"></div>
-        <div class="distortion__words">
-          <h2 class="distortion__title" id="distortion-title">
-            <span class="sr-only">Режим фокуса</span>
-            <span aria-hidden="true"><span class="distortion__line" data-split="chars">Режим</span><span class="distortion__line" data-split="chars">фокуса</span></span>
-          </h2>
-          <div class="distortion__controls">
-            <div class="app-switch" role="radiogroup" aria-label="Этап фокус-сессии">
-              <span class="app-switch__pill" aria-hidden="true"></span>
-              <button class="app-switch__option" type="button" role="radio" aria-checked="false" data-stage="stop">Стоп</button>
-              <button class="app-switch__option" type="button" role="radio" aria-checked="false" data-stage="pause">Пауза</button>
-              <button class="app-switch__option" type="button" role="radio" aria-checked="true" data-stage="focus">Фокус</button>
-              <button class="app-switch__option" type="button" role="radio" aria-checked="false" data-stage="start">Старт</button>
-            </div>
-            <div class="distortion__amount" role="img" aria-label="Таймер фокус-сессии">
-              <span class="distortion__fill"></span>
-              <span class="distortion__label">Таймер</span>
-              <span class="distortion__value">25:00</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      </div>
     </div>
-    <div class="story__room"></div>
-  </div>
+  </section>
 
-  <section class="flow journal" aria-labelledby="journal-title">
+  <section class="flow journal" id="zhurnal" aria-labelledby="journal-title">
     <div class="flow__wrap journal__wrap">
-      <div class="journal__copy" data-reveal>
+      <div class="journal__copy">
         <h2 class="flow__title" id="journal-title">Всё,<br>что случилось<br>за день</h2>
         <p class="flow__text">Дело, привычка, трата, заметка — каждое действие попадает в свой раздел.</p>
         <p class="flow__text flow__text--muted">Слева — ваши действия, справа — приложение.</p>
@@ -427,7 +208,7 @@
           <li><i class="journal__tenge" aria-hidden="true">₸</i>Бюджет</li>
         </ul>
       </div>
-      <div class="journal__feed" aria-hidden="true" data-reveal>
+      <div class="journal__feed" aria-hidden="true">
         <div class="journal__head"><b>Сегодня</b><span>4 действия</span></div>
         <ol class="journal__list">
           <li><p class="journal__message">Позвонить в банк</p><div class="journal__tool"><span class="journal__icon"><svg><use href="#i-check"/></svg></span><span><b>Задачи</b><small>10:02</small></span></div><p class="journal__answer">Добавлено в «Сегодня».</p></li>
@@ -442,7 +223,7 @@
 
   <section class="flow formats" aria-labelledby="formats-title">
     <div class="flow__wrap formats__wrap">
-      <div class="formats__copy" data-reveal>
+      <div class="formats__copy">
         <h2 class="flow__title" id="formats-title">У всего<br>свой срок</h2>
         <div class="seg" role="tablist" aria-label="Масштаб">
           <span class="seg__pill" aria-hidden="true"></span>
@@ -454,7 +235,7 @@
         <p class="flow__text">Задачи — на сегодня, привычки — по неделям, бюджет — за месяц.</p>
         <p class="flow__text flow__text--muted">Переключатель слева меняет карточку справа.</p>
       </div>
-      <div class="formats__card" id="fmt-panel" role="tabpanel" aria-labelledby="fmt-tab-day" tabindex="0" data-reveal>
+      <div class="formats__card" id="fmt-panel" role="tabpanel" aria-labelledby="fmt-tab-day" tabindex="0">
         <div class="formats__view is-on" data-view="0">
           <p class="formats__cap">Сегодня</p>
           <ul class="formats__tasks">
@@ -490,7 +271,7 @@
 
   <section class="flow faq" id="faq" aria-labelledby="faq-title">
     <div class="flow__wrap">
-      <div class="faq__head" data-reveal>
+      <div class="faq__head">
         <h2 class="flow__title" id="faq-title">Коротко<br>о самом<br>главном</h2>
         <p class="flow__text flow__text--muted">Про демо на этой странице и про само приложение.</p>
         <div class="seg" role="tablist" aria-label="Вопросы">
@@ -499,7 +280,7 @@
           <button type="button" role="tab" id="faq-tab-app" aria-controls="faq-panel" aria-selected="false" tabindex="-1">Про приложение</button>
         </div>
       </div>
-      <div class="faq__panel" id="faq-panel" role="tabpanel" aria-labelledby="faq-tab-demo" data-reveal>
+      <div class="faq__panel" id="faq-panel" role="tabpanel" aria-labelledby="faq-tab-demo">
         <div class="faq__set is-on" data-set="0">
           <article class="faq__card">
             <p class="faq__name">Регистрация</p><h3>Нужна, чтобы попробовать?</h3><p class="faq__answer">Нет</p>
@@ -509,7 +290,7 @@
           <article class="faq__card">
             <p class="faq__name">Данные</p><h3>Куда уходят мои дела?</h3><p class="faq__answer">Никуда</p>
             <ul><li>Страница ничего не отправляет</li><li>Дела живут, пока открыта вкладка</li><li>Перезагрузка возвращает пример</li></ul>
-            <a class="faq__btn" href="#poprobuyte">Попробовать</a>
+            <button class="faq__btn" type="button" data-open-demo="tasks">Попробовать</button>
           </article>
           <article class="faq__card">
             <p class="faq__name">Разделы демо</p><h3>Что можно потрогать?</h3><p class="faq__answer">3</p>
@@ -540,7 +321,7 @@
   </section>
 
   <section class="flow start" id="start" aria-labelledby="start-title">
-    <div class="start__inner" data-reveal>
+    <div class="start__inner">
       <h2 class="start__title" id="start-title">
         <span class="sr-only">Соберите свой день спокойно</span>
         <span aria-hidden="true">Соберите<br>свой день<br><span class="start__marquee">(<span class="start__window"><span class="start__track"><span>спокойно</span><span>по шагам</span><span>вовремя</span><span>спокойно</span></span></span>)</span></span>
@@ -548,7 +329,7 @@
       <p class="flow__text flow__text--muted">Демо открывается сразу, регистрация не нужна.</p>
       <div class="start__actions">
         <button class="faq__btn faq__btn--ink" type="button" data-open-demo="tasks">Открыть демо</button>
-        <a class="faq__btn" href="#poprobuyte" data-first-task>Первое дело</a>
+        <a class="faq__btn" href="#razdely">К разделам</a>
       </div>
     </div>
   </section>
@@ -563,8 +344,8 @@
       </div>
       <nav class="app-footer__cols" aria-label="Подвал">
         <div><h2>Разделы</h2><ul>
-          <li><a href="#razdel-1">Задачи</a></li><li><a href="#razdel-2">Привычки</a></li><li><a href="#razdel-3">Финансы</a></li>
-          <li><a href="#razdel-4">Проекты</a></li><li><a href="#razdel-5">Заметки</a></li><li><a href="#razdel-6">Фокус</a></li></ul></div>
+          <li><a href="#razdely" data-razdel="1">Задачи</a></li><li><a href="#razdely" data-razdel="2">Привычки</a></li><li><a href="#razdely" data-razdel="3">Финансы</a></li>
+          <li><a href="#razdely" data-razdel="4">Проекты</a></li><li><a href="#razdely" data-razdel="5">Заметки</a></li><li><a href="#razdely" data-razdel="6">Фокус</a></li></ul></div>
         <div><h2>Демо</h2><ul>
           <li><button type="button" data-open-demo="tasks">Задачи на день</button></li>
           <li><button type="button" data-open-demo="habits">Привычки</button></li>
@@ -652,87 +433,8 @@
 
 <div class="toast" role="status" aria-live="polite" hidden><span class="toast-medal" aria-hidden="true"><svg><use href="#i-check"/></svg></span><span class="toast-text"></span></div>
 
-<!-- card screens, template k mod 6 (plan 9e) -->
-<template class="card-screen">
-  <div class="card__screen">
-    <div class="card__head">Сегодня</div>
-    <div class="card__body">
-      <div class="card__task"><i class="card__dot"></i><span>Собрать презентацию</span><small>10:00</small></div>
-      <div class="card__task"><i class="card__dot"></i><span>Обсудить новый проект</span><small>13:30</small></div>
-      <div class="card__task card__task--done"><i class="card__dot"><svg><use href="#i-check"/></svg></i><span>Прочитать 10 страниц</span></div>
-      <div class="card__bar"><i style="width: 33%"></i></div>
-    </div>
-  </div>
-</template>
-<template class="card-screen">
-  <div class="card__screen">
-    <div class="card__head">Неделя</div>
-    <div class="card__body">
-      <div class="card__habit"><span>Прочитать 10 страниц</span><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-      <div class="card__habit"><span>Выйти на прогулку</span><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i></div>
-      <div class="card__habit"><span>Выпить стакан воды</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
-    </div>
-  </div>
-</template>
-<template class="card-screen">
-  <div class="card__screen">
-    <div class="card__head">Декабрь</div>
-    <div class="card__body">
-      <div class="card__sum">42&nbsp;800&nbsp;₸</div>
-      <div class="card__bar"><i style="width: 57%"></i></div>
-      <div class="card__row"><span>Продукты</span><span>32&nbsp;000&nbsp;₸</span></div>
-      <div class="card__row"><span>Транспорт</span><span>15&nbsp;200&nbsp;₸</span></div>
-      <div class="card__row"><span>Другое</span><span>10&nbsp;000&nbsp;₸</span></div>
-    </div>
-  </div>
-</template>
-<template class="card-screen">
-  <div class="card__screen">
-    <div class="card__head">Запуск сайта</div>
-    <div class="card__body">
-      <small>5 из 8 шагов</small>
-      <div class="card__bar"><i style="width: 62.5%"></i></div>
-      <div class="card__columns">
-        <div><small>Сделано</small><p>Структура страниц</p></div>
-        <div><small>В&nbsp;работе</small><p>Главный экран</p></div>
-        <div><small>Дальше</small><p>Проверить сайт</p></div>
-      </div>
-    </div>
-  </div>
-</template>
-<template class="card-screen">
-  <div class="card__screen">
-    <div class="card__head">Заметки</div>
-    <div class="card__body">
-      <div class="card__note"><b>Идеи для нового проекта</b><small>сегодня</small></div>
-      <div class="card__note"><b>Книги на декабрь</b><small>вчера</small></div>
-      <div class="card__note"><b>Итоги встречи</b><small>9 декабря</small></div>
-    </div>
-  </div>
-</template>
-<template class="card-screen">
-  <div class="card__screen">
-    <div class="card__head">Фокус</div>
-    <div class="card__body card__body--focus">
-      <div class="card__ring">
-        <svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="75"/><circle cx="80" cy="80" r="75" pathLength="100"/></svg>
-        <b>25:00</b>
-      </div>
-      <span>Собрать презентацию</span>
-    </div>
-  </div>
-</template>
-
 <script src="js/motion.js" defer></script>
-<script src="js/split.js" defer></script>
-<script src="js/scroll.js" defer></script>
 <script src="js/screens.js" defer></script>
-<script src="js/cards.js" defer></script>
-<script src="js/scenes/loader-hero.js" defer></script>
-<script src="js/scenes/library.js" defer></script>
-<script src="js/scenes/categories.js" defer></script>
-<script src="js/scenes/customization.js" defer></script>
-<script src="js/scenes/distortion.js" defer></script>
 <script src="js/flow.js" defer></script>
 <script src="js/chrome.js" defer></script>
 <script src="js/spring.js" defer></script>

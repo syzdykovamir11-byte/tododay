@@ -1,5 +1,4 @@
-/* Fixed layers, stage 1: nav hide on scroll direction and the mobile menu (ST:146-148, plan 2).
-   The scroll ruler comes with build step 14. */
+/* The mobile menu (plan 9a). The nav stays in place while the page scrolls. */
 (() => {
   'use strict';
   const nav = document.querySelector('.app-nav');
@@ -73,14 +72,4 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) closeToButton(); });
   matchMedia('(min-width: 1025px)').addEventListener('change', e => { if (e.matches) setMenu(false, true); });
 
-  let lastY = scrollY;
-  addEventListener('scroll', () => {
-    const y = Math.max(0, scrollY);
-    if (y === lastY) return;
-    const down = y > lastY;
-    lastY = y;
-    const keep = !menu.hidden || !!nav.querySelector(':focus-visible');
-    nav.classList.toggle('is-hidden', down && !keep);
-  }, { passive: true });
-  nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
 })();
