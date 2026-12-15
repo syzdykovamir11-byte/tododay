@@ -1,5 +1,5 @@
 /* Demo window. Tick or add a task here and every widget on the page redraws
-   (event tododay:tasks). Logic ported from the v10 demo dialog: tasks (add, complete, reset),
+   (events tododay:tasks and tododay:habits). Logic ported from the v10 demo dialog: tasks (add, complete, reset),
    habits (now a week grid with today's mark and streaks) and the budget summary.
    All state is local to the open page. */
 (() => {
@@ -202,12 +202,16 @@
         if (h.today) { if (T.celebrate) T.celebrate(b, { count: 24 }); announce(h.name + ' — готово, серия ' + s2 + ' ' + plural(s2)); }
         else announce(h.name + ' — отметка снята');
         if (h.today && habits.every(x => x.today)) T.toast && T.toast('Все привычки на сегодня отмечены.');
+        habitsChanged();
       });
       row.append(b);
       grid.append(row);
     });
   }
-  function resetHabits() { habits = HABITS.map(h => ({ ...h, week: [...h.week] })); renderHabits(); }
+  /* the home-screen widgets listen for this, as they do for tododay:tasks */
+  const habitsChanged = () => document.dispatchEvent(new CustomEvent('tododay:habits', { detail: habits }));
+  function resetHabits() { habits = HABITS.map(h => ({ ...h, week: [...h.week] })); renderHabits(); habitsChanged(); }
+  T.habits = () => habits;
 
   /* ---------- budget ---------- */
   function animateBudget() {
