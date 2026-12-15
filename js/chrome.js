@@ -1,12 +1,12 @@
 /* Fixed layers, stage 1: nav hide on scroll direction and the mobile menu (ST:146-148, plan 2).
-   The scroll ruler and handoff come with build step 14. */
+   The scroll ruler comes with build step 14. */
 (() => {
   'use strict';
   const nav = document.querySelector('.app-nav');
   const button = nav.querySelector('.app-nav__menu-button');
   const menu = nav.querySelector('.app-nav__menu');
   const scrim = nav.querySelector('.app-nav__scrim');
-  const outside = document.querySelectorAll('main.home, .app-footer, .handoff');
+  const outside = document.querySelectorAll('main.home, .app-footer');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const { clamp, lerp, spring, bezier } = window.tododay;
 

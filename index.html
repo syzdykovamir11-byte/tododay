@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary">
 <noscript>
 <style>
-  .story, .scroll-ruler, .app-loader, .app-nav__links, .app-nav__menu-button, .app-nav__menu, [data-open-demo], .app-footer, .handoff, .handoff-layer { display: none !important; }
+  .story, .scroll-ruler, .app-loader, .app-nav__links, .app-nav__menu-button, .app-nav__menu, [data-open-demo] { display: none !important; }
   .no-js { max-width: 40rem; margin: 0 auto; padding: 7rem 1rem 4rem; font: 400 1.125rem/1.5 Onest, system-ui, sans-serif; color: #1D1D1F; }
   .no-js h1 { font-size: clamp(2.25rem, 8vw, 4rem); line-height: 1.05; font-weight: 500; margin: 0 0 1.5rem; }
   .no-js p, .no-js ul { margin: 0 0 1rem; }
@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="css/screens.css">
 <link rel="stylesheet" href="css/customization.css">
 <link rel="stylesheet" href="css/distortion.css">
+<link rel="stylesheet" href="css/flow.css">
 <link rel="stylesheet" href="css/demo.css">
 <script>
   (function (d) {
@@ -410,19 +411,175 @@
           </div>
         </div>
       </section>
-      <section class="agents" data-scene="agents" data-range="31300,39600"></section>
-      <section class="devices" data-scene="devices" data-range="39600,42800"></section>
-      <section class="export" data-scene="export" data-range="42700,46300"></section>
     </div>
     <div class="story__room"></div>
-    <section class="pricing" id="faq"></section>
-    <section class="start" id="start"></section>
   </div>
+
+  <section class="flow journal" aria-labelledby="journal-title">
+    <div class="flow__wrap journal__wrap">
+      <div class="journal__copy" data-reveal>
+        <h2 class="flow__title" id="journal-title">Всё,<br>что случилось<br>за день</h2>
+        <p class="flow__text">Дело, привычка, трата, заметка — каждое действие попадает в свой раздел.</p>
+        <p class="flow__text flow__text--muted">Слева — ваши действия, справа — приложение.</p>
+        <ul class="journal__pills" aria-label="Разделы">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Задачи</li>
+          <li><i class="journal__ring" aria-hidden="true"></i>Привычки</li>
+          <li><i class="journal__tenge" aria-hidden="true">₸</i>Бюджет</li>
+        </ul>
+      </div>
+      <div class="journal__feed" aria-hidden="true" data-reveal>
+        <div class="journal__head"><b>Сегодня</b><span>4 действия</span></div>
+        <ol class="journal__list">
+          <li><p class="journal__message">Позвонить в банк</p><div class="journal__tool"><span class="journal__icon"><svg><use href="#i-check"/></svg></span><span><b>Задачи</b><small>10:02</small></span></div><p class="journal__answer">Добавлено в «Сегодня».</p></li>
+          <li><p class="journal__message">Прогулка — готово</p><div class="journal__tool"><span class="journal__icon"><i class="journal__ring"></i></span><span><b>Привычки</b><small>12:40</small></span></div><p class="journal__answer">Серия: 5 дней.</p></li>
+          <li><p class="journal__message">Кофе 1&nbsp;200&nbsp;₸</p><div class="journal__tool"><span class="journal__icon"><i class="journal__tenge">₸</i></span><span><b>Бюджет</b><small>15:15</small></span></div><p class="journal__answer">Трата записана.</p></li>
+          <li><p class="journal__message">Идея: подарок маме</p><div class="journal__tool"><span class="journal__icon"><svg><use href="#i-pin"/></svg></span><span><b>Заметки</b><small>19:30</small></span></div><p class="journal__answer">Заметка сохранена.</p></li>
+        </ol>
+        <div class="journal__input"><span>Что дальше</span><i><svg><use href="#i-arrow"/></svg></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow formats" aria-labelledby="formats-title">
+    <div class="flow__wrap formats__wrap">
+      <div class="formats__copy" data-reveal>
+        <h2 class="flow__title" id="formats-title">У всего<br>свой срок</h2>
+        <div class="seg" role="tablist" aria-label="Масштаб">
+          <span class="seg__pill" aria-hidden="true"></span>
+          <button type="button" role="tab" id="fmt-tab-day" aria-controls="fmt-panel" aria-selected="true">День</button>
+          <button type="button" role="tab" id="fmt-tab-week" aria-controls="fmt-panel" aria-selected="false" tabindex="-1">Неделя</button>
+          <button type="button" role="tab" id="fmt-tab-month" aria-controls="fmt-panel" aria-selected="false" tabindex="-1">Месяц</button>
+        </div>
+        <p class="formats__kinds" aria-hidden="true"><span>Задачи</span><span>Привычки</span><span>Бюджет</span></p>
+        <p class="flow__text">Задачи — на сегодня, привычки — по неделям, бюджет — за месяц.</p>
+        <p class="flow__text flow__text--muted">Переключатель слева меняет карточку справа.</p>
+      </div>
+      <div class="formats__card" id="fmt-panel" role="tabpanel" aria-labelledby="fmt-tab-day" tabindex="0" data-reveal>
+        <div class="formats__view is-on" data-view="0">
+          <p class="formats__cap">Сегодня</p>
+          <ul class="formats__tasks">
+            <li><i></i><span><b>Собрать презентацию</b><small>Работа · 10:00</small></span></li>
+            <li><i></i><span><b>Обсудить новый проект</b><small>Команда · 13:30</small></span></li>
+            <li class="is-done"><i><svg aria-hidden="true"><use href="#i-check"/></svg></i><span><b>Прочитать 10 страниц</b><small>Привычка</small></span></li>
+          </ul>
+          <p class="formats__foot">1 из 3 готово</p>
+        </div>
+        <div class="formats__view" data-view="1" hidden>
+          <p class="formats__cap">Неделя привычек</p>
+          <div class="formats__week">
+            <span></span><b>Пн</b><b>Вт</b><b>Ср</b><b>Чт</b><b>Пт</b><b>Сб</b><b>Вс</b>
+            <span>Прочитать 10 страниц</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+            <span>Выйти на прогулку</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+            <span>Выпить стакан воды</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i>
+          </div>
+          <p class="formats__foot">Пример недели</p>
+        </div>
+        <div class="formats__view" data-view="2" hidden>
+          <p class="formats__cap">Бюджет месяца</p>
+          <p class="formats__sum">42&nbsp;800&nbsp;₸<small>осталось из 100&nbsp;000&nbsp;₸</small></p>
+          <span class="formats__bar"><i style="--p:57%"></i></span>
+          <ul class="formats__cats">
+            <li><span>Продукты</span><b>32&nbsp;000&nbsp;₸</b></li>
+            <li><span>Транспорт</span><b>15&nbsp;200&nbsp;₸</b></li>
+            <li><span>Другое</span><b>10&nbsp;000&nbsp;₸</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow faq" id="faq" aria-labelledby="faq-title">
+    <div class="flow__wrap">
+      <div class="faq__head" data-reveal>
+        <h2 class="flow__title" id="faq-title">Коротко<br>о самом<br>главном</h2>
+        <p class="flow__text flow__text--muted">Про демо на этой странице и про само приложение.</p>
+        <div class="seg" role="tablist" aria-label="Вопросы">
+          <span class="seg__pill" aria-hidden="true"></span>
+          <button type="button" role="tab" id="faq-tab-demo" aria-controls="faq-panel" aria-selected="true">Про демо</button>
+          <button type="button" role="tab" id="faq-tab-app" aria-controls="faq-panel" aria-selected="false" tabindex="-1">Про приложение</button>
+        </div>
+      </div>
+      <div class="faq__panel" id="faq-panel" role="tabpanel" aria-labelledby="faq-tab-demo" data-reveal>
+        <div class="faq__set is-on" data-set="0">
+          <article class="faq__card">
+            <p class="faq__name">Регистрация</p><h3>Нужна, чтобы попробовать?</h3><p class="faq__answer">Нет</p>
+            <ul><li>Демо открывается сразу</li><li>Без почты и пароля</li><li>Можно начать заново в любой момент</li></ul>
+            <button class="faq__btn faq__btn--ink" type="button" data-open-demo="tasks">Открыть демо</button>
+          </article>
+          <article class="faq__card">
+            <p class="faq__name">Данные</p><h3>Куда уходят мои дела?</h3><p class="faq__answer">Никуда</p>
+            <ul><li>Страница ничего не отправляет</li><li>Дела живут, пока открыта вкладка</li><li>Перезагрузка возвращает пример</li></ul>
+            <a class="faq__btn" href="#poprobuyte">Попробовать</a>
+          </article>
+          <article class="faq__card">
+            <p class="faq__name">Разделы демо</p><h3>Что можно потрогать?</h3><p class="faq__answer">3</p>
+            <ul><li>Задачи на день</li><li>Привычки</li><li>Бюджет</li></ul>
+            <button class="faq__btn" type="button" data-open-demo="habits">Открыть привычки</button>
+          </article>
+        </div>
+        <div class="faq__set" data-set="1" hidden>
+          <article class="faq__card">
+            <p class="faq__name">Что умеет</p><h3>Что есть в Tododay?</h3><p class="faq__answer">6</p>
+            <ul><li>Задачи на день и фокус-таймер</li><li>Привычки со стриками</li><li>Бюджет, проекты и заметки</li></ul>
+            <a class="faq__btn faq__btn--ink" href="#razdely">К разделам</a>
+          </article>
+          <article class="faq__card">
+            <p class="faq__name">Установка</p><h3>Есть ссылка на магазин?</h3><p class="faq__answer">Нет</p>
+            <ul><li>На этой странице ссылок нет</li><li>Как установить — спросите команду</li></ul>
+            <a class="faq__btn" href="https://www.instagram.com/tododay.kz/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </article>
+          <article class="faq__card">
+            <p class="faq__name">Связь</p><h3>Кому задать вопрос?</h3><p class="faq__answer">Команде</p>
+            <ul><li>Команда Tododay — в Instagram</li><li>О веб-версии и синхронизации — тоже там</li></ul>
+            <a class="faq__btn" href="https://www.instagram.com/tododay.kz/" target="_blank" rel="noopener noreferrer">Написать в Instagram</a>
+          </article>
+        </div>
+      </div>
+      <p class="faq__fine">Все задачи, суммы и показатели на этой странице — пример.</p>
+    </div>
+  </section>
+
+  <section class="flow start" id="start" aria-labelledby="start-title">
+    <div class="start__inner" data-reveal>
+      <h2 class="start__title" id="start-title">
+        <span class="sr-only">Соберите свой день спокойно</span>
+        <span aria-hidden="true">Соберите<br>свой день<br><span class="start__marquee">(<span class="start__window"><span class="start__track"><span>спокойно</span><span>по шагам</span><span>вовремя</span><span>спокойно</span></span></span>)</span></span>
+      </h2>
+      <p class="flow__text flow__text--muted">Демо открывается сразу, регистрация не нужна.</p>
+      <div class="start__actions">
+        <button class="faq__btn faq__btn--ink" type="button" data-open-demo="tasks">Открыть демо</button>
+        <a class="faq__btn" href="#poprobuyte" data-first-task>Первое дело</a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="app-footer"></footer>
-<div class="handoff"></div>
-<div class="handoff-layer" aria-hidden="true"></div>
+<footer class="app-footer">
+  <div class="app-footer__layer">
+    <div class="app-footer__top">
+      <div class="app-footer__lead">
+        <p class="app-footer__line">Каждый день<br>в порядке.</p>
+        <a class="app-footer__link" href="https://www.instagram.com/tododay.kz/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+      <nav class="app-footer__cols" aria-label="Подвал">
+        <div><h2>Разделы</h2><ul>
+          <li><a href="#razdel-1">Задачи</a></li><li><a href="#razdel-2">Привычки</a></li><li><a href="#razdel-3">Финансы</a></li>
+          <li><a href="#razdel-4">Проекты</a></li><li><a href="#razdel-5">Заметки</a></li><li><a href="#razdel-6">Фокус</a></li></ul></div>
+        <div><h2>Демо</h2><ul>
+          <li><button type="button" data-open-demo="tasks">Задачи на день</button></li>
+          <li><button type="button" data-open-demo="habits">Привычки</button></li>
+          <li><button type="button" data-open-demo="budget">Бюджет</button></li></ul></div>
+        <div><h2>О странице</h2><ul class="app-footer__plain">
+          <li>Данные — пример</li><li>Без регистрации</li><li>Ничего не отправляется</li></ul></div>
+      </nav>
+    </div>
+    <div class="app-footer__bottom"><span>© 2026 Tododay</span><span>Данные на странице — пример</span></div>
+  </div>
+  <div class="app-footer__mark" aria-hidden="true">
+    <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7.04" fill="currentColor"/><path d="m9.5 16.5 4.2 4.2 8.8-9.4" fill="none" stroke="#000" stroke-width="2.88" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>tododay</span>
+  </div>
+</footer>
 
 <!-- Demo window -->
 <dialog class="demo" id="demo" aria-labelledby="demo-title" aria-describedby="demo-intro">
@@ -576,6 +733,7 @@
 <script src="js/scenes/categories.js" defer></script>
 <script src="js/scenes/customization.js" defer></script>
 <script src="js/scenes/distortion.js" defer></script>
+<script src="js/flow.js" defer></script>
 <script src="js/chrome.js" defer></script>
 <script src="js/spring.js" defer></script>
 <script src="js/celebrate.js" defer></script>

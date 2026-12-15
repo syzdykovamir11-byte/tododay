@@ -3,7 +3,7 @@
 .story { position: relative; overflow-x: clip; }
 .story__mark { position: absolute; left: 0; width: 0; height: 0; }
 .story__stage { position: sticky; top: 0; height: var(--H, 100vh); isolation: isolate; background: var(--bg); }
-.story__room { height: calc(var(--H, 100vh) * 51.2256); }
+.story__room { height: calc(var(--H, 100vh) * 34.8889); }  /* pin ends at y 31400: the focus scene scrolls off as it fades */
 .cards, .focus-gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 /* preserve-3d on the layer: without it overlapping cards paint in DOM order, not by depth */
 .cards { perspective: 1600px; perspective-origin: 50% 50%; transform-style: preserve-3d; }
@@ -25,17 +25,7 @@
 /* library stays laid out: cards.js measures its title (plan 10e) */
 .story__stage > section.is-far:not(.library) { content-visibility: hidden; }
 
-/* stubs: final heights so scroll thresholds are already right */
-.pricing { position: relative; height: 81.4375rem; background: var(--bg); }
-.start { position: relative; height: var(--H, 100vh); margin-top: 2rem; }
-.app-footer { position: relative; z-index: 2; height: 46.8125rem; background: var(--inverse); color: var(--on-inverse); }
-.handoff { position: relative; z-index: 1; height: 46.6875rem; background: var(--bg); }
-.handoff-layer { position: fixed; inset: 0; z-index: 1; visibility: hidden; }
-@media (max-width: 1024px) {
-  .pricing { height: 138.5rem; }
-  .app-footer { height: 44.5rem; }
-  .handoff, .handoff-layer, .scroll-ruler { display: none; }
-}
+@media (max-width: 1024px) { .scroll-ruler { display: none; } }
 .scroll-ruler { position: fixed; top: 0; right: 0; width: 14px; height: 100%; z-index: 90; pointer-events: none; }
 
 /* ---------- nav ---------- */
