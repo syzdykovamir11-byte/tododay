@@ -1,0 +1,45 @@
+/* ustanovka.html: how to add the Tododay widget, with the owner's own iPhone screenshots.
+   Shares nav, glass, buttons and footer with the main page (css/page.css). */
+
+.guide__intro { padding: .75rem .75rem 0; }
+.guide__intro-panel { overflow: hidden; border-radius: 2.5rem; padding: 9rem 0 5rem; color: var(--on-inverse); }
+.guide__title { max-width: 14ch; margin-top: 1.75rem; font-size: 5rem; font-weight: 600; line-height: .95; letter-spacing: -.05em; }
+.guide__lead { max-width: 36rem; margin-top: 1.75rem; font-size: 1.25rem; font-weight: 500; line-height: 1.4; }
+.guide__toc { display: flex; flex-wrap: wrap; gap: .875rem; margin-top: 2.75rem; }
+.guide__toc .cta--glass { padding: 0 1.75rem; }
+
+.guide__steps { display: grid; gap: 1.25rem; margin-top: 3.5rem; }
+.guide__step {
+  display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 4rem; align-items: center;
+  padding: 2.5rem; border-radius: 2.5rem; background: var(--surface); box-shadow: var(--sh-card);
+}
+.guide__shot { overflow: hidden; border-radius: 2.25rem; box-shadow: 0 0 0 1px var(--line), 0 2rem 3rem -2rem rgba(29, 29, 31, .35); }
+.guide__shot img { width: 100%; height: auto; }
+.guide__body { max-width: 30rem; }
+.guide__num { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--sage); color: var(--green); font-size: 1.25rem; font-weight: 600; }
+.guide__body h3 { margin-top: 1.75rem; font-size: 2.25rem; font-weight: 600; line-height: 1; letter-spacing: -.035em; }
+.guide__body p { margin-top: 1rem; color: var(--ink-2); font-size: 1.1875rem; font-weight: 500; line-height: 1.45; }
+.guide__body .guide__hint { margin-top: 1.25rem; padding: .875rem 1.125rem; border-radius: 1rem; background: var(--bg); font-size: 1rem; }
+.guide__hint span { color: var(--ink); font-weight: 600; }
+
+.guide__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 3rem; }
+.guide__cards li { padding: 1.75rem; border-radius: 1.75rem; background: var(--surface); box-shadow: var(--sh-card); }
+.guide__cards h3 { font-size: 1.375rem; font-weight: 600; letter-spacing: -.02em; }
+.guide__cards p { margin-top: .75rem; color: var(--ink-2); font-size: 1.0625rem; font-weight: 500; line-height: 1.45; }
+.guide__back { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 3rem; }
+
+@media (max-width: 1024px) {
+  .guide__intro { padding: .5rem .5rem 0; }
+  .guide__intro-panel { padding: 7rem 0 3rem; border-radius: 2rem; }
+  .guide__title { font-size: 3rem; }
+  .guide__lead { font-size: 1.0625rem; }
+  .guide__toc { flex-direction: column; align-items: stretch; max-width: 22rem; }
+  .guide__steps { margin-top: 2.5rem; }
+  .guide__step { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 1.25rem 1.25rem 1.75rem; border-radius: 2rem; }
+  .guide__shot { justify-self: center; width: min(16rem, 100%); border-radius: 1.75rem; }
+  .guide__body h3 { margin-top: 1.25rem; font-size: 1.625rem; }
+  .guide__body p { font-size: 1.0625rem; }
+  .guide__cards { grid-template-columns: minmax(0, 1fr); gap: .75rem; margin-top: 2rem; }
+  .guide__cards li { padding: 1.25rem; border-radius: 1.5rem; }
+  .guide__back { flex-direction: column; align-items: stretch; max-width: 22rem; }
+}
