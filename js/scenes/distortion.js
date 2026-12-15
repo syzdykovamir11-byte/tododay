@@ -133,6 +133,7 @@
   uniform float uDim;
   in vec2 vUv;
   out vec4 outColor;
+  vec2 fl(vec2 uv) { return vec2(uv.x, 1.0 - uv.y); } // the picture framebuffer is stored bottom-up
   void main() {
     vec2 d = vUv - 0.5;
     float rr = clamp(length(d * vec2(uAspect, 1.0)) / (0.5 * length(vec2(uAspect, 1.0))), 0.0, 1.0);
@@ -153,17 +154,38 @@
     float ca = uW.y * 0.045 * uS.y;
     vec2 dir = disp / max(length(disp), 1e-4);
     vec3 acc = vec3(0.0);
-    const int N = 16;
+    const int N = 8;
+    // 8 taps with a per-pixel jitter: as smooth as 16 fixed taps, half the texture reads
+    float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
     for (int i = 0; i < N; i++) {
-      float t = float(i) / float(N - 1) - 0.5;
+      float t = (float(i) + 0.5 + j) / float(N) - 0.5;
       vec2 uv = vUv + disp + dir * streak * t;
-      acc.r += texture(uTex, uv + disp * ca * 2.0).r;
-      acc.g += texture(uTex, uv).g;
-      acc.b += texture(uTex, uv - disp * ca * 2.0).b;
+      acc.r += texture(uTex, fl(uv + disp * ca * 2.0)).r;
+      acc.g += texture(uTex, fl(uv)).g;
+      acc.b += texture(uTex, fl(uv - disp * ca * 2.0)).b;
     }
     acc /= float(N);
     outColor = vec4(acc * (1.0 - uDim), 1.0);
   }`;
+
+  /* pass 1: background, the tall wall at its scroll offset and the empty zones, composed on the GPU into a
+     framebuffer only when the wall moves. All three textures are uploaded once per resize. */
+  const FS_PIC = `#version 300 es
+  precision highp float;
+  uniform sampler2D uBg, uWall, uZone;
+  uniform float uShift;   // wall offset in wall-texture v
+  uniform float uSpan;    // screen height in wall-texture v
+  in vec2 vUv;
+  out vec4 outColor;
+  void main() {
+    vec3 c = texture(uBg, vUv).rgb;
+    vec4 w = texture(uWall, vec2(vUv.x, uShift + vUv.y * uSpan));
+    c = mix(c, w.rgb, w.a);
+    vec4 z = texture(uZone, vUv);
+    outColor = vec4(mix(c, z.rgb, z.a), 1.0);
+  }`;
+  let picProg = null, picLoc = {}, texBg = null, texWall = null, texZone = null, texPic = null, fbo = null, gw = 0, gh = 0;
+  const bgCanvas = document.createElement('canvas');
 
   function initGL() {
     const force = /[?&]gl=force\b/.test(location.search), off = /[?&]gl=off\b/.test(location.search);
@@ -173,18 +195,31 @@
     if (gl) {
       const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
       try {
-        prog = gl.createProgram();
-        gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
-        gl.linkProgram(prog);
-        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
-        gl.useProgram(prog);
+        const link = fs => {
+          const p = gl.createProgram();
+          gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+          gl.linkProgram(p);
+          if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+          return p;
+        };
+        prog = link(FS); picProg = link(FS_PIC);
         ['uTex', 'uAspect', 'uW', 'uS', 'uDim'].forEach(n => { loc[n] = gl.getUniformLocation(prog, n); });
-        texture = gl.createTexture();
-        gl.bindTexture(gl.TEXTURE_2D, texture);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT);
+        ['uBg', 'uWall', 'uZone', 'uShift', 'uSpan'].forEach(n => { picLoc[n] = gl.getUniformLocation(picProg, n); });
+        const make = wrap => {
+          const t = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, t);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
+          return t;
+        };
+        texBg = make(gl.CLAMP_TO_EDGE); texWall = make(gl.CLAMP_TO_EDGE); texZone = make(gl.CLAMP_TO_EDGE);
+        texPic = make(gl.MIRRORED_REPEAT); texture = texPic;
+        fbo = gl.createFramebuffer();
+        gl.useProgram(picProg);
+        gl.uniform1i(picLoc.uBg, 0); gl.uniform1i(picLoc.uWall, 1); gl.uniform1i(picLoc.uZone, 2);
+        gl.useProgram(prog);
         gl.uniform1i(loc.uTex, 0);
         mode = 'gl';
         return;
@@ -193,36 +228,70 @@
     mode = '2d';
   }
   let ctx2d = null;
+  /* the distorted output is drawn at most 1200 px wide and scaled up by CSS: the smear hides the difference */
+  const outScale = () => Math.min(1, 1200 / bw);
+  function upload(t, unit, source) {
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+  }
   function size() {
     buildWall();
-    canvas.width = bw; canvas.height = bh;
-    if (mode === 'gl') gl.viewport(0, 0, bw, bh);
-    uploaded = ''; painted = '';
+    if (mode === 'gl' && wall.height > gl.getParameter(gl.MAX_TEXTURE_SIZE)) mode = '2d';
+    if (mode === 'gl') {
+      bgCanvas.width = bw; bgCanvas.height = bh;
+      paintBackground(bgCanvas.getContext('2d'), bw, bh);
+      upload(texBg, 0, bgCanvas); upload(texWall, 1, wall); upload(texZone, 2, zoneBg);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texPic);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, bw, bh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texPic, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gw = Math.round(bw * outScale()); gh = Math.round(bh * outScale());
+      canvas.width = gw; canvas.height = gh;
+    } else {
+      canvas.width = bw; canvas.height = bh;
+    }
+    painted = ''; picShift = -1;
   }
 
-  let uploaded = '', painted = '';
+  let painted = '', picShift = -1;
+  const shiftAt = y => Math.round(clamp((y - 28660) * .7, 0, maxShift / ks) * ks);
   function drawFrame(y, dim, p) {
-    const changed = paintTexture(y);
     const [wb, wp, wf, wt] = weights(p);
-    const S = [amount(KEYS.bend, p) * 1, amount(KEYS.prism, p), amount(KEYS.flare, p), amount(KEYS.tunnel, p)];
-    const key = `${lastShift}|${p.toFixed(4)}|${dim.toFixed(3)}|${bw}x${bh}`;
+    const S = [amount(KEYS.bend, p), amount(KEYS.prism, p), amount(KEYS.flare, p), amount(KEYS.tunnel, p)];
+    const shift = shiftAt(y);
+    const key = `${shift}|${p.toFixed(4)}|${dim.toFixed(3)}|${bw}x${bh}`;
     if (key === painted) return S;
     painted = key;
     if (mode === 'gl') {
-      if (changed || uploaded !== lastShift + '|' + bw) {
-        gl.bindTexture(gl.TEXTURE_2D, texture);
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tex);
-        uploaded = lastShift + '|' + bw;
+      if (shift !== picShift) {
+        picShift = shift;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+        gl.viewport(0, 0, bw, bh);
+        gl.useProgram(picProg);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texBg);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texWall);
+        gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, texZone);
+        gl.uniform1f(picLoc.uShift, shift / wall.height);
+        gl.uniform1f(picLoc.uSpan, bh / wall.height);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       }
+      gl.viewport(0, 0, gw, gh);
+      gl.useProgram(prog);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texPic);
       gl.uniform1f(loc.uAspect, bw / bh);
       gl.uniform4f(loc.uW, wb, wp, wf, wt);
-      gl.uniform4f(loc.uS, S[0] * 1, S[1], S[2], S[3]);
+      gl.uniform4f(loc.uS, S[0], S[1], S[2], S[3]);
       gl.uniform1f(loc.uDim, dim);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     } else {
-      if (!ctx2d) ctx2d = canvas.getContext('2d');
-      ctx2d.drawImage(tex, 0, 0);
+      if (paintTexture(y) || !ctx2d) {
+        if (!ctx2d) ctx2d = canvas.getContext('2d');
+        ctx2d.drawImage(tex, 0, 0);
+      }
     }
     return S;
   }
@@ -309,6 +378,13 @@
     amountEl.style.setProperty('--full', clamp(S[act] / 3).toFixed(4));
     valueEl.textContent = mmss(p);
   }
+  /* build the wall and upload the textures in idle time after load, so entering the scene does not stall */
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
+  T.fontsReady.then(() => idle(() => {
+    if (reduced.matches) return;
+    boot(); sized = innerWidth + 'x' + innerHeight;
+  }, { timeout: 3000 }));
+
   T.scene('distortion', {
     update(state) { frame(state, false); return false; },
     reducedMotion(state) { frame(state, true); },

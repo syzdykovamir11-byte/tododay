@@ -35,24 +35,10 @@
     animate(target, 1000);
   };
 
-  function ownScroller(el, dy) {
-    for (; el && el !== document.body && el !== root; el = el.parentElement) {
-      if (el.scrollHeight <= el.clientHeight) continue;
-      if (!/auto|scroll/.test(getComputedStyle(el).overflowY)) continue;
-      if (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
-    }
-    return false;
-  }
+  /* native scrolling: the browser's own wheel and trackpad smoothing, no hijack (scenes followed the
+     wheel with up to ~0.9 s of delay before). Only the loader still holds the wheel. */
   addEventListener('wheel', e => {
-    if (root.classList.contains('is-loading')) { e.preventDefault(); return; }
-    if (e.ctrlKey || e.defaultPrevented || reduced.matches || dialogOpen()) return;
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? H : 1);
-    if (ownScroller(e.target, dy)) return;
-    e.preventDefault();
-    measure();
-    target = clamp((anim ? target : scrollY) + dy, 0, max);
-    animate(target, 500);
+    if (root.classList.contains('is-loading')) e.preventDefault();
   }, { passive: false });
   /* plan 7.9: the loader also holds touch and keyboard scrolling */
   const scrollKeys = [' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'];
@@ -120,10 +106,9 @@
       }
     }
     const y = scrollY;
-    pS += (y - pS) * (1 - Math.exp(-dt / 120));
-    pC += (y - pC) * (1 - Math.exp(-dt / 360));
-    if (Math.abs(y - pS) < .05) pS = y;
-    if (Math.abs(y - pC) < .05) pC = y;
+    /* scenes follow the scroll position directly: no smoothing tail on top of the browser's scroll */
+    pS = y;
+    pC = y;
     if (y !== seenY || pS !== y || pC !== y) changed = now;
     seenY = y;
     root.classList.toggle('is-landing', y === 0 && !root.classList.contains('is-loading'));
