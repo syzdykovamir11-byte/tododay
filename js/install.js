@@ -38,7 +38,11 @@
   const clamp = x => Math.min(1, Math.max(0, x));
   const ease = x => x * x * (3 - 2 * x);
   const move = (x, y, scale = 1) => 'translate3d(' + x + '%, ' + y + '%, 0) scale(' + scale + ')';
+  // On the compositor (js/scrub.js) transform and opacity come from keyframes; scroll events then
+  // only type the query and move the step marker.
+  let live = true;
   const place = (element, opacity, transform = '') => {
+    if (!live) return;
     element.style.opacity = opacity;
     element.style.transform = transform;
   };
@@ -63,7 +67,7 @@
 
     // The lens moves inside a fixed bezel, so even at peak zoom the phone fits.
     const zoom = 1 + .35 * approach + .14 * focus + .19 * result + .07 * landing;
-    camera.style.transform = move(-2 * approach - 7 * focus - 1.5 * result - 2 * landing,
+    if (live) camera.style.transform = move(-2 * approach - 7 * focus - 1.5 * result - 2 * landing,
       -5.6 * focus - 1.7 * result - 1.4 * landing, zoom);
     // Keep the starting image under the edit frame until the crossfade completes.
     place(firstShot, Number(enterEdit < 1));
@@ -105,13 +109,15 @@
     const fade = between(0, .028) - between(.443, .472) + between(.568, .603)
       - between(.833, .851) + between(.903, .935) - between(.95, .975);
     place(touch, fade, move(x, y, 1 - .22 * tap));
-    touch.style.setProperty('--pulse', 1 + 1.35 * tap);
-    touch.style.setProperty('--intensity', tap);
+    if (live) {
+      touch.style.setProperty('--pulse', 1 + 1.35 * tap);
+      touch.style.setProperty('--intensity', tap);
+    }
 
     // Lift the note above the keyboard, then tuck it into the space below the preview.
     const typing = between(.43, .493) - between(.629, .691);
     const picking = between(.629, .691) - between(.819, .864);
-    copy.style.transform = narrow.matches ? 'translateY(calc(-50% - ' + (28 * typing + 45 * picking) + 'cqh))' : '';
+    if (live) copy.style.transform = narrow.matches ? 'translateY(calc(-50% - ' + (28 * typing + 45 * picking) + 'cqh))' : '';
     const active = starts.reduce((last, start, i) => p >= start ? i : last, 0);
     // Scrubbing can stop on the exact cut. Keep one fully legible note there.
     const entering = active ? 1 - between(starts[active], starts[active] + .022) : 0;
@@ -121,6 +127,25 @@
       markers[i].classList.toggle('is-current', active === i);
     });
   }
+
+  const both = ['transform', 'opacity'];
+  const scrub = window.tododay?.scrub?.scene([
+    { el: camera, props: ['transform'] },
+    ...[firstShot, edit, menu, highlight, gallery, search, keyboard, key, mask, choice, tile, touch, ...steps]
+      .map(el => ({ el, props: both })),
+    { el: touch, pseudo: '::before', read: () => ({
+      transform: 'scale(' + (touch.style.getPropertyValue('--pulse') || 1) + ')',
+      opacity: touch.style.getPropertyValue('--intensity') || 0
+    }) },
+    { el: copy, read: () => ({ transform: copy.style.transform || 'translateY(-50%)' }) }
+  ], p => {
+    live = true;
+    draw(p);
+    live = false;
+  }, ok => {
+    if (!ok) live = true;
+    update();
+  });
 
   let nearby = false, enabled = false, failed = false, queued = 0, inset, distance;
   function update() {
@@ -148,9 +173,15 @@
       prepare();
       inset = parseFloat(getComputedStyle(stage).top);
       distance = Math.max(1, track.offsetHeight - stage.offsetHeight);
+      scrub?.play(() => {
+        const from = track.getBoundingClientRect().top + scrollY - inset;
+        return [from, from + distance];
+      });
       if (!nearby) draw(track.getBoundingClientRect().top < 0 ? 1 : 0);
       schedule();
     } else {
+      scrub?.stop();
+      live = true;
       [camera, firstShot, tile, copy, ...steps].forEach(el => el.removeAttribute('style'));
     }
   }
