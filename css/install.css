@@ -128,6 +128,7 @@
 .is-scrubbing .install__step:first-child { opacity: 1; }
 .install__camera img:not([src]) { visibility: hidden; }
 @media (max-width: 759px) {
+  .install .block__title { font-size: clamp(1.875rem, 10vw, 2.625rem); }
   .is-scrubbing .install__step p { font-size: .875rem; }
   .is-scrubbing .install__copy { top: 74%; }
 }
