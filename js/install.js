@@ -23,8 +23,8 @@
   if (!track) return;
 
   const part = name => track.querySelector('.install__' + name);
-  const [stage, camera, empty, edit, menu, highlight, gallery, search, query, mask, keyboard,
-    choice, tile, touch, copy] = ['stage', 'camera', 'empty', 'edit', 'menu', 'highlight',
+  const [stage, camera, edit, menu, highlight, gallery, search, query, mask, keyboard,
+    choice, tile, touch, copy] = ['stage', 'camera', 'edit', 'menu', 'highlight',
       'gallery', 'search', 'query', 'result-mask', 'keyboard', 'choice', 'tile', 'touch', 'copy'].map(part);
   const firstShot = part('first-shot');
   const key = part('key');
@@ -45,7 +45,7 @@
 
   // Normalized screen coordinates. Each stop has a travel interval followed by a hold.
   const stops = [
-    [0, 0, 30, 18], [.091, .177, 16, 3.7], [.217, .274, 37, 9.3],
+    [0, 0, 55, 56], [.091, .177, 16, 3.7], [.217, .274, 37, 9.3],
     [.32, .414, 44, 44.25], [.44, .485, 30, 17.9], [.573, .615, 27, 27],
     [.652, .75, 54, 57], [.766, .82, 53, 90], [.868, .943, 84, 3.7]
   ];
@@ -65,8 +65,8 @@
     const zoom = 1 + .35 * approach + .14 * focus + .19 * result + .07 * landing;
     camera.style.transform = move(-2 * approach - 7 * focus - 1.5 * result - 2 * landing,
       -5.6 * focus - 1.7 * result - 1.4 * landing, zoom);
-    place(empty, 1 - between(.937, .951));
-    place(firstShot, 1 - enterEdit);
+    // Keep the starting image under the edit frame until the crossfade completes.
+    place(firstShot, Number(enterEdit < 1));
     place(edit, editMode);
     const opening = between(.185, .232);
     place(menu, opening - between(.3, .335), 'scale(' + (.6 + .4 * opening + .018 * pulse(.228, .014)) + ')');

@@ -27,14 +27,14 @@
 .install__phone::after { right: -.8%; top: 28%; height: 11%; }
 .install__screen {
   position: absolute; inset: 1.1% 2.32%; border-radius: 13.5% / 6.24%;
-  overflow: hidden; isolation: isolate; background: #082532; box-shadow: 0 0 0 4px #070809;
+  overflow: hidden; isolation: isolate; container-type: inline-size; background: #082532; box-shadow: 0 0 0 4px #070809;
 }
 .install__camera, .install__layers, .install__camera img,
 .install__gallery, .install__search, .install__choice, .install__touch {
   position: absolute; inset: 0; width: 100%; height: 100%;
 }
 .install__camera { transform-origin: 0 0; container-type: inline-size; pointer-events: none; }
-.install__layers, .install__empty, .install__touch, .install__tile { display: none; }
+.install__layers, .install__touch, .install__tile { display: none; }
 .is-scrubbing .install__tile { display: block; }
 .install__tile {
   position: absolute; left: 5.8%; top: 7.9%; width: 42.05%; aspect-ratio: 1;
@@ -57,24 +57,8 @@
 }
 .is-scrubbing .install__phone, .is-scrubbing .install__copy { grid-area: 1 / 1; }
 .is-scrubbing .install__phone { width: min(84cqw, 43cqh); }
-.is-scrubbing :is(.install__layers, .install__empty, .install__touch) { display: block; }
+.is-scrubbing :is(.install__layers, .install__touch) { display: block; }
 
-/* All crops refer to the same 739 × 1600 screen. Continue the wallpaper colours
-   sampled on either side of the vacant slot until the live tile arrives. */
-.install__empty {
-  position: absolute; inset: 4.55% 51% 69.5% 0;
-  background: radial-gradient(ellipse 70% 55% at 100% 95%, #004740, transparent),
-    radial-gradient(ellipse 95% 62% at 100% 0%, #008282, transparent),
-    linear-gradient(#00687d, #004b58 34%, #002e2d 72%, #001e18);
-  mask-image: linear-gradient(90deg, black 97%, transparent), linear-gradient(transparent, black 13% 95%, transparent);
-  mask-composite: intersect;
-}
-/* Keep the original date under the editing controls. The two captures differ by one day. */
-.install__edit {
-  mask-image: radial-gradient(ellipse 9% 4.3% at 15.3% 35%, transparent 84%, black 96%),
-    linear-gradient(black 5%, transparent 6.8% 29.45%, black 30.3%);
-  mask-composite: intersect;
-}
 .install__menu { clip-path: inset(5.6% 29.1% 72.2% 6.7% round 9cqw); transform-origin: 16% 5.6%; }
 .install__highlight { position: absolute; inset: 6.15% 30.4% 88.1% 8%; border-radius: 8cqw; background: #ffffff40; }
 .install__gallery { clip-path: inset(38.1% 0 0 round 9.5cqw 9.5cqw 0 0); }
