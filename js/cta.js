@@ -1,4 +1,5 @@
 /* Calls to action: a light that follows the pointer and a small pull towards it.
+   «Открыть демо» buttons ([data-magnet]) move with js/magnet.js instead.
    Pointer only (mouse or pen); touch gets the press state from css/page.css.
    Off under reduced motion. Nothing here follows the scroll position. */
 (() => {
@@ -6,7 +7,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const PULL = 0.18, MAX = 8;
-  document.querySelectorAll('.cta:not(.hero .cta)').forEach(el => {
+  document.querySelectorAll('.cta:not(.hero .cta):not([data-magnet])').forEach(el => {
     let raf = 0;
     el.addEventListener('pointermove', e => {
       if (reduced.matches) return;

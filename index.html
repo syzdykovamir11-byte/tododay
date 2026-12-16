@@ -64,7 +64,7 @@
       <a href="#kak">Установка</a>
     </nav>
     <div class="app-nav__right">
-      <button class="app-button" type="button" data-open-demo="tasks">Открыть демо<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="app-button" type="button" data-open-demo="tasks" data-magnet>Открыть демо<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
       <button class="app-nav__menu-button" type="button" aria-expanded="false" aria-controls="app-menu" aria-label="Меню"><span class="app-menu-button__bar" aria-hidden="true"></span><span class="app-menu-button__bar" aria-hidden="true"></span></button>
     </div>
   </div>
@@ -90,7 +90,7 @@
               </h1>
               <p class="hero__text">Задачи, привычки и&nbsp;бюджет на&nbsp;экране «Домой» вашего iPhone.</p>
               <div class="hero__actions">
-                <button class="cta" type="button" data-open-demo="tasks">Открыть демо<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <button class="cta" type="button" data-open-demo="tasks" data-magnet>Открыть демо<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
                 <a class="hero__explore" href="#widget">К виджетам<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
               </div>
             </div>
@@ -182,7 +182,7 @@
           <button role="tab" id="size-l" aria-controls="sizes-panel" aria-selected="false" tabindex="-1" data-pick="l">Большой</button>
         </div>
         <p class="sizes__about" aria-live="polite" data-widget-about>Прогресс и&nbsp;три ближайших дела</p>
-        <button class="sizes__open" type="button" data-open-demo="tasks">Открыть демо<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="sizes__open" type="button" data-open-demo="tasks" data-magnet>Открыть демо<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </div>
       <div class="sizes__stage" id="sizes-panel" role="tabpanel" aria-labelledby="kind-tasks size-m" tabindex="0">
         <div class="phone sizes__phone">
@@ -282,7 +282,7 @@
         <form class="final__form" id="try-task" hidden>
           <label class="sr-only" for="first-task">Дело на сегодня</label>
           <input id="first-task" maxlength="100" placeholder="Например, забрать заказ" autocomplete="off" aria-describedby="try-error">
-          <button class="cta" type="submit">Открыть демо<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="cta" type="submit" data-magnet>Открыть демо<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </form>
         <p id="try-error" role="alert"></p>
       </div>
@@ -398,5 +398,6 @@
 <script src="js/install.js" defer></script>
 <script src="js/glass.js" defer></script>
 <script src="js/cta.js" defer></script>
+<script src="js/magnet.js" defer></script>
 </body>
 </html>
