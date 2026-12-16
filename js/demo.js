@@ -23,7 +23,11 @@
   T.pop = el => { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
 
   const dialog = $('#demo');
-  if (!dialog || typeof dialog.showModal !== 'function') return;
+  if (!dialog || typeof dialog.showModal !== 'function') {
+    document.documentElement.classList.add('no-demo');
+    $$('button[data-open-demo]').forEach(button => { button.disabled = true; });
+    return;
+  }
   let opener = null;
 
   /* ---------- open / close: same path in and out ---------- */
@@ -38,11 +42,18 @@
   }
   function close() {
     if (!dialog.open || dialog.classList.contains('is-closing')) return;
-    const done = () => { dialog.classList.remove('is-closing'); dialog.close(); };
+    let timeout;
+    const done = event => {
+      if (event && (event.target !== dialog || event.animationName !== 'sheet-out')) return;
+      clearTimeout(timeout);
+      dialog.removeEventListener('animationend', done);
+      dialog.classList.remove('is-closing');
+      dialog.close();
+    };
     if (reduced.matches || !document.documentElement.classList.contains('motion')) { done(); return; }
     dialog.classList.add('is-closing');
-    dialog.addEventListener('animationend', done, { once: true });
-    setTimeout(() => { if (dialog.open) done(); }, 400);
+    dialog.addEventListener('animationend', done);
+    timeout = setTimeout(done, 400);
   }
   dialog.addEventListener('close', () => {
     document.documentElement.style.overflow = '';
@@ -108,7 +119,7 @@
   /* ---------- tasks ---------- */
   const list = $('#demo-task-list'), progress = $('#demo-progress'), meter = $('#demo-meter');
   const announce = t => { $('#demo-announcement').textContent = t; };
-  let tasks = [], fromForm = [];
+  let tasks = [];
   function update() {
     const n = tasks.filter(t => t.done).length;
     progress.textContent = n + ' из ' + tasks.length + ' готово';
@@ -139,24 +150,51 @@
     update();
   }
   function reset() {
-    tasks = [...fromForm.map(t => ({ title: t.title, done: false, meta: t.meta })),
+    tasks = [
       { title: 'Прочитать 10 страниц', done: true, meta: 'Привычка · 08:30' },
-      { title: 'Собрать презентацию', done: false, meta: 'Работа · 10:00' },
-      { title: 'Обсудить новый проект', done: false, meta: 'Команда · 13:30' },
+      { title: 'Сверить смету', done: false, meta: 'Работа · 10:00' },
+      { title: 'Обсудить план', done: false, meta: 'Команда · 13:30' },
       { title: 'Купить продукты', done: false, meta: 'Дом · 18:00' },
       { title: 'Позвонить маме', done: false, meta: 'Семья · 20:00' }];
     render();
-    $('#new-task').value = ''; $('#add-error').textContent = '';
+    $('#new-task').value = '';
+    $('#new-task').removeAttribute('aria-invalid');
+    $('#add-error').textContent = '';
+    $('#try-error').textContent = '';
     resetHabits();
     select(0);
   }
-  T.addDemoTask = (title, meta) => { fromForm.unshift({ title, meta }); tasks.unshift({ title, done: false, meta }); render(0); };
+  const limit = 12;
+  T.addDemoTask = (title, meta) => {
+    if (tasks.length >= limit) return false;
+    tasks.unshift({ title, done: false, meta, first: true });
+    render(0);
+    return true;
+  };
+
+  $('#try-task').addEventListener('submit', event => {
+    event.preventDefault();
+    const input = $('#first-task');
+    const title = input.value.trim();
+    if (title && !T.addDemoTask(title, 'Сегодня')) {
+      $('#try-error').textContent = 'В демо уже 12 дел. Очистите поле, откройте демо и нажмите «Начать заново».';
+      input.focus();
+      return;
+    }
+    input.value = '';
+    $('#try-error').textContent = '';
+    select(0);
+    open(event.submitter || input);
+    $('.demo-body').scrollTop = 0;
+    if (title) announce('Добавлено дело: ' + title);
+  });
+  $('#first-task').addEventListener('input', () => { $('#try-error').textContent = ''; });
 
   $('#add-task').addEventListener('submit', e => {
     e.preventDefault();
     const input = $('#new-task'), err = $('#add-error'), title = input.value.trim();
     if (!title) { err.textContent = 'Напишите, что нужно сделать.'; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
-    if (tasks.length >= 12) { err.textContent = 'В демо помещается 12 дел. Нажмите «Начать заново», чтобы освободить место.'; return; }
+    if (tasks.length >= limit) { err.textContent = 'В демо помещается 12 дел. Нажмите «Начать заново», чтобы освободить место.'; return; }
     err.textContent = ''; input.removeAttribute('aria-invalid');
     tasks.push({ title, done: false, meta: 'Сегодня' });
     render(tasks.length - 1);
@@ -169,8 +207,20 @@
   $('#new-task').addEventListener('input', () => { $('#add-error').textContent = ''; $('#new-task').removeAttribute('aria-invalid'); });
   $('#reset-demo').addEventListener('click', () => { reset(); announce('Демо начато заново'); });
 
-  /* ---------- habits: rolling week ending today (Thursday) ---------- */
-  const DAYS = ['П', 'С', 'В', 'П', 'В', 'С', 'Ч'];
+  /* The demo and the widgets show the same seven days ending today. */
+  const dates = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' });
+  function setWeek(today) {
+    T.today = today;
+    T.week = Array.from({ length: 7 }, (_, index) => {
+      const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 6 + index);
+      return 'ВПВСЧПС'[date.getDay()];
+    });
+    const start = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 6);
+    $('#habit-week').textContent = dates.formatRange
+      ? dates.formatRange(start, today)
+      : dates.format(start) + ' – ' + dates.format(today);
+  }
+  setWeek(new Date());
   const HABITS = [
     { name: 'Прочитать 10 страниц', week: [1, 1, 1, 1, 1, 1], today: false },
     { name: 'Выйти на прогулку', week: [1, 1, 1, 1, 1, 0], today: false },
@@ -183,7 +233,7 @@
   function renderHabits() {
     grid.replaceChildren();
     const head = document.createElement('div'); head.className = 'dh-row head'; head.setAttribute('aria-hidden', 'true');
-    head.innerHTML = '<span></span>' + DAYS.map(d => `<span>${d}</span>`).join('');
+    head.innerHTML = '<span></span>' + T.week.map(d => `<span>${d}</span>`).join('');
     grid.append(head);
     habits.forEach(h => {
       const row = document.createElement('div'); row.className = 'dh-row';
@@ -221,6 +271,28 @@
     requestAnimationFrame(() => fg.classList.remove('is-reset'));
   }
 
+  const calendarDay = date => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
+  function refreshDay() {
+    const now = new Date();
+    const elapsed = calendarDay(now) - calendarDay(T.today);
+    if (!elapsed) return;
+    if (elapsed > 0) {
+      for (const habit of habits) {
+        const missed = Array(Math.min(elapsed - 1, 6)).fill(0);
+        habit.week = [...habit.week, Number(habit.today), ...missed].slice(-6);
+        habit.today = false;
+      }
+    }
+    setWeek(now);
+    renderHabits();
+    document.dispatchEvent(new CustomEvent('tododay:date'));
+  }
+  document.addEventListener('visibilitychange', refreshDay);
+  window.addEventListener('focus', refreshDay);
+  dialog.addEventListener('beforetoggle', refreshDay);
   reset();
+  $('#try-task').hidden = false;
+  $('.final__text').hidden = false;
+  $('.final__fallback').hidden = true;
   T.openDemo = open; T.closeDemo = close;
 })();
