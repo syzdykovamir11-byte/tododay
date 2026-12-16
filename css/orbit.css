@@ -85,12 +85,12 @@
 .crystal[data-kind="tasks"] { --accent: #3654a2; --wash: #b9d5ff; }
 .crystal[data-kind="finance"] { --accent: #864516; --wash: #ffd29f; }
 
-.device .crystal .compact {
+:is(.device, .install__tile) .crystal .compact {
   display: block; position: absolute; inset: 0;
   container-type: inline-size;
   width: 300%; height: 300%; padding: 0; transform: scale(.33333333); transform-origin: 0 0;
 }
-.device .compact > span:first-child {
+:is(.device, .install__tile) .compact > span:first-child {
   position: absolute; inset: 0; display: grid; place-items: center; align-content: center;
   gap: 5cqw; font-size: 10cqw;
 }

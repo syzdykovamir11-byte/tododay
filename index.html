@@ -204,28 +204,62 @@
       </header>
       <div class="install__track">
         <div class="install__stage">
-          <div class="install__screen" aria-hidden="true">
-            <img src="img/install/poster.jpg" width="360" height="640" alt="" loading="lazy" decoding="async">
-            <canvas width="360" height="640"></canvas>
+          <div class="install__phone" aria-hidden="true">
+            <div class="install__screen" data-motion-clip>
+              <div class="install__camera">
+                <img class="install__home" src="img/install/home.jpg" width="739" height="1600" loading="lazy" alt="">
+                <div class="install__empty"></div>
+                <div class="install__layers">
+                  <img class="install__edit" data-src="img/install/edit.jpg" loading="lazy" alt="">
+                  <img class="install__menu" data-src="img/install/menu.jpg" loading="lazy" alt="">
+                  <div class="install__highlight"></div>
+                  <div class="install__gallery">
+                    <img data-src="img/install/gallery.jpg" loading="lazy" alt="">
+                  </div>
+                  <div class="install__search">
+                    <img data-src="img/install/search.jpg" loading="lazy" alt="">
+                    <span class="install__query"></span>
+                    <span class="install__result-mask"></span>
+                  </div>
+                  <img class="install__keyboard" data-src="img/install/search.jpg" loading="lazy" alt="">
+                  <div class="install__key"></div>
+                  <div class="install__choice">
+                    <img data-src="img/install/choice.jpg" loading="lazy" alt="">
+                    <div class="install__shelf">
+                      <span class="widget widget--s crystal" data-widget data-kind="tasks" data-size="s"><span class="widget__body" data-widget-body></span></span>
+                    </div>
+                    <div class="install__dots"><i></i><i></i><i></i></div>
+                  </div>
+                </div>
+                <div class="install__tile">
+                  <span class="widget widget--s crystal" data-widget data-kind="habits" data-size="s"><span class="compact" data-widget-body></span></span>
+                </div>
+                <div class="install__touch"><i></i></div>
+              </div>
+            </div>
           </div>
           <div class="install__copy">
-            <div class="install__meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="install__meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
             <ol class="install__steps" role="list">
-              <li class="install__step" data-frame="0">
-                <h3>Откройте галерею</h3>
-                <p>Удерживайте экран «Домой». В меню «Изменить» нажмите «Добавить виджет».</p>
+              <li class="install__step" data-start="0">
+                <h3>Удерживайте экран</h3>
+                <p>Коснитесь свободного места и держите палец до появления кисти.</p>
               </li>
-              <li class="install__step" data-frame="21">
+              <li class="install__step" data-start="0.115">
+                <h3>Нажмите на кисть</h3>
+                <p>В левом верхнем углу выберите «Добавить виджет».</p>
+              </li>
+              <li class="install__step" data-start="0.345">
                 <h3>Найдите Tododay</h3>
-                <p>Введите Tododay в поиск по виджетам и выберите приложение.</p>
+                <p>Введите Tododay в строку поиска и коснитесь значка приложения.</p>
               </li>
-              <li class="install__step" data-frame="46">
-                <h3>Выберите виджет</h3>
-                <p>Листайте варианты. Выберите виджет и размер, затем нажмите «Добавить виджет».</p>
+              <li class="install__step" data-start="0.645">
+                <h3>Выберите «Привычки»</h3>
+                <p>Под первым виджетом нажмите «Добавить виджет».</p>
               </li>
-              <li class="install__step" data-frame="61">
-                <h3>Разместите на экране</h3>
-                <p>Перетащите виджет на удобное место и нажмите «Готово».</p>
+              <li class="install__step" data-start="0.875">
+                <h3>Готово</h3>
+                <p>Нажмите галочку, чтобы сохранить виджет на экране «Домой».</p>
               </li>
             </ol>
           </div>
