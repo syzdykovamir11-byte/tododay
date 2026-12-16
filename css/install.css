@@ -35,7 +35,7 @@
 }
 .install__camera { transform-origin: 0 0; container-type: inline-size; pointer-events: none; }
 .install__layers, .install__empty, .install__touch, .install__tile { display: none; }
-.js .install__tile { display: block; }
+.is-scrubbing .install__tile { display: block; }
 .install__tile {
   position: absolute; left: 5.8%; top: 7.9%; width: 42.05%; aspect-ratio: 1;
   border-radius: 18%; box-shadow: 0 3.5cqw 7cqw -1cqw #06162747;

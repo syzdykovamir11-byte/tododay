@@ -26,6 +26,7 @@
   const [stage, camera, empty, edit, menu, highlight, gallery, search, query, mask, keyboard,
     choice, tile, touch, copy] = ['stage', 'camera', 'empty', 'edit', 'menu', 'highlight',
       'gallery', 'search', 'query', 'result-mask', 'keyboard', 'choice', 'tile', 'touch', 'copy'].map(part);
+  const firstShot = part('first-shot');
   const key = part('key');
   const keyPositions = [[41,67.3],[80.4,67.3],[26.3,73.7],[80.4,67.3],[26.3,73.7],[6.6,73.7],[50.8,67.3]];
   const steps = [...track.querySelectorAll('.install__step')];
@@ -57,13 +58,15 @@
     const result = between(.47, .56) - between(.62, .689);
     const flight = between(.842, .938);
     const landing = Math.sin(flight * Math.PI);
-    const editMode = between(.062, .096) - between(.95, .977);
+    const enterEdit = between(.062, .096);
+    const editMode = enterEdit - between(.95, .977);
 
     // The lens moves inside a fixed bezel, so even at peak zoom the phone fits.
     const zoom = 1 + .35 * approach + .14 * focus + .19 * result + .07 * landing;
     camera.style.transform = move(-2 * approach - 7 * focus - 1.5 * result - 2 * landing,
       -5.6 * focus - 1.7 * result - 1.4 * landing, zoom);
     place(empty, 1 - between(.937, .951));
+    place(firstShot, 1 - enterEdit);
     place(edit, editMode);
     const opening = between(.185, .232);
     place(menu, opening - between(.3, .335), 'scale(' + (.6 + .4 * opening + .018 * pulse(.228, .014)) + ')');
@@ -148,7 +151,7 @@
       if (!nearby) draw(track.getBoundingClientRect().top < 0 ? 1 : 0);
       schedule();
     } else {
-      [camera, tile, copy, ...steps].forEach(el => el.removeAttribute('style'));
+      [camera, firstShot, tile, copy, ...steps].forEach(el => el.removeAttribute('style'));
     }
   }
 
