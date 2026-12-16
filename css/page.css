@@ -432,6 +432,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
   .app-footer__mark span { font-size: clamp(3rem, 17vw, 6rem); }
 }
 
+/* «Открыть демо» (js/magnet.js): while the button follows the pointer, a soft light rides under it */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html [data-magnet][data-magnet]:hover { background-image: radial-gradient(4.5rem circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .7), transparent 70%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cta, .cta__orb svg, .cta__icon svg, .widget, .w-bar i, .w-ring__fg, .seg__pill, .link-more svg { transition: none; }
   .widget.is-entering { animation: none; }
