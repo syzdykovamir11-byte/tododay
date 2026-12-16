@@ -27,27 +27,6 @@
   const stops = [1.08, 1.95, 2.82];
   const length = 3.86;
   let scene, frame = 0, active = -1, last = -1;
-  // On the compositor (js/scrub.js) transform and opacity come from keyframes; scroll events
-  // then keep only the discrete state: visibility, inert, stacking, pressed buttons.
-  let live = true;
-  const scrub = window.tododay.scrub?.scene([
-    { el: copy, props: ['transform', 'opacity'] }, { el: phone, props: ['transform'] },
-    { el: sky, props: ['opacity'] }, { el: picks, props: ['opacity'] },
-    ...items.flatMap(({ slot, model, title, text }) => [
-      { el: model, props: ['transform'] }, { el: slot, props: ['opacity'] },
-      { el: title, props: ['transform', 'opacity'] }, { el: text, props: ['transform', 'opacity'] }
-    ])
-  ], p => {
-    const { unit, size, zoom, dx, dy, radius, drift, drop, shrink } = scene;
-    live = true;
-    updatePhone(p * length, unit, zoom, dx, dy, drift, drop, shrink);
-    updateOrbit(p * length, size, radius);
-    live = false;
-  }, ok => {
-    if (!ok) live = true;
-    last = -1;
-    draw();
-  });
 
   // Ignore all transforms when finding the two ends of the camera move.
   function center(el) {
@@ -73,8 +52,6 @@
     flight.classList.toggle('is-flying', !reduced.matches);
     if (reduced.matches) {
       scene = null;
-      scrub?.stop();
-      live = true;
       [copy, device, phone, orbit, sky, picks, ...items.flatMap(i => [i.el, i.slot, i.model, i.title, i.text])].forEach(el => {
         el.removeAttribute('style');
         el.inert = false;
@@ -102,7 +79,6 @@
     flight.style.setProperty('--travel', length * unit + 'px');
     flight.style.setProperty('--pin', inset - lead + 'px');
     flight.style.setProperty('--anchor', lead + stops[0] * unit + 'px');
-    scrub?.play(() => [scene.start, scene.start + length * scene.unit]);
     last = -1;
     draw();
   }
@@ -125,23 +101,21 @@
     const tilt = fall * (1 - push);
     const fade = smooth(.9, 1, t);
     const intro = smooth(.06, .43, t);
-    if (live) {
-      copy.style.transform = 'translateY(' + (-intro * unit * .25) + 'px)';
-      copy.style.opacity = 1 - intro;
-    }
+    copy.style.transform = 'translateY(' + (-intro * unit * .25) + 'px)';
+    copy.style.opacity = 1 - intro;
     copy.style.visibility = intro === 1 ? 'hidden' : '';
     orbit.style.visibility = t < .89 ? 'hidden' : '';
     if (copy.inert !== (intro > .8)) copy.inert = intro > .8;
     const x = dx * push + tilt * drift;
     const y = dy * push + drop * tilt;
-    if (live) phone.style.transform = 'perspective(1200px) translate3d(' + x + 'px,' + y + 'px,0)' +
+    phone.style.transform = 'perspective(1200px) translate3d(' + x + 'px,' + y + 'px,0)' +
       ' rotateX(' + (5 + 38 * fall) * (1 - push) + 'deg)' +
       ' rotateY(' + (-16 - 14 * fall) * (1 - push) + 'deg)' +
       ' rotateZ(' + (5 - 29 * fall) * (1 - push) + 'deg) scale(' + (lerp(1, zoom, push) - shrink * tilt) + ')';
     device.style.visibility = fade === 1 ? 'hidden' : '';
     const lifted = t >= .89;
     if (device.inert !== lifted) device.inert = lifted;
-    if (live) sky.style.opacity = smooth(.92, 1, t);
+    sky.style.opacity = smooth(.92, 1, t);
   }
 
   function updateOrbit(t, size, radius) {
@@ -158,14 +132,11 @@
         button.tabIndex = i === active ? 0 : -1;
       });
     }
-    if (live) picks.style.opacity = reveal;
+    picks.style.opacity = reveal;
     picks.style.pointerEvents = picks.inert ? 'none' : '';
     items.forEach(({ slot, model, title, text }, i) => {
-      const depth = (1 - Math.cos((i - turn) * Math.PI * 2 / 3)) / 2;
-      slot.style.zIndex = 100 - Math.round(depth * 100);
-      if (!live) return;
       const angle = (i - turn) * Math.PI * 2 / 3;
-      const side = Math.sin(angle);
+      const side = Math.sin(angle), depth = (1 - Math.cos(angle)) / 2;
       // Project the centres separately so intersecting 3D planes cannot slice the type.
       const z = -size * depth * 2.8;
       const distance = size * 2.9;
@@ -174,6 +145,7 @@
       const py = -size * depth * (.18 + side * .08) * projection;
       model.style.transform = 'perspective(' + distance + 'px) translate3d(' + px + 'px,' + py + 'px,' + z + 'px)' +
         ' rotateY(' + (-side * 38) + 'deg) rotateX(' + (depth * 14) + 'deg) rotateZ(' + (side * 9) + 'deg)';
+      slot.style.zIndex = 100 - Math.round(depth * 100);
       slot.style.opacity = (i === 0 ? 1 : reveal) * (1 - .18 * depth);
       const offset = Math.round(turn) - turn;
       const amount = i === current ? 1 - .25 * smooth(.28, .5, Math.abs(offset)) : 0;
