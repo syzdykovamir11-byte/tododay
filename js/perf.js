@@ -1,76 +1,116 @@
-/* Scroll meter for phones, only with ?perf in the address. Counts frames while the page scrolls
-   and lets one switch off a suspect at a time, to find what makes the scroll stutter. */
+/* Scroll meter for phones, only with ?perf in the address. Counts frames per part of the page
+   while it scrolls, and switches off one suspect at a time. To be removed after the fix. */
 (() => {
   'use strict';
   if (!/[?&]perf\b/.test(location.search)) return;
 
-  const suspects = [
-    ['rim', 'Рамка', '.device__rim i, .device__volume, .device__lock { display: none !important; }'],
-    ['glass', 'Стекло', '.glass { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }'],
-    ['shadow', 'Тени', '.device__rim i, .orbit__model::before, .install__phone, .install__stage, .glass, .crystal, .widget { box-shadow: none !important; }'],
-    ['hint', 'will-change', '.device__model, .orbit__model, .install__camera, .install__tile { will-change: transform; }'],
-    ['flat', 'Без 3D', '.device__model, .device__rim, .orbit__model { transform-style: flat !important; }']
+  // Scene scripts write transform and opacity inline every frame. Catch those writes so a
+  // switch can drop the scale, or skip the writes altogether.
+  let mode = '';
+  const scenes = document.querySelectorAll('.hero__copy, .device__model, .orbit__sky, .orbit__picks, .orbit__model, ' +
+    '.orbit__slot, .orbit__item h2, .orbit__item p, .install__track [class^="install__"], .install__track .install__step');
+  scenes.forEach(el => {
+    const s = el.style;
+    for (const prop of ['transform', 'opacity']) {
+      Object.defineProperty(s, prop, {
+        configurable: true,
+        get: () => s.getPropertyValue(prop),
+        set: value => {
+          if (mode === 'freeze') return;
+          if (mode === 'noscale' && prop === 'transform') value = String(value).replace(/scale\([^)]*\)/g, '');
+          s.setProperty(prop, value);
+        }
+      });
+    }
+  });
+
+  const css = {
+    rim: '.device__rim i, .device__volume, .device__lock { display: none !important; }',
+    glass: '.glass { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }',
+    clip: '.install__track * { clip-path: none !important; } .flight__stage, .install__stage, .install__screen { overflow: visible !important; }'
+  };
+  const switches = [
+    ['freeze', 'Замереть'], ['noscale', 'Без масштаба'], ['clip', 'Без обрезки'], ['rim', 'Рамка'], ['glass', 'Стекло']
   ];
   const style = document.createElement('style');
   document.head.append(style);
   const on = new Set();
-  const apply = () => { style.textContent = suspects.filter(([k]) => on.has(k)).map(s => s[2]).join('\n'); };
 
   const box = document.createElement('div');
   box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;padding:8px 10px;border-radius:14px;' +
-    'background:#000c;color:#fff;font:600 13px/1.35 -apple-system,system-ui,sans-serif;pointer-events:auto';
+    'background:#000d;color:#fff;font:600 13px/1.35 -apple-system,system-ui,sans-serif';
   const out = document.createElement('div');
-  out.textContent = 'Прокрутите страницу';
   const row = document.createElement('div');
   row.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:6px';
-  suspects.forEach(([key, label]) => {
+  const buttons = switches.map(([key, label]) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = label;
     b.style.cssText = 'font:inherit;color:#fff;background:#fff2;border:0;border-radius:9px;padding:6px 9px';
     b.addEventListener('click', () => {
-      on.has(key) ? on.delete(key) : on.add(key);
-      b.style.background = on.has(key) ? '#e5484d' : '#fff2';
-      apply();
+      // One switch at a time, so each scroll measures one suspect.
+      const was = on.has(key);
+      on.clear();
+      if (!was) on.add(key);
+      buttons.forEach((x, i) => { x.style.background = on.has(switches[i][0]) ? '#e5484d' : '#fff2'; });
+      mode = on.has('freeze') ? 'freeze' : on.has('noscale') ? 'noscale' : '';
+      style.textContent = [...on].map(k => css[k] || '').join('\n');
+      reset();
     });
     row.append(b);
+    return b;
   });
   box.append(out, row);
   document.body.append(box);
 
-  // One sample per scroll gesture: from the first scroll event to 400 ms after the last.
+  const parts = ['Первый экран', 'Установка', 'Остальное'];
   const zone = () => {
-    const y = scrollY;
-    const flight = document.querySelector('.flight'), kak = document.querySelector('#kak');
-    if (flight && y < flight.offsetTop + flight.offsetHeight - innerHeight) return 'первый экран';
-    if (kak && y > kak.offsetTop - innerHeight && y < kak.offsetTop + kak.offsetHeight) return 'установка';
-    return 'остальное';
+    const y = scrollY + innerHeight / 2;
+    const flight = document.querySelector('.flight'), track = document.querySelector('.install__track');
+    if (flight && y < flight.offsetTop + flight.offsetHeight) return 0;
+    if (track) {
+      const top = track.getBoundingClientRect().top + scrollY;
+      if (y > top && y < top + track.offsetHeight) return 1;
+    }
+    return 2;
   };
-  let running = false, idle = 0, last = 0, gaps = [], where = '';
+  let stats;
+  function reset() {
+    stats = parts.map(() => ({ time: 0, frames: 0, long: 0, worst: 0 }));
+    show();
+  }
+  function show() {
+    const off = on.size ? switches.find(s => on.has(s[0]))[1] : 'ничего';
+    out.innerHTML = 'Выключено: ' + off + '<br>' + parts.map((name, i) => {
+      const s = stats[i];
+      return s.frames < 10 ? name + ': —'
+        : name + ': ' + Math.round(s.frames / s.time * 1000) + ' к/с, рывков ' + s.long + ', худший ' + Math.round(s.worst) + ' мс';
+    }).join('<br>');
+  }
+  reset();
+
+  let running = false, idle = 0, last = 0;
   function tick(now) {
-    if (last) gaps.push(now - last);
+    if (last) {
+      const gap = now - last, s = stats[zone()];
+      s.time += gap;
+      s.frames++;
+      if (gap > 34) s.long++;
+      if (gap > s.worst) s.worst = gap;
+    }
     last = now;
     if (running) requestAnimationFrame(tick);
+    else last = 0;
   }
-  function finish() {
-    running = false;
-    last = 0;
-    if (gaps.length < 10) return;
-    const time = gaps.reduce((a, b) => a + b, 0);
-    const fps = Math.round(gaps.length / time * 1000);
-    const long = gaps.filter(g => g > 34).length;
-    const worst = Math.round(Math.max(...gaps));
-    const off = [...on].map(k => suspects.find(s => s[0] === k)[1]).join(', ') || 'ничего';
-    out.textContent = where + ': ' + fps + ' кадр/с, рывков ' + long + ', худший кадр ' + worst + ' мс. Выключено: ' + off;
-  }
+  let shown = 0;
   addEventListener('scroll', () => {
     if (!running) {
       running = true;
-      gaps = [];
-      where = zone();
       requestAnimationFrame(tick);
     }
     clearTimeout(idle);
-    idle = setTimeout(finish, 400);
+    idle = setTimeout(() => { running = false; show(); }, 300);
+    clearTimeout(shown);
+    shown = setTimeout(show, 120);
   }, { passive: true });
 })();
