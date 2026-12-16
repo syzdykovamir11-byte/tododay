@@ -1,0 +1,118 @@
+.install__track { margin-top: clamp(2rem, 4vw, 4rem); }
+.install__stage {
+  display: grid;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 4rem);
+  padding: clamp(1rem, 3vw, 3rem);
+  border: 1px solid #ffffff26;
+  border-radius: clamp(1.5rem, 3vw, 2.5rem);
+  background: linear-gradient(#05070d3d, #05070d70), var(--twilight);
+  color: white;
+}
+.install__screen {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 15rem);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: clamp(.875rem, 2vw, 1.5rem);
+  box-shadow: 0 0 0 1px #ffffff40, 0 12px 40px #0005;
+  background: #233b53;
+}
+.install__screen img, .install__screen canvas {
+  width: 100%;
+  height: 100%;
+}
+.install__screen canvas {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+.install__screen.has-frame canvas { visibility: visible; }
+.install__steps { display: grid; gap: .75rem; }
+.install__step {
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border: 1px solid #ffffff40;
+  border-radius: clamp(1rem, 2vw, 1.5rem);
+  background: linear-gradient(155deg, #1c2c43eb, #111723f0);
+  box-shadow: inset 0 1px #ffffff4a, 0 8px 32px #0007;
+}
+.install__step h3 {
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.install__step p {
+  margin-top: .5rem;
+  max-width: 37ch;
+  color: var(--hero-secondary);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.install__meter { display: none; }
+.install__more { margin-top: 1.25rem; text-align: center; }
+.install__more a { min-height: 44px; }
+
+.install__track.is-scrubbing::after { content: ""; display: block; height: clamp(56rem, 160svh, 100rem); }
+.is-scrubbing .install__stage {
+  position: sticky;
+  top: 5.625rem;
+  height: min(71svh, 40rem);
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  overflow: clip;
+}
+.is-scrubbing .install__screen, .is-scrubbing .install__copy { grid-area: 1 / 1; }
+.is-scrubbing .install__screen {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  mask-image: linear-gradient(to right, transparent, #000 8% 92%, transparent),
+    linear-gradient(transparent, #000 6% 94%, transparent);
+  mask-composite: intersect;
+}
+.is-scrubbing .install__screen :is(img, canvas) { object-fit: contain; }
+.is-scrubbing .install__copy {
+  z-index: 1;
+  justify-self: center;
+  width: min(86%, 23rem);
+  transform: translateY(12%);
+}
+.is-scrubbing .install__meter {
+  display: inline-flex;
+  gap: .375rem;
+  padding: .5rem .625rem;
+  margin: 0 0 .625rem;
+  border: 1px solid #ffffff40;
+  border-radius: var(--r-pill);
+  background: #111723f0;
+}
+.install__meter i { width: 1.25rem; height: 4px; border-radius: var(--r-pill); background: #ffffff58; }
+.install__meter .is-current { background: white; }
+.is-scrubbing .install__steps { gap: 0; }
+.is-scrubbing .install__step {
+  grid-area: 1 / 1;
+  align-self: start;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .22s ease, transform .28s var(--e-expo);
+}
+.is-scrubbing .install__step.is-current { z-index: 1; opacity: 1; transform: none; }
+@media (min-width: 900px) {
+  .install__stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .install__screen { width: min(100%, 21rem, 34svh); }
+  .install__copy { max-width: 32rem; }
+  .install__step p { font-size: 1.125rem; }
+  .is-scrubbing .install__stage { top: 6.5rem; }
+  .is-scrubbing .install__screen { transform: translateX(18%); }
+  .is-scrubbing .install__copy { width: min(44%, 24rem); transform: translateX(-52%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .install__step { transition: none !important; }
+}

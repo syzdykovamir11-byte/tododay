@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="css/glass.css">
 <link rel="stylesheet" href="css/page.css">
 <link rel="stylesheet" href="css/orbit.css">
+<link rel="stylesheet" href="css/install.css">
 <link rel="stylesheet" href="css/demo.css">
 <script>
   (function (d) {
@@ -197,19 +198,42 @@
     </div>
   </section>
 
-  <section class="block steps" id="kak" aria-labelledby="steps-title">
+  <section class="block install" id="kak" aria-labelledby="steps-title">
     <div class="page__wrap">
       <header class="block__head">
         <p class="kicker">Установка</p>
-        <h2 class="block__title" id="steps-title">Четыре касания.</h2>
+        <h2 class="block__title" id="steps-title">Как добавить виджет</h2>
       </header>
-      <ol class="steps__row">
-        <li><a href="ustanovka.html#shag-1"><span class="steps__num" aria-hidden="true">1</span><b>Удерживайте экран «Домой»</b></a></li>
-        <li><a href="ustanovka.html#shag-2"><span class="steps__num" aria-hidden="true">2</span><b>«Изменить» → «Добавить виджет»</b></a></li>
-        <li><a href="ustanovka.html#shag-3"><span class="steps__num" aria-hidden="true">3</span><b>Найдите Tododay</b></a></li>
-        <li><a href="ustanovka.html#shag-5"><span class="steps__num" aria-hidden="true">4</span><b>«Добавить виджет» → «Готово»</b></a></li>
-      </ol>
-      <p class="steps__more"><a class="link-more" href="ustanovka.html">Инструкция со&nbsp;скриншотами<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      <div class="install__track">
+        <div class="install__stage">
+          <div class="install__screen" aria-hidden="true">
+            <img src="img/install/poster.jpg" width="360" height="640" alt="" loading="lazy" decoding="async">
+            <canvas width="360" height="640"></canvas>
+          </div>
+          <div class="install__copy">
+            <div class="install__meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <ol class="install__steps" role="list">
+              <li class="install__step" data-frame="0">
+                <h3>Откройте галерею</h3>
+                <p>Удерживайте экран «Домой». В меню «Изменить» нажмите «Добавить виджет».</p>
+              </li>
+              <li class="install__step" data-frame="21">
+                <h3>Найдите Tododay</h3>
+                <p>Введите Tododay в поиск по виджетам и выберите приложение.</p>
+              </li>
+              <li class="install__step" data-frame="46">
+                <h3>Выберите виджет</h3>
+                <p>Листайте варианты. Выберите виджет и размер, затем нажмите «Добавить виджет».</p>
+              </li>
+              <li class="install__step" data-frame="61">
+                <h3>Разместите на экране</h3>
+                <p>Перетащите виджет на удобное место и нажмите «Готово».</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <p class="install__more"><a class="link-more" href="ustanovka.html">Инструкция со&nbsp;скриншотами<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
     </div>
   </section>
 
@@ -335,6 +359,7 @@
 <script src="js/demo.js" defer></script>
 <script src="js/widget.js" defer></script>
 <script src="js/orbit.js" defer></script>
+<script src="js/install.js" defer></script>
 <script src="js/glass.js" defer></script>
 <script src="js/cta.js" defer></script>
 </body>
