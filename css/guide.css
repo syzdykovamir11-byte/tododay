@@ -1,50 +1,56 @@
 /* ustanovka.html: how to add the Tododay widget, with the owner's own iPhone screenshots.
    Shares nav, glass, buttons and footer with the main page (css/page.css). */
 
-.guide__intro { padding: .75rem .75rem 0; }
-.guide__intro-panel { overflow: hidden; border-radius: 2.5rem; padding: 9rem 0 5rem; color: var(--on-inverse); }
-.guide__title { max-width: 14ch; margin-top: 1.75rem; font-size: 5rem; font-weight: 600; line-height: .95; letter-spacing: -.05em; }
-.guide__lead { max-width: 36rem; margin-top: 1.75rem; font-size: 1.25rem; font-weight: 500; line-height: 1.4; }
-.guide__toc { display: flex; flex-wrap: wrap; gap: .875rem; margin-top: 2.75rem; }
-.guide__toc .cta--glass { padding: 0 1.75rem; }
-.guide__scene-link { margin-top: 1.25rem; }
-.guide__scene-link a {
-  display: inline-flex; align-items: center; gap: .375rem; min-height: 44px;
-  color: var(--hero-secondary); text-decoration: underline; text-underline-offset: .22em;
+.guide__intro-panel {
+  padding: 8rem 0 3rem; color: white;
+  background: url("../img/hero/refraction.svg") center / cover, var(--twilight);
 }
-.guide__scene-link a:hover, .guide__scene-link a:focus-visible { color: white; outline-color: white; }
-
-.guide__steps { display: grid; gap: 1.25rem; margin-top: 3.5rem; }
+.guide__intro .page__wrap, .guide .block .page__wrap { max-width: var(--hero-width); }
+.guide__title {
+  max-width: 21ch; font-size: clamp(2.25rem, 5.3vw, 5rem); font-weight: 600;
+  letter-spacing: -.05em; line-height: 1.06; text-wrap: balance;
+}
+.guide__toc { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.5rem; }
+.guide__toc .cta { height: 3rem; padding-inline: 1.25rem; gap: .5rem; font-size: 1rem; }
+.guide__toc svg { width: 1.125rem; height: 1.125rem; }
+.guide__toc a:not(.cta) { display: inline-flex; gap: .375rem; align-items: center; min-height: 44px; }
+.guide__toc a:not(.cta):hover { text-decoration: underline; text-underline-offset: 4px; }
+.guide__toc a:focus-visible { outline-color: white; }
+.guide .block { padding-top: 3rem; }
+.guide__steps { display: grid; gap: 1rem; }
 .guide__step {
-  display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 4rem; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: 4rem; align-items: center;
   padding: 2.5rem; border-radius: 2.5rem; background: var(--surface); box-shadow: var(--sh-card);
 }
 .guide__shot { overflow: hidden; border-radius: 2.25rem; box-shadow: 0 0 0 1px var(--line), 0 2rem 3rem -2rem rgba(29, 29, 31, .35); }
 .guide__shot img { width: 100%; height: auto; }
 .guide__body { max-width: 30rem; }
-.guide__body h3 { font-size: 2.25rem; font-weight: 600; line-height: 1; letter-spacing: -.035em; }
-.guide__body p { margin-top: 1rem; color: var(--ink-2); font-size: 1.1875rem; font-weight: 500; line-height: 1.45; }
-.guide__body .guide__hint { margin-top: 1.25rem; padding: .875rem 1.125rem; border-radius: 1rem; background: var(--bg); font-size: 1rem; }
-.guide__hint span { color: var(--ink); font-weight: 600; }
+.guide__body h3 { font-size: 2rem; font-weight: 600; line-height: 1.12; letter-spacing: -.035em; }
+.guide__body p { margin-top: 1rem; color: var(--ink-2); font-size: 1.125rem; font-weight: 500; line-height: 1.45; }
 
-.guide__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 3rem; }
-.guide__cards li { padding: 1.75rem; border-radius: 1.75rem; background: var(--surface); box-shadow: var(--sh-card); }
-.guide__cards h3 { font-size: 1.375rem; font-weight: 600; letter-spacing: -.02em; }
-.guide__cards p { margin-top: .75rem; color: var(--ink-2); font-size: 1.0625rem; font-weight: 500; line-height: 1.45; }
-.guide__back { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 3rem; }
-
-@media (max-width: 1024px) {
-  .guide__intro { padding: .5rem .5rem 0; }
-  .guide__intro-panel { padding: 7rem 0 3rem; border-radius: 2rem; }
-  .guide__title { font-size: 3rem; }
-  .guide__lead { font-size: 1.0625rem; }
-  .guide__toc { flex-direction: column; align-items: stretch; max-width: 22rem; }
-  .guide__steps { margin-top: 2.5rem; }
-  .guide__step { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 1.25rem 1.25rem 1.75rem; border-radius: 2rem; }
-  .guide__shot { justify-self: center; width: min(16rem, 100%); border-radius: 1.75rem; }
-  .guide__body h3 { font-size: 1.625rem; }
-  .guide__body p { font-size: 1.0625rem; }
-  .guide__cards { grid-template-columns: minmax(0, 1fr); gap: .75rem; margin-top: 2rem; }
-  .guide__cards li { padding: 1.25rem; border-radius: 1.5rem; }
-  .guide__back { flex-direction: column; align-items: stretch; max-width: 22rem; }
+#pomenyat .page__wrap { max-width: 52rem; }
+#pomenyat .block__title { font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 2rem; }
+.guide__questions details { border-top: 1px solid var(--border); }
+.guide__questions summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  cursor: pointer; list-style: none; padding: 1.25rem 0;
+  font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.3; letter-spacing: -.02em;
+}
+.guide__questions summary::-webkit-details-marker { display: none; }
+.guide__questions summary::after { content: "+"; font-size: 1.5rem; font-weight: 400; }
+.guide__questions [open] summary::after { content: "−"; }
+.guide__questions summary:hover { color: var(--green); }
+.guide__questions p { padding-bottom: 1.5rem; max-width: 60ch; font-size: 1.125rem; line-height: 1.5; font-weight: 450; color: var(--ink-2); }
+.guide__questions a { display: flex; align-items: center; width: fit-content; min-height: 44px; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.guide__back { margin-block: 2rem 4rem; }
+.guide__back .cta { background: var(--ink); color: white; font-size: 1rem; }
+.guide__back .cta::before { display: none; }
+@media (max-width: 899px) {
+  .guide__intro-panel { padding: 7rem 0 2rem; }
+  .guide .block { padding-top: 2rem; }
+  .guide__step { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem 1rem; border-radius: 2rem; }
+  .guide__shot { justify-self: center; width: min(14rem, 100%); border-radius: 1.5rem; }
+  .guide__body { grid-row: 1; justify-self: center; width: 100%; }
+  .guide__body h3 { font-size: 1.5rem; }
+  .guide__body p { font-size: 1rem; }
 }

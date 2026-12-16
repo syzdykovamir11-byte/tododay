@@ -14,7 +14,7 @@
     return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? few : many;
   };
   const money = n => n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₸';
-  const today = () => new Date().toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\.$/, '');
+  const today = () => (T.today || new Date()).toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\.$/, '');
   const mark = '<svg class="w-mark" aria-hidden="true" viewBox="0 0 32 32"><use href="#i-mark"/></svg>';
   const tick = '<svg aria-hidden="true"><use href="#i-check"/></svg>';
   const head = (label, date) => `<span class="w-head">${mark}<span>${label}</span>${date ? `<span class="w-date">${esc(today())}</span>` : ''}</span>`;
@@ -23,7 +23,7 @@
 
   /* ---------- «Задачи» ---------- */
   const time = t => ((t.meta || '').match(/\d{1,2}:\d{2}/) || [''])[0];
-  const byTime = (a, b) => (time(a) || '99:99').padStart(5, '0').localeCompare((time(b) || '99:99').padStart(5, '0'));
+  const byTime = (a, b) => Number(!!b.first) - Number(!!a.first) || (time(a) || '99:99').padStart(5, '0').localeCompare((time(b) || '99:99').padStart(5, '0'));
   const taskRow = (t, withCheck) => `<li class="w-task${t.done ? ' is-done' : ''}">` +
     (withCheck ? `<i class="w-check">${tick}</i>` : '<i class="w-dot"></i>') +
     `<span class="w-title">${esc(t.title)}</span><time>${esc(time(t))}</time></li>`;
@@ -45,8 +45,8 @@
   }
 
   /* ---------- «Привычки»: the week ends today, today's mark is the last dot ---------- */
-  const DAY = ['В', 'П', 'В', 'С', 'Ч', 'П', 'С'];
-  const weekLetters = () => { const d = new Date().getDay(); return `<li class="w-habit w-habit--days" aria-hidden="true"><span></span><span class="w-week">${[6, 5, 4, 3, 2, 1, 0].map(k => `<i>${DAY[(d - k + 7) % 7]}</i>`).join('')}</span></li>`; };
+  const weekLetters = () => '<li class="w-habit w-habit--days" aria-hidden="true"><span></span><span class="w-week">' +
+    (T.week || []).map(day => '<i>' + day + '</i>').join('') + '</span></li>';
   const streak = h => { const d = [...h.week, h.today ? 1 : 0]; let i = d.length - 1, n = 0; if (!d[i]) i--; while (i >= 0 && d[i]) { n++; i--; } return n; };
   const dots = h => `<span class="w-week">${[...h.week, h.today ? 1 : 0].map((on, i, a) =>
     `<i class="${on ? 'on' : ''}${i === a.length - 1 ? ' is-today' : ''}"></i>`).join('')}</span>`;
@@ -130,6 +130,7 @@
     if (el.tagName === 'BUTTON') body.insertAdjacentHTML('beforeend', '<span class="sr-only">' + esc(label.split(':')[0]) + '. Открыть демо</span>');
   }
   const draw = kind => $$('[data-widget]').filter(el => !kind || (el.dataset.kind || 'tasks') === kind).forEach(render);
+  document.addEventListener('tododay:date', () => draw());
   document.addEventListener('tododay:tasks', () => draw('tasks'));
   document.addEventListener('tododay:habits', () => draw('habits'));
   draw();
@@ -139,8 +140,9 @@
   if (!panel) return;
   const widget = panel.querySelector('[data-widget]');
   const about = document.querySelector('[data-widget-about]');
+  const openDemo = document.querySelector('.sizes__open');
   const ABOUT = {
-    tasks: { s: 'Сколько дел осталось и&nbsp;какое следующее', m: 'Прогресс и&nbsp;три ближайших дела', l: 'Весь список на&nbsp;день' },
+    tasks: { s: 'Остаток дел и ближайшая задача', m: 'Прогресс и&nbsp;три ближайших дела', l: 'До шести дел на&nbsp;сегодня' },
     habits: { s: 'Сколько привычек отмечено сегодня', m: 'Неделя по&nbsp;каждой привычке', l: 'Неделя и&nbsp;серии дней подряд' },
     finance: { s: 'Сколько осталось в&nbsp;бюджете', m: 'Потрачено, бюджет и&nbsp;остаток', l: 'Остаток и&nbsp;траты по&nbsp;категориям' },
   };
@@ -149,7 +151,7 @@
     const { kind, size } = widget.dataset;
     widget.className = widget.className.replace(/widget--\w/, 'widget--' + size);
     panel.setAttribute('aria-labelledby', `kind-${kind} size-${size}`);
-    widget.dataset.openDemo = DEMO_TAB[kind];
+    openDemo.dataset.openDemo = widget.dataset.openDemo = DEMO_TAB[kind];
     widget.classList.remove('is-entering'); void widget.offsetWidth; widget.classList.add('is-entering');
     render(widget);
     about.innerHTML = ABOUT[kind][size];

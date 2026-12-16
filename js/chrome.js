@@ -8,6 +8,17 @@
   const outside = document.querySelectorAll('main, .app-footer');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
+  if ('IntersectionObserver' in window) {
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        reveal.unobserve(entry.target);
+        if (!reduced.matches) entry.target.classList.add('arriving');
+      }
+    }, { threshold: .15 });
+    document.querySelectorAll('.sizes__controls, .final__copy, .install .block__head').forEach(el => reveal.observe(el));
+  }
+
   const isOpen = () => button.getAttribute('aria-expanded') === 'true';
   let motion;
 

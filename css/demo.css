@@ -19,8 +19,8 @@
 @keyframes sheet-out { to { transform: translateY(40px) scale(.98); opacity: 0; } }
 @keyframes fade-in { from { opacity: 0; } }
 
-.demo-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 24px 22px 58px 26px; background: var(--ink); color: var(--ivory); }
-.demo-eyebrow { font-size: 12.5px; font-weight: 520; color: var(--on-dark-2); }
+.demo-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 24px 22px 58px 26px; background: var(--twilight); color: white; }
+.demo-eyebrow { font-size: 12.5px; font-weight: 520; color: var(--hero-secondary); }
 .demo-top h2 { margin-top: 6px; font-size: 32px; font-weight: 580; letter-spacing: -.04em; line-height: 1.05; }
 .demo-top h2 .serif { color: var(--sage-2); }
 .icon-btn {
@@ -39,7 +39,7 @@
 .demo-tabs button { position: relative; z-index: 1; min-height: 44px; padding: 0 8px; border-radius: 12px; font-size: 14.5px; font-weight: 540; color: var(--ink-2); transition: color var(--d-state); }
 .demo-tabs button[aria-selected="true"] { color: var(--ink); }
 .demo-tabs button:focus-visible { outline-offset: -2px; border-radius: 12px; }
-.seg-pill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 12px; background: var(--sage); }
+.seg-pill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 12px; background: var(--sage); border: 2px solid var(--ocean); }
 
 .demo-body { flex: 1; overflow-y: auto; padding: 18px 26px 10px; }
 .demo-intro { margin-bottom: 18px; font-size: 14.5px; color: var(--ink-2); }
@@ -52,8 +52,9 @@
 .dp-tasks .task:last-child { border-bottom: 0; }
 .motion .dp-tasks .task.is-new { animation: row-in var(--d-state) var(--e-out); }
 @keyframes row-in { from { opacity: 0; transform: translateY(-8px); } }
+.t-title, .toast-text { overflow-wrap: anywhere; }
 .dp-add { display: flex; gap: 8px; margin-top: 12px; }
-.dp-add input { flex: 1; min-width: 0; height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2); font-size: 15px; }
+.dp-add input { flex: 1; min-width: 0; height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2); font-size: 16px; }
 .dp-add input::placeholder { color: var(--ink-3); opacity: 1; }
 .dp-add input:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--ink); }
 .dp-add input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #9B3B22; }
